@@ -10,7 +10,7 @@ const iconClass =
  * The icon swap is driven by the `data-theme` attribute in CSS, so the button
  * renders the same markup on the server and the client (no mounted flag).
  */
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
@@ -18,7 +18,7 @@ export function ThemeToggle() {
       type="button"
       aria-label="Toggle color theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="control -m-2 grid place-items-center rounded-md p-2 select-none"
+      className={`control grid place-items-center rounded-md p-2 select-none ${className}`}
     >
       <Sun
         aria-hidden

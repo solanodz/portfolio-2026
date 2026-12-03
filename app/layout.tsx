@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { ThemeToggle } from "./components/theme-toggle";
 import { ThemeProvider } from "./components/theme-provider";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
@@ -66,6 +67,8 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
+          {/* Pinned top right on every page, opposite the name. */}
+          <ThemeToggle className="fixed top-4 right-4 z-20 bg-bg/80 backdrop-blur-sm sm:top-6 sm:right-6 lg:top-[1.625rem] lg:right-6" />
           <div className="mx-auto w-full max-w-3xl px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
             <SiteHeader />
             {children}

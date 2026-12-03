@@ -6,7 +6,6 @@ updatedAt: "2026-11-18"
 keywords:
   - Agents
   - Skills
-  - Cursor
 draft: false
 ---
 
