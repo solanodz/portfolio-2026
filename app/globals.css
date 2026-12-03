@@ -1,435 +1,1361 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/*
-  ---break---
-*/
+
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /*
-  Quiet editorial tokens — neutrals first; yellow used sparingly as the sole accent.
+  One calm column, as quiet as it can be. Warm neutrals only (Radix "sand"
+  scale), no accent hue. One typeface (Geist) at one size: titles differ from
+  text by weight, never by size or face. No borders and no filled panels;
+  whitespace separates sections, and the only fill is the hover plate on rows.
 */
-:root,
-[data-theme="light"] {
+:root {
   --bg: #ffffff;
-  --bg-subtle: #fafafa;
-  --bg-elevated: #f6f6f5;
-  --bg-hover: #f0f0ee;
+  --bg-subtle: #f5f5f5;
+  --bg-hover: #f0f0f0;
+  --bg-active: #e8e8e8;
 
-  --border: rgba(0, 0, 0, 0.06);
-  --border-strong: rgba(0, 0, 0, 0.12);
-  --border-logo: rgba(0, 0, 0, 0.1);
+  --line: #e5e5e5;
+  --line-strong: #cccccc;
 
-  --text: #0a0a0a;
-  --text-secondary: #3d3d3d;
-  --text-muted: #6b6b6b;
-  --text-faint: #9a9a9a;
-  --tree-line: #d4d4d4;
+  --text: #171717;
+  --text-muted: #5c5c5c;
+  --text-faint: #737373;
 
-  --accent: #ca8a04;
-  --accent-soft: rgba(250, 204, 21, 0.22);
+  --selection: #dcebf8;
 
-  --c-indigo: #5e6ad2;
-  --c-teal: #0d9488;
-  --c-coral: #e11d48;
-  --c-orange: #ea580c;
-  --c-yellow: #ca8a04;
-  --c-violet: #7c3aed;
-  --c-blue: #2563eb;
-  --c-green: #16a34a;
+  /*
+    Celeste: the sky blue of the Argentine flag, the sky over Tucumán. The
+    site's one accent. `--celeste` draws lines, dots and shapes; `--celeste-ink`
+    is the darker cut that is safe for small text; `--celeste-wash` is the
+    palest, for selection and the portrait's highlights.
+  */
+  --celeste: #5b9fda;
+  --celeste-ink: #2a6cab;
+  --celeste-wash: #dcebf8;
+  --celeste-photo: #8bbde8;
+
+  /*
+    The only two hues on the site, and only for an outcome: a check that
+    passes or fails in the workflow chart. Dark enough to read as small text.
+  */
+  --pass: #218358;
+  --fail: #ce2c31;
+
+  /*
+    Motion. Strong ease-out for anything that enters or responds to input.
+    These override Tailwind's weaker defaults, so `ease-out` utilities match.
+  */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* A light spring (about 10% overshoot) for small held states. */
+  --ease-spring: linear(
+    0,
+    0.25 7%,
+    0.72 16%,
+    1.02 26%,
+    1.1 34%,
+    1.07 42%,
+    1.01 54%,
+    0.99 66%,
+    1
+  );
+
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* shadcn primitives read these; they follow the palette above. */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg);
+  --card-foreground: var(--text);
+  --popover: var(--text);
+  --popover-foreground: var(--bg);
+  --primary: var(--text);
+  --primary-foreground: var(--bg);
+  --secondary: var(--bg-hover);
+  --secondary-foreground: var(--text);
+  --accent: var(--bg-hover);
+  --accent-foreground: var(--text);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--line-strong);
+  --radius: 0.5rem;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-subtle: #0d0d0d;
+  --bg-hover: #161616;
+  --bg-active: #1f1f1f;
+
+  --line: #262626;
+  --line-strong: #404040;
+
+  --text: #ededed;
+  --text-muted: #a3a3a3;
+  --text-faint: #787878;
+
+  --selection: #1d3550;
+
+  --celeste: #7db8ea;
+  --celeste-ink: #a6d0f4;
+  --celeste-wash: #15283a;
+  --celeste-photo: #5e93c2;
+
+  --pass: #3dd68c;
+  --fail: #ff9592;
+}
+
+/* No-JS fallback: follow the system until next-themes sets data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #000000;
+    --bg-subtle: #0d0d0d;
+    --bg-hover: #161616;
+    --bg-active: #1f1f1f;
+
+    --line: #262626;
+    --line-strong: #404040;
+
+    --text: #ededed;
+    --text-muted: #a3a3a3;
+    --text-faint: #787878;
+
+    --selection: #1d3550;
+
+    --celeste: #7db8ea;
+    --celeste-ink: #a6d0f4;
+    --celeste-wash: #15283a;
+    --celeste-photo: #5e93c2;
+
+    --pass: #3dd68c;
+    --fail: #ff9592;
+  }
+}
+
+@property --count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
-  --color-bg-elevated: var(--bg-elevated);
   --color-bg-hover: var(--bg-hover);
+  --color-bg-active: var(--bg-active);
 
-  --color-line: var(--border);
-  --color-line-strong: var(--border-strong);
-  --color-line-logo: var(--border-logo);
-  --color-tree-line: var(--tree-line);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
   --color-text: var(--text);
-  --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
   --color-faint: var(--text-faint);
+  --color-celeste: var(--celeste);
+  --color-celeste-ink: var(--celeste-ink);
 
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
+
+  /*
+    Geist is a variable font, so every weight sits a notch above the usual
+    steps: regular text is 450, and the two emphasis weights move up with it.
+  */
+  --font-weight-normal: 450;
+  --font-weight-medium: 550;
+  --font-weight-semibold: 650;
+
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
-
-* {
-  border-color: var(--border);
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  color-scheme: light;
-  overflow-x: clip;
-  scrollbar-gutter: stable;
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) {
-    color-scheme: dark;
-  }
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-feature-settings: "cv11", "ss01";
-  font-variation-settings: "opsz" 32;
-}
-
-::selection {
-  background: var(--accent-soft);
-  color: var(--text);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
-  border: 3px solid var(--bg);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-faint);
-}
-
-.site-full-bleed {
-  height: 1px;
-  background: var(--border);
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-@layer utilities {
-  .icon-hover {
-    @apply transition-colors hover:text-black dark:hover:text-white;
-  }
-
-  .icon-group-hover {
-    @apply transition-colors group-hover:text-black dark:group-hover:text-white;
-  }
-
-  :root {
-    /* Prefer % over 100vw so frame lines match layout width (avoids scrollbar overflow). */
-    --site-frame-inset: max(0px, calc((100% - min(56rem, 100%)) / 2));
-    --site-frame-nav-inset: calc(var(--site-frame-inset) + 1.5rem);
-  }
-
-  .site-main {
-    @apply py-10 text-[15px] leading-7 text-secondary sm:py-16 md:py-20;
-  }
-
-  .site-main-inner {
-    @apply px-4 sm:px-8 md:px-10 lg:px-12;
-  }
-
-  .site-main-wide .site-main-inner {
-    @apply lg:px-16;
-  }
-
-  .site-text {
-    @apply w-full min-w-0 max-w-3xl;
-  }
-
-  .site-section {
-    @apply mt-10 border-t border-line pt-8 sm:mt-14 sm:pt-10 md:mt-16 md:pt-12;
-  }
-
-  .agent-skill-carousel-slide {
-    width: min(calc(100vw - 3rem), 20rem);
-  }
-
-  @keyframes agent-skill-carousel-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  .agent-skill-carousel-track {
-    animation: agent-skill-carousel-scroll 36s linear infinite;
-  }
-
-  .agent-skill-carousel:hover .agent-skill-carousel-track {
-    animation-play-state: paused;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .agent-skill-carousel {
-      overflow-x: auto;
-    }
-
-    .agent-skill-carousel-track {
-      animation: none;
-    }
-  }
-
-  @media (min-width: 896px) {
-    .site-nav-inset {
-      padding-left: var(--site-frame-inset);
-      padding-right: var(--site-frame-nav-inset);
-    }
-  }
-
-  .article-layout {
-    @apply grid max-w-full grid-cols-1 items-start overflow-x-clip;
-  }
-
-  .article-layout > * {
-    min-width: 0;
-  }
-
-  .article-layout-content {
-    @apply mx-auto min-w-0 w-full max-w-[42rem] self-start px-6 sm:px-10;
-  }
-
-  .article-layout-content-flush {
-    @apply relative min-w-0 w-full max-w-full overflow-hidden px-0;
-  }
-
-  .site-main-article {
-    @apply overflow-x-clip pt-0;
-  }
-
-  .site-main-article .article-layout-sidebar {
-    @apply pt-8 sm:pt-10;
-  }
-
-  @media (min-width: 1400px) {
-    .article-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 56rem) minmax(0, 1fr);
-    }
-
-    .article-layout-content {
-      @apply mx-0 max-w-none;
-    }
-
-    /* Center column sits exactly between the vertical frame lines. */
-    .site-main-article .article-layout {
-      grid-template-columns: var(--site-frame-inset) minmax(0, 1fr) var(--site-frame-inset);
-    }
-  }
-
-  .article-layout-sidebar {
-    @apply sticky top-16 hidden max-h-[calc(100vh-4rem)] w-full max-w-full self-start min-[1400px]:block;
-  }
-
-  .article-link {
-    cursor: pointer;
-    font-weight: 500;
-    color: #000;
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
-    transition: text-decoration-color 150ms ease;
-  }
-
-  .article-link:hover {
-    text-decoration-color: var(--accent);
-  }
-
-  [data-theme="dark"] .article-link {
-    color: #fff;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .article-link {
-      color: #fff;
-    }
-  }
-}
-
-/*
-  ---break---
-*/
-
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-/*
-  ---break---
-*/
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--line);
   }
-  body {
-    @apply bg-bg text-text;
-    max-width: 100%;
-  }
-  main {
-    overflow-x: visible;
-  }
+
   html {
-    @apply font-sans;
+    color-scheme: light;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) {
+      color-scheme: dark;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 450;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    overflow-x: clip;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
   }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text-muted);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 999px;
+    border: 3px solid var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-faint);
+  }
 }
 
-/* Dark tokens — after shadcn :root so cascade wins. Maps to Tailwind: border-line, bg-bg, etc. */
-[data-theme="dark"] {
-  --bg: #08090a;
-  --bg-subtle: #0c0d0e;
-  --bg-elevated: #0f1011;
-  --bg-hover: #16171a;
-  --border: #1c1e22;
-  --border-strong: #2a2d33;
-  --border-logo: #525760;
-  --text: #f7f8f8;
-  --text-secondary: #b3b7be;
-  --text-muted: #8a8f98;
-  --text-faint: #62666d;
-  --tree-line: #32353d;
-  --accent: #f2c94c;
-  --accent-soft: rgba(242, 201, 76, 0.18);
-  --c-indigo: #7c82ff;
-  --c-teal: #4cb9a2;
-  --c-coral: #eb5757;
-  --c-orange: #fc7840;
-  --c-yellow: #f2c94c;
-  --c-violet: #b59aff;
-  --c-blue: #5e9eff;
-  --c-green: #4cb782;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --input: #22252a;
-  --sidebar-border: #1c1e22;
-}
+@layer components {
+  /* Inline link and key phrase: a dotted underline; the text never moves. */
+  .link,
+  .mark {
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--text-muted);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: none;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #08090a;
-    --bg-subtle: #0c0d0e;
-    --bg-elevated: #0f1011;
-    --bg-hover: #16171a;
-    --border: #1c1e22;
-    --border-strong: #2a2d33;
-    --border-logo: #525760;
-    --text: #f7f8f8;
-    --text-secondary: #b3b7be;
-    --text-muted: #8a8f98;
-    --text-faint: #62666d;
-    --tree-line: #32353d;
-    --accent: #f2c94c;
-    --accent-soft: rgba(242, 201, 76, 0.18);
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --input: #22252a;
-    --sidebar-border: #1c1e22;
+  /*
+    Every underline on the site is dotted. `.mark` is emphasis on a key phrase:
+    it keeps the color of the text around it. `.link` is something you can
+    follow: darker text, and it answers the pointer.
+  */
+  .mark {
+    text-decoration-color: var(--celeste);
+  }
+
+  .link {
+    color: var(--text);
+    transition: text-decoration-color 150ms ease;
+  }
+
+  /*
+    Row: the one repeated object. Bleeds 16px past the column so the hover fill
+    reads as a soft plate behind the text instead of a box around it.
+  */
+  .row {
+    display: flex;
+    flex-direction: column;
+    margin-inline: -1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    text-align: left;
+    transition: background-color 150ms ease;
+  }
+
+  /*
+    Command line: the one place with a fill, a pale slab so the
+    command reads as something to run rather than more prose.
+  */
+  .command {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 26rem;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--bg-subtle);
+    color: var(--text);
+  }
+
+  .command-caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.1em;
+    margin-left: 0.15em;
+    vertical-align: -0.2em;
+    background: var(--celeste);
+    animation: caret 1.1s steps(1) infinite;
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .command-caret {
+      animation: none;
+    }
+  }
+
+  /*
+    Experience timeline (see experience-timeline.tsx), after evilrabbit's
+    Lifeline, with few lines: a 2px rule, a tick at each new year, a marker
+    where each job began. --at (0..1) places things along the rule by month.
+
+    Phone: the rule is vertical at --x, years to its left, jobs to its right;
+    --len is its length, 0.875rem a month.
+    Wide: the rule is horizontal at --y; jobs hang under it, and one marked
+    data-above sits over the year labels instead.
+  */
+  .lifeline {
+    --len: calc(var(--months) * 0.875rem);
+    --x: 3rem;
+    position: relative;
+    height: calc(var(--len) + 1.5rem);
+  }
+
+  .lifeline-rule {
+    position: absolute;
+    top: 0;
+    left: calc(var(--x) - 1px);
+    width: 2px;
+    height: var(--len);
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+
+  /*
+    A job's band: its color over its months. --lane stacks overlapping bands,
+    each lane one band plus a 2px gap further out (left here, up when wide).
+  */
+  .lifeline-band {
+    --w: 10px;
+    position: absolute;
+    top: calc(var(--at) * var(--len));
+    left: calc(var(--x) - var(--w) / 2 - var(--lane) * (var(--w) + 2px));
+    width: var(--w);
+    height: calc(var(--size) * var(--len));
+    /* Reads as translucent, but mixed with the page so the rule stays hidden. */
+    background: color-mix(in srgb, var(--band) 75%, var(--bg));
+  }
+
+  /* The current job has no end yet: its band thins out into the rule. */
+  .lifeline-band[data-ongoing] {
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  .lifeline-tick {
+    position: absolute;
+    top: calc(var(--at) * var(--len) - 1px);
+    left: calc(var(--x) - 0.4375rem);
+    width: 0.875rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+
+  .lifeline-label {
+    position: absolute;
+    top: calc(var(--at) * var(--len) - 0.625rem);
+    right: calc(100% - var(--x) + 1.375rem);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lifeline-now {
+    color: var(--text);
+  }
+
+
+  .lifeline-event {
+    position: absolute;
+    top: calc(var(--at) * var(--len) - 0.75rem);
+    left: calc(var(--x) + 1.5rem);
+    right: 0;
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .lifeline-mark {
+    position: absolute;
+    top: calc(var(--at) * var(--len) - 1px);
+    left: var(--x);
+    width: 1.125rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+
+  .lifeline-logo {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  @media (min-width: 40rem) {
+    .lifeline {
+      --y: 2.25rem;
+      --text-h: 4rem;
+      height: calc(var(--y) + 1.25rem + var(--text-h));
+    }
+
+    .lifeline[data-above] {
+      --y: calc(var(--text-h) + 3.75rem);
+    }
+
+    .lifeline-rule {
+      top: calc(var(--y) - 1px);
+      left: 0;
+      width: 100%;
+      height: 2px;
+    }
+
+    .lifeline-band {
+      top: calc(var(--y) - var(--w) / 2 - var(--lane) * (var(--w) + 2px));
+      left: calc(var(--at) * 100%);
+      width: calc(var(--size) * 100%);
+      height: var(--w);
+    }
+
+    .lifeline-band[data-ongoing] {
+      mask-image: linear-gradient(to right, black 55%, transparent);
+    }
+
+    .lifeline-tick {
+      top: calc(var(--y) - 0.4375rem);
+      left: calc(var(--at) * 100% - 1px);
+      width: 2px;
+      height: 0.875rem;
+    }
+
+    .lifeline-label {
+      top: calc(var(--y) - 2.375rem);
+      right: auto;
+      left: calc(var(--at) * 100%);
+    }
+
+    .lifeline-now {
+      translate: -100% 0;
+    }
+
+
+    /* Labels near the end shift left to stay inside; markers stay true. */
+    .lifeline-event {
+      top: calc(var(--y) + 1.25rem);
+      right: auto;
+      left: min(calc(var(--at) * 100%), calc(100% - 11.5rem));
+      width: max-content;
+      max-width: 13rem;
+    }
+
+    .lifeline-mark {
+      top: var(--y);
+      left: calc(var(--at) * 100% - 1px);
+      width: 2px;
+      height: 0.875rem;
+    }
+
+    /* Above the line: over the year labels, with a marker just long enough. */
+    .lifeline-event[data-above] {
+      top: auto;
+      bottom: calc(100% - var(--y) + 3.75rem);
+    }
+
+    .lifeline-mark[data-above] {
+      top: calc(var(--y) - 3.25rem);
+      height: 3.25rem;
+    }
+  }
+
+  /*
+    Drawing, once, when the timeline first comes into view (LifelinePlayer
+    sets data-armed after mount, then data-play). A playhead crosses the rule
+    in --draw; anything at --at appears as the head reaches it. Bands grow
+    behind the head; a band that overlaps another grows on top of it, then
+    springs out into its own row. Afterwards a light keeps running along the
+    current job. Timing is linear so everything stays in step with the head.
+  */
+  .lifeline {
+    --draw: 2400ms;
+    --clip-from: inset(0 0 100% 0);
+    --pop-from: 0 1;
+  }
+
+  .lifeline-band {
+    --grow-from: 1 0;
+    --lift-from: calc(var(--lane) * (var(--w) + 2px)) 0;
+    transform-origin: center top;
+    overflow: hidden;
+  }
+
+  .lifeline-mark {
+    transform-origin: left center;
+  }
+
+  .lifeline-head {
+    display: none;
+  }
+
+  .lifeline[data-armed] .lifeline-head {
+    display: block;
+    position: absolute;
+    left: calc(var(--x) - 0.625rem);
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--text) 60%, transparent);
+    animation: lifeline-head-y var(--draw) linear both;
+  }
+
+  .lifeline[data-armed] .lifeline-rule {
+    animation: lifeline-clip var(--draw) linear both;
+  }
+
+  .lifeline[data-armed] .lifeline-band {
+    animation:
+      lifeline-grow calc(var(--size) * var(--draw)) linear
+        calc(var(--at) * var(--draw)) both,
+      lifeline-lift 700ms var(--ease-spring)
+        calc((var(--at) + var(--size)) * var(--draw) + 80ms) both;
+  }
+
+  .lifeline[data-armed] .lifeline-tick {
+    animation: lifeline-pop 320ms var(--ease-out)
+      calc(var(--at) * var(--draw)) both;
+  }
+
+  .lifeline[data-armed] .lifeline-mark {
+    animation: lifeline-pop 380ms var(--ease-out)
+      calc(var(--at) * var(--draw) + 60ms) both;
+  }
+
+  .lifeline[data-armed] .lifeline-label {
+    animation: lifeline-rise 420ms var(--ease-out)
+      calc(var(--at) * var(--draw)) both;
+  }
+
+  .lifeline[data-armed] .lifeline-event {
+    animation: lifeline-arrive 560ms var(--ease-out)
+      calc(var(--at) * var(--draw) + 140ms) both;
+  }
+
+  /* After the drawing: a soft light runs along the current job, toward now. */
+  .lifeline[data-armed] .lifeline-band[data-ongoing]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, white 70%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 100% 40%;
+    background-repeat: no-repeat;
+    animation: lifeline-shine-y 2.6s var(--ease-in-out)
+      calc(var(--draw) + 400ms) infinite both;
+  }
+
+  .lifeline:not([data-play]) * ,
+  .lifeline:not([data-play]) *::after {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes lifeline-head-y {
+    from {
+      top: -1px;
+    }
+    92% {
+      opacity: 1;
+    }
+    to {
+      top: calc(var(--len) - 1px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes lifeline-head-x {
+    from {
+      left: -1px;
+    }
+    92% {
+      opacity: 1;
+    }
+    to {
+      left: calc(100% - 1px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes lifeline-clip {
+    from {
+      clip-path: var(--clip-from);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes lifeline-grow {
+    from {
+      scale: var(--grow-from);
+    }
+  }
+
+  @keyframes lifeline-lift {
+    from {
+      translate: var(--lift-from);
+    }
+  }
+
+  @keyframes lifeline-pop {
+    from {
+      scale: var(--pop-from);
+      opacity: 0;
+    }
+  }
+
+  @keyframes lifeline-rise {
+    from {
+      translate: 0 4px;
+      opacity: 0;
+    }
+  }
+
+  @keyframes lifeline-arrive {
+    from {
+      translate: 0 6px;
+      opacity: 0;
+      filter: blur(4px);
+    }
+  }
+
+  @keyframes lifeline-shine-y {
+    from {
+      background-position: 0 -60%;
+    }
+    70%,
+    to {
+      background-position: 0 160%;
+    }
+  }
+
+  @keyframes lifeline-shine-x {
+    from {
+      background-position: -60% 0;
+    }
+    70%,
+    to {
+      background-position: 160% 0;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .lifeline {
+      --clip-from: inset(0 100% 0 0);
+      --pop-from: 1 0;
+    }
+
+    .lifeline-band {
+      --grow-from: 0 1;
+      --lift-from: 0 calc(var(--lane) * (var(--w) + 2px));
+      transform-origin: left center;
+    }
+
+    .lifeline-mark {
+      transform-origin: center top;
+    }
+
+    .lifeline-mark[data-above] {
+      transform-origin: center bottom;
+    }
+
+    .lifeline[data-armed] .lifeline-head {
+      top: calc(var(--y) - 0.625rem);
+      left: auto;
+      width: 2px;
+      height: 1.25rem;
+      animation-name: lifeline-head-x;
+    }
+
+    .lifeline[data-armed] .lifeline-band[data-ongoing]::after {
+      background-image: linear-gradient(
+        to right,
+        transparent 0%,
+        color-mix(in srgb, white 70%, transparent) 50%,
+        transparent 100%
+      );
+      background-size: 40% 100%;
+      animation-name: lifeline-shine-x;
+    }
+  }
+
+  .lifeline-company {
+    color: var(--text);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lifeline-company:hover {
+      text-decoration-color: var(--text-muted);
+    }
+  }
+
+  /*
+    Frosted glass over details that can't be shown yet (see ObscuredDetails
+    in work-path.tsx). The pane is a little larger than the text it covers,
+    blurs what's behind it (Tailwind's backdrop utilities on the element;
+    the CSS pipeline drops a raw backdrop-filter here), carries a faint celeste tint, a lit top edge and
+    and a hairline border. The note sits on the glass as a small pill.
+  */
+  .glass {
+    position: absolute;
+    inset: -0.75rem -1rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+    background:
+      linear-gradient(
+        160deg,
+        color-mix(in oklab, var(--celeste-wash) 45%, transparent),
+        transparent 55%
+      ),
+      color-mix(in oklab, var(--bg) 55%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #fff 70%, transparent),
+      0 1px 2px color-mix(in oklab, var(--text) 4%, transparent);
+  }
+
+  [data-theme="dark"] .glass {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #fff 7%, transparent),
+      0 1px 2px #0006;
+  }
+
+  .glass-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in oklab, var(--bg) 85%, transparent);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    box-shadow: 0 1px 3px color-mix(in oklab, var(--text) 6%, transparent);
+  }
+
+  .glass-note svg {
+    color: var(--celeste-ink);
+  }
+
+  /*
+    Article index (see article-toc.tsx): fixed in the left margin, hidden
+    until the title scrolls away. The current section gets the text color
+    and a short celeste rule.
+  */
+  .toc {
+    position: fixed;
+    top: 7rem;
+    left: 2rem;
+    width: 12rem;
+    max-height: calc(100vh - 10rem);
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .toc[data-visible] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .toc-link {
+    position: relative;
+    display: block;
+    color: var(--text-muted);
+    transition: color 150ms ease;
+  }
+
+  .toc-link::before {
+    content: "";
+    position: absolute;
+    top: 0.2em;
+    bottom: 0.2em;
+    left: -0.75rem;
+    width: 2px;
+    border-radius: 999px;
+    background: var(--celeste);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .toc-link[aria-current] {
+    color: var(--text);
+  }
+
+  .toc-link[aria-current]::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .toc-link:hover {
+      color: var(--text);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc {
+      transition: none;
+    }
+  }
+
+  /* Prose never runs the full column; rows do. */
+  .measure {
+    max-width: 65ch;
+  }
+
+  /*
+    Workflow flowchart ("How I like to work with AI"). No boxes: a stage is a name, a
+    sentence and its skills, and thin arrows connect them. Each arrow carries
+    one beam (dark head, fading tail); as it arrives, the next one leaves.
+    Arrows start at different points of their loop, so they never move in step.
+  */
+  .flow-detail {
+    color: var(--text-muted);
+    transition: color 200ms ease;
+  }
+
+  .flow-node[data-active="true"] .flow-detail {
+    color: var(--text);
+  }
+
+  .flow-edge {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+
+  .flow-arrow {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .flow-outcome[data-outcome="pass"] {
+    color: var(--pass);
+  }
+
+  .flow-outcome[data-outcome="fail"] {
+    color: var(--fail);
+  }
+
+  /*
+    One layer of a connector's beam (see `beamLayers`). The path length is
+    normalised to 1 and each layer's dash pattern adds up to 1, so one loop
+    moves the beam exactly one path length: seamless, one beam in transit.
+    `--beam` is the layer's own length; starting the offset there makes every
+    layer end at the same head. Constant motion, so the timing is linear.
+  */
+  .flow-beam {
+    fill: none;
+    stroke: var(--celeste-ink);
+    stroke-width: 1.5;
+    stroke-dashoffset: var(--beam);
+    animation: flow-beam 1500ms linear infinite;
+    animation-play-state: paused;
+  }
+
+  [data-running="true"] > g > .flow-beam {
+    animation-play-state: running;
+  }
+
+  @keyframes flow-beam {
+    from {
+      stroke-dashoffset: var(--beam);
+    }
+
+    to {
+      stroke-dashoffset: calc(var(--beam) - 1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-beam {
+      display: none;
+    }
+  }
+
+  /*
+    Mermaid diagrams. Colors come from the theme variables passed at render
+    time; these rules only flatten what Mermaid adds on its own: node drop
+    shadows, and half-transparent label plates that let edges show through
+    the text.
+  */
+  .diagram svg {
+    display: block;
+    margin-inline: auto;
+    height: auto;
+  }
+
+  .diagram .node :is(rect, polygon, circle, ellipse, path) {
+    filter: none !important;
+  }
+
+  .diagram .edgeLabel rect {
+    fill: var(--bg) !important;
+    opacity: 1 !important;
+  }
+
+  .diagram :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+    background-color: var(--bg) !important;
+  }
+
+  .diagram .edgeLabel p {
+    color: var(--text-muted);
+  }
+
+  /*
+    Count-up. The number lives in a registered integer property, so CSS can
+    interpolate it and print it through a counter: no JavaScript, and it
+    replays on every load. Browsers without @property show the final value.
+  */
+  .count {
+    --count: var(--to);
+
+    counter-reset: count var(--count);
+    animation: count-up 1600ms var(--ease-out) 120ms backwards;
+  }
+
+  .count::after {
+    content: counter(count);
+  }
+
+  @keyframes count-up {
+    from {
+      --count: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .count {
+      animation: none;
+    }
+  }
+
+  .row:focus-visible {
+    outline-offset: 0;
+    border-radius: 0.5rem;
+  }
+
+  /*
+    Article icons (see article-icon.tsx): Lucide line icons, muted at rest,
+    celeste while their row is hovered, each with its own small motion.
+  */
+  .row-icon {
+    display: block;
+    color: var(--text-muted);
+    transform-origin: center;
+    transition: color 150ms ease;
+  }
+
+  /*
+    Icon motion. Held states (the cutlery lifting, the shield squaring up)
+    are transitions, so they ease back if the pointer leaves halfway. One-off
+    gestures (a line drawing itself, the flask swirling) are keyframes that
+    end where they started. Every part turns on its own anchor.
+  */
+  .row-icon * {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 420ms var(--ease-spring);
+  }
+
+  /*
+    Taste: fork and knife are rigid groups, each pivoting on the bottom of
+    its handle. They tip toward each other, clink at the top, and spring
+    back upright.
+  */
+  .mark-fork,
+  .mark-knife {
+    transform-box: view-box;
+  }
+
+  .mark-fork {
+    transform-origin: 7px 22px;
+  }
+
+  .mark-knife {
+    transform-origin: 21px 22px;
+  }
+
+  .mark-fork *,
+  .mark-knife * {
+    transition: none;
+  }
+
+  @keyframes mark-clink-fork {
+    35% {
+      transform: rotate(7deg);
+    }
+    55% {
+      transform: rotate(4deg);
+    }
+  }
+
+  @keyframes mark-clink-knife {
+    35% {
+      transform: rotate(-7deg);
+    }
+    55% {
+      transform: rotate(-4deg);
+    }
+  }
+
+  .mark-route path {
+    stroke-dasharray: 48;
+  }
+
+  .mark-shield path:nth-child(2),
+  .mark-checklist path:nth-child(n + 4) {
+    stroke-dasharray: 10;
+  }
+
+  .mark-checklist path:nth-child(-n + 3) {
+    transform-origin: 0% 50%;
+  }
+
+  .mark-flask {
+    transform-origin: 50% 0%;
+  }
+
+  @keyframes mark-draw-route {
+    from {
+      stroke-dashoffset: 48;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes mark-draw {
+    from {
+      stroke-dashoffset: 10;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes mark-pop {
+    40% {
+      transform: scale(1.3);
+    }
+  }
+
+  @keyframes mark-extend {
+    from {
+      transform: scaleX(0.35);
+    }
+  }
+
+  /* A swirl that settles: each swing smaller than the last. */
+  @keyframes mark-swirl {
+    20% {
+      transform: rotate(-12deg);
+    }
+    45% {
+      transform: rotate(8deg);
+    }
+    68% {
+      transform: rotate(-4deg);
+    }
+    86% {
+      transform: rotate(1.5deg);
+    }
+  }
+
+  /* The liquid lags the glass, tilting the other way. */
+  @keyframes mark-slosh {
+    25% {
+      transform: rotate(7deg);
+    }
+    50% {
+      transform: rotate(-10deg);
+    }
+    74% {
+      transform: rotate(5deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row-icon,
+    .row-icon * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  .row-interactive:active {
+    background-color: var(--bg-active);
+    transition-duration: 0ms;
+  }
+
+  /* Small text controls (copy, filters, theme): quiet until touched. */
+  .control {
+    color: var(--text-muted);
+    transition:
+      color 150ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .control:active {
+    transform: scale(0.97);
+  }
+
+  .control[aria-pressed="true"],
+  .control[aria-current="true"] {
+    color: var(--text);
+  }
+
+  /* Sticky hover on touch is a tell; only pointer devices get hover states. */
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: var(--text);
+    }
+
+    .row-interactive:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .row-interactive:hover .row-icon {
+      color: var(--celeste-ink);
+    }
+
+    /* Each icon acts out its article while its row is hovered. */
+    .row-interactive:hover .mark-fork {
+      animation: mark-clink-fork 620ms var(--ease-out);
+    }
+
+    .row-interactive:hover .mark-knife {
+      animation: mark-clink-knife 620ms var(--ease-out);
+    }
+
+    .row-interactive:hover .mark-route path {
+      animation: mark-draw-route 650ms var(--ease-out);
+    }
+
+    .row-interactive:hover .mark-route circle:first-child {
+      animation: mark-pop 360ms var(--ease-out);
+    }
+
+    .row-interactive:hover .mark-route circle:last-child {
+      animation: mark-pop 360ms 480ms var(--ease-out);
+    }
+
+    .row-interactive:hover .mark-shield path:first-child {
+      transform: scale(1.08);
+    }
+
+    .row-interactive:hover .mark-shield path:nth-child(2) {
+      animation: mark-draw 420ms 100ms var(--ease-out) both;
+    }
+
+    .row-interactive:hover .mark-checklist path:nth-child(-n + 3) {
+      animation: mark-extend 420ms var(--ease-out) both;
+    }
+
+    .row-interactive:hover .mark-checklist path:nth-child(2) {
+      animation-delay: 140ms;
+    }
+
+    .row-interactive:hover .mark-checklist path:nth-child(3) {
+      animation-delay: 280ms;
+    }
+
+    .row-interactive:hover .mark-checklist path:nth-child(5) {
+      animation: mark-draw 360ms var(--ease-out) both;
+    }
+
+    .row-interactive:hover .mark-checklist path:nth-child(4) {
+      animation: mark-draw 360ms 280ms var(--ease-out) both;
+    }
+
+    .row-interactive:hover .mark-flask {
+      animation: mark-swirl 900ms var(--ease-out);
+    }
+
+    .row-interactive:hover .mark-flask path:nth-child(2) {
+      animation: mark-slosh 900ms var(--ease-out);
+    }
+
+    .control:hover {
+      color: var(--text);
+    }
+  }
+
+  /*
+    Entrance. One wave per page: each block sets its own delay and travel
+    (the lead moves furthest, the footer only fades). CSS-only, so content is
+    never gated on JavaScript.
+  */
+  .enter {
+    animation: enter 450ms var(--ease-out) backwards;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--enter-y, 8px));
+      filter: blur(3px);
+    }
+  }
+
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter {
+      animation: enter-fade 200ms ease backwards;
+      animation-delay: 0ms;
+    }
+  }
+
+  /* Two labels share one grid cell and crossfade through a touch of blur. */
+  .swap {
+    display: inline-grid;
+    vertical-align: baseline;
+  }
+
+  .swap > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 200ms ease,
+      filter 200ms ease;
+  }
+
+  .swap > [data-hidden="true"] {
+    opacity: 0;
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  /* Disclosure panel: grid rows animate the height, the content fades with it. */
+  /* Closing is the system answering, so it is quicker than opening. */
+  .disclosure {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 180ms var(--ease-out),
+      opacity 150ms ease;
+  }
+
+  .disclosure[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 250ms var(--ease-out),
+      opacity 200ms ease;
+  }
+
+  .disclosure > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .disclosure {
+      transition: opacity 150ms ease;
+    }
+
+    .control:active {
+      transform: none;
+    }
   }
 }

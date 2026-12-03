@@ -15,15 +15,23 @@ export const profile = {
   email: "solanodz.dev@gmail.com",
   phone: "+54 381 664 0453",
   summary:
-    "AI Engineer with experience building and deploying production-grade AI systems — from LLM-powered backends and RAG pipelines to computer vision and automation workflows. I work autonomously in fast-moving environments, taking ownership from prototype to production and iterating based on real usage and stakeholder feedback.",
+    "AI Engineer with experience building and deploying production-grade AI systems — from LLM-powered backends and RAG pipelines to multimodal search and automation workflows. I work autonomously in fast-moving environments, taking ownership from prototype to production and iterating based on real usage and stakeholder feedback.",
   links: [
-    { label: "GitHub", href: "https://github.com/solanodz", handle: "solanodz" },
+    {
+      label: "GitHub",
+      href: "https://github.com/solanodz",
+      handle: "solanodz",
+    },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/solanodz",
       handle: "in/solanodz",
     },
-    { label: "Email", href: "mailto:solanodz.dev@gmail.com", handle: "solanodz.dev@gmail.com" },
+    {
+      label: "Email",
+      href: "mailto:solanodz.dev@gmail.com",
+      handle: "solanodz.dev@gmail.com",
+    },
   ],
 };
 
@@ -69,6 +77,8 @@ export type Experience = {
   icon: IconName;
   logo?: string;
   logoBackground?: string;
+  /** The company's own color, taken from its logo; paints its timeline band. */
+  brandColor?: string;
   website?: string;
   obscureDetails?: boolean;
   obscureDetailsMessage?: string;
@@ -91,6 +101,7 @@ export const experience: Experience[] = [
     icon: "briefcase",
     logo: "/pi-consulting-logo.png",
     logoBackground: "bg-black",
+    brandColor: "#f2e000",
     website: "https://piconsulting.com.ar/",
     obscureDetails: true,
     obscureDetailsMessage: "Recently started",
@@ -116,6 +127,7 @@ export const experience: Experience[] = [
     color: "teal",
     icon: "briefcase",
     logo: "/tecbi_logo.jpeg",
+    brandColor: "#5fc032",
     website: "https://tecnologiabi.com/",
     summary:
       "Design and deployment of production AI systems for multiple clients — direct stakeholder contact and ownership from prototype through iteration in production.",
@@ -130,7 +142,6 @@ export const experience: Experience[] = [
       "Docker",
       "n8n",
       "Vector DBs",
-      "Computer Vision",
     ],
     clients: [
       {
@@ -347,6 +358,8 @@ export const experience: Experience[] = [
     color: "indigo",
     icon: "sparkles",
     logo: "/develative_logo.jpeg",
+    // The logo is black and white, so the band follows the text color.
+    brandColor: "var(--text)",
     website: "https://develative.com/",
     summary:
       "Venture capital startup. Built AI-driven automation workflows to support an internal investment management platform.",
@@ -422,14 +435,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: "Automation & infra",
-    items: [
-      "Docker",
-      "n8n",
-      "Zapier",
-      "Git / GitHub",
-      "Vercel",
-      "MCP servers",
-    ],
+    items: ["Docker", "n8n", "Zapier", "Git / GitHub", "Vercel", "MCP servers"],
   },
 ];
 
@@ -448,14 +454,7 @@ export const agentSkills: AgentSkillGroup[] = [
     summary:
       "My npm skill pack — install once, then agents follow scope, verify, and resume workflows.",
     owned: true,
-    items: [
-      "Scaffold",
-      "Audit",
-      "State",
-      "Lifecycle",
-      "Scope",
-      "Verification",
-    ],
+    items: ["Scaffold", "Audit", "State", "Lifecycle", "Scope", "Verification"],
   },
   {
     label: "Matt Pocock",
@@ -493,7 +492,14 @@ export const agentSkills: AgentSkillGroup[] = [
     label: "Cursor",
     href: "https://cursor.com/docs/context/skills",
     summary: "Reviews, PR workflow, and agent tooling.",
-    items: ["Review", "SDK", "Babysit", "Split to PRs", "Create skill", "Bugbot review"],
+    items: [
+      "Review",
+      "SDK",
+      "Babysit",
+      "Split to PRs",
+      "Create skill",
+      "Bugbot review",
+    ],
   },
   {
     label: "Supabase",
@@ -504,7 +510,34 @@ export const agentSkills: AgentSkillGroup[] = [
   {
     label: "Writing",
     summary: "Blog posts, articles, and long-form drafts.",
-    items: ["Edit article", "Writing shape", "Writing fragments", "Writing beats"],
+    items: [
+      "Edit article",
+      "Writing shape",
+      "Writing fragments",
+      "Writing beats",
+    ],
+  },
+];
+
+export type Project = {
+  name: string;
+  href: string;
+  description: string;
+  /** Short context on the right of the name: what kind of project it is. */
+  kind: string;
+  /** Optional line under the description, e.g. how to try it. */
+  note?: string;
+};
+
+/** Public work anyone can open. Client work lives in `experience`. */
+export const projects: Project[] = [
+  {
+    name: "Harness Engineering",
+    href: "https://github.com/solanodz/harness-engineering-skills",
+    kind: "Open source · npm",
+    description:
+      "Agent skills for Cursor, Claude Code, and Codex that keep agent loops scoped, verified, and resumable.",
+    note: "npx harness-skills install",
   },
 ];
 

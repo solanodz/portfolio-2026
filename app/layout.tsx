@@ -1,32 +1,32 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Geist } from "next/font/google";
-import { SiteFrame } from "./components/site-frame";
-import { SiteNav } from "./components/site-nav";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+
+import { SiteFooter } from "./components/site-footer";
+import { SiteHeader } from "./components/site-header";
 import { ThemeProvider } from "./components/theme-provider";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const inter = Inter({
-  variable: "--font-inter",
+/** The site's only typeface, for titles and text alike. */
+const sans = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
+/** Code only: the monospaced cut of the same family. */
+const mono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
-
-const siteUrl = "https://solanodz.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Solano de Zuasnabar — AI Engineer",
   description:
-    "AI Engineer & Data Scientist building production-grade AI systems: LLM backends, RAG pipelines, computer vision and automation.",
+    "AI Engineer & Data Scientist building production-grade AI systems: LLM backends, RAG pipelines, multimodal search and automation.",
   authors: [{ name: "Solano de Zuasnabar" }],
   keywords: [
     "AI Engineer",
@@ -39,11 +39,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solano de Zuasnabar — AI Engineer",
     description:
-      "Building production-grade AI systems: LLM backends, RAG pipelines, computer vision and automation.",
+      "Building production-grade AI systems: LLM backends, RAG pipelines, multimodal search and automation.",
     url: siteUrl,
     siteName: "Solano de Zuasnabar",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -54,14 +61,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", inter.variable, mono.variable, "font-sans", geist.variable)}
+      className={cn(sans.variable, mono.variable)}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-bg font-sans text-text">
+      <body>
         <ThemeProvider>
-          <SiteNav />
-          <SiteFrame />
-          {children}
+          <div className="mx-auto w-full max-w-3xl px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </div>
         </ThemeProvider>
       </body>
     </html>

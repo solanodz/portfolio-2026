@@ -1,186 +1,152 @@
-import {
-  ArrowUpRight,
-  Code2,
-  Link2,
-  Mail,
-} from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
-import { cn } from "@/lib/utils";
-import { AgentWorkflow } from "./components/agent-workflow";
-import { RoleTitle } from "./components/text-marker";
-import { AdditionalWork } from "./components/additional-work";
-import { CopyEmailButton } from "./components/copy-email-button";
-import { sectionViewAllLinkClass } from "./components/link-styles";
-import { SiteFooter } from "./components/site-footer";
-import { SkillGroups } from "./components/skill-groups";
-import { WorkPath } from "./components/work-path";
-import { experience, languages, profile } from "./data";
-import { formatTotalExperienceLabel } from "@/lib/experience-duration";
+import { ExperienceTimeline } from "./components/experience-timeline";
+import { CommandLine } from "./components/command-line";
+import { CopyText } from "./components/copy-text";
+import { MarkedText } from "./components/marked-text";
+import { Row, RowList } from "./components/row";
+import { Section } from "./components/section";
+import { profile, projects } from "./data";
+import { getLatestPublishedArticles } from "@/lib/articles";
+import { ArticleIcon } from "./components/article-icon";
 
-function SectionLabel({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <h2 className={cn("mb-6 text-sm font-medium text-muted", className)}>
-      {children}
-    </h2>
-  );
-}
+// "Now" and the job durations come from the date the page was rendered, so
+// regenerate it once a day instead of keeping the build date forever.
+export const revalidate = 86400;
 
-const linkIcons = {
-  GitHub: Code2,
-  LinkedIn: Link2,
-  Email: Mail,
-} as const;
+const sectionGap = "mt-12 sm:mt-14";
 
-const headerLinkClass =
-  "group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-text";
+/** The phrases of the summary that carry the pitch; they get the dotted underline. */
+const summaryKeyPhrases = [
+  "production-grade AI systems",
+  "prototype to production",
+];
 
-function HeaderLink({
-  href,
-  icon: Icon,
-  children,
-  external = false,
-}: {
-  href: string;
-  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  children: React.ReactNode;
-  external?: boolean;
-}) {
-  const isExternal = external || href.startsWith("http");
-
-  return (
-    <a
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      className={headerLinkClass}
-    >
-      {Icon ? (
-        <Icon
-          className="icon-group-hover h-3.5 w-3.5 shrink-0 text-faint"
-          strokeWidth={1.75}
-        />
-      ) : null}
-      {children}
-    </a>
-  );
-}
-
-function RoleLine({ role }: { role: string }) {
-  return (
-    <p className="mb-4 text-lg font-semibold leading-snug sm:mb-5 sm:text-xl">
-      <RoleTitle>{role}</RoleTitle>
-    </p>
-  );
+function linkFor(label: string) {
+  return profile.links.find((link) => link.label === label);
 }
 
 export default async function Home() {
+  const articles = await getLatestPublishedArticles(5);
+  const github = linkFor("GitHub");
+  const linkedin = linkFor("LinkedIn");
+
   return (
-    <main className="site-main mx-auto w-full max-w-4xl">
-      <div className="site-main-inner">
-      <div className="site-text">
-      <header>
-        <h1 className="text-[1.625rem] font-semibold leading-tight tracking-tight text-text sm:text-2xl md:text-[2rem]">
-          {profile.name}
-        </h1>
-        <RoleLine role={profile.role} />
-        <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
-          <span className="inline-flex items-center gap-3">
-            <Image
-              src="/AR_flag.svg"
-              alt=""
-              width={20}
-              height={15}
-              className="h-4 w-5 shrink-0 rounded-[3px] border border-line"
-              aria-hidden
-            />
-            <span>{profile.location}</span>
-          </span>
+    <main>
+      <h1 className="sr-only">
+        {profile.name}, {profile.role}
+      </h1>
+
+      <Section title="About" enterDelay={70}>
+        <p className="measure leading-[1.65] text-muted">
+          <MarkedText text={profile.summary} phrases={summaryKeyPhrases} />
         </p>
+      </Section>
 
-        <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
-          {profile.links.map((link) => {
-            const Icon = linkIcons[link.label as keyof typeof linkIcons];
+      <Section
+        title="Experience"
+        action={{ href: "/experience", label: "View all" }}
+        enterDelay={130}
+        className={sectionGap}
+      >
+        <ExperienceTimeline />
+      </Section>
 
-            if (link.label === "Email") {
-              return (
-                <CopyEmailButton
-                  key={link.label}
-                  email={profile.email}
-                  className={headerLinkClass}
-                >
-                  {link.label}
-                </CopyEmailButton>
-              );
-            }
+      {projects.length > 0 ? (
+        <Section title="Projects" enterDelay={150} rows className={sectionGap}>
+          <RowList>
+            {projects.map((project) => (
+              <li key={project.name} className="row">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link min-w-0"
+                  >
+                    {project.name}
+                  </a>
+                  <span className="shrink-0 text-sm text-muted">
+                    {project.kind}
+                  </span>
+                </span>
+                <span className="text-muted">{project.description}</span>
+                {project.note ? <CommandLine command={project.note} /> : null}
+              </li>
+            ))}
+          </RowList>
+        </Section>
+      ) : null}
 
-            return (
-              <HeaderLink key={link.label} href={link.href} icon={Icon}>
-                {link.label}
-              </HeaderLink>
-            );
-          })}
-        </div>
-      </header>
+      <Section
+        title="How I like to work with AI"
+        action={{ href: "/workflow", label: "View" }}
+        enterDelay={170}
+        className={sectionGap}
+      >
+        <p className="measure leading-[1.65] text-muted">
+          Agents do most of the typing; skills hold them to scope, tests, and
+          evidence. The loop every request goes through, and what I use for it,
+          has its own page.
+        </p>
+      </Section>
 
-      <p className="mt-8 sm:mt-10">{profile.summary}</p>
+      {articles.length > 0 ? (
+        <Section
+          title="Writing"
+          action={{ href: "/blog", label: "View all" }}
+          enterDelay={190}
+          rows
+          className={sectionGap}
+        >
+          <RowList>
+            {articles.map((article) => (
+              <li key={article.slug}>
+                <Row
+                  href={`/blog/${article.slug}`}
+                  title={article.metadata.title}
+                  description={article.metadata.summary}
+                  icon={<ArticleIcon slug={article.slug} />}
+                />
+              </li>
+            ))}
+          </RowList>
+        </Section>
+      ) : null}
 
-      <section className="site-section">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
-          <div className="min-w-0">
-            <SectionLabel className="mb-0">Experience</SectionLabel>
-            <p className="mt-1 font-mono text-xs text-faint">
-              Total experience: {formatTotalExperienceLabel(experience)}
-            </p>
-          </div>
-          <Link href="/experience" className={sectionViewAllLinkClass}>
-            View all
-            <ArrowUpRight className="h-3 w-3 shrink-0" strokeWidth={1.5} />
-          </Link>
-        </div>
-        <WorkPath />
-      </section>
-      </div>
-      </div>
-
-      <div className="site-main-inner">
-        <AgentWorkflow />
-      </div>
-
-      <div className="site-main-inner">
-      <div className="site-text">
-      <section className="site-section">
-        <SectionLabel>Stack &amp; Tools</SectionLabel>
-        <SkillGroups />
-      </section>
-
-      <section className="site-section">
-        <SectionLabel>Also worked on</SectionLabel>
-        <AdditionalWork />
-      </section>
-
-      <section className="site-section">
-        <SectionLabel>Languages</SectionLabel>
-        <div className="space-y-1">
-          {languages.map((lang) => (
-            <p key={lang.name}>
-              <strong className="font-semibold text-text">{lang.name}</strong> —{" "}
-              {lang.level}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      </div>
-      </div>
-
-      <SiteFooter />
+      <Section title="Contact" enterDelay={230} className={sectionGap}>
+        <p className="measure leading-[1.65] text-muted">
+          Reach me at{" "}
+          <CopyText
+            value={profile.email}
+            copiedLabel="Copied to clipboard"
+            labelClassName="link"
+          >
+            {profile.email}
+          </CopyText>
+          {github || linkedin ? ", or find me on " : "."}
+          {github ? (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              GitHub
+            </a>
+          ) : null}
+          {github && linkedin ? " and " : null}
+          {linkedin ? (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              LinkedIn
+            </a>
+          ) : null}
+          {github || linkedin ? "." : null}
+        </p>
+      </Section>
     </main>
   );
 }

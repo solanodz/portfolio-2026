@@ -172,3 +172,4 @@ export function formatTotalExperienceLabel(
 ) {
   return formatDurationLabel(getTotalExperienceMonths(roles, now));
 }
+
