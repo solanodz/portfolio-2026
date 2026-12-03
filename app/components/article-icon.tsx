@@ -1,6 +1,9 @@
 import {
+  Dices,
   FlaskConical,
+  Hourglass,
   ListChecks,
+  Puzzle,
   Route,
   ShieldCheck,
   type LucideIcon,
@@ -47,6 +50,9 @@ function Utensils(props: LucideProps) {
  * - assume the model is wrong: a shield with a check, a firm pulse
  * - skills that agents follow: a checklist, the checks redraw
  * - evals: a flask, it swirls
+ * - thinking fast and slow: an hourglass, it turns over
+ * - essence and accident: a puzzle piece, it tilts into place
+ * - fooled by randomness: dice, they roll a quarter turn
  */
 const marks: Record<string, { name: string; Icon: LucideIcon }> = {
   "if-you-want-good-taste-you-have-to-eat": {
@@ -57,6 +63,9 @@ const marks: Record<string, { name: string; Icon: LucideIcon }> = {
   "shipping-ai-systems": { name: "shield", Icon: ShieldCheck },
   "writing-agent-skills": { name: "checklist", Icon: ListChecks },
   "evaluating-llm-features": { name: "flask", Icon: FlaskConical },
+  "a-machine-that-only-thinks-fast": { name: "hourglass", Icon: Hourglass },
+  "whats-left-when-code-is-cheap": { name: "puzzle", Icon: Puzzle },
+  "fooled-by-one-good-run": { name: "dice", Icon: Dices },
 };
 
 export function ArticleIcon({ slug }: { slug: string }) {

@@ -502,12 +502,416 @@ function RegressionSheet() {
   );
 }
 
+/**
+ * The article's cover: one question, two routes. The fast route is short and
+ * lands on the intuitive answer; the slow route winds, costs more, and lands
+ * on the right one. The slow line carries the site's one accent.
+ */
+function TwoSystems() {
+  const slow =
+    "M40 120 C 90 120, 105 175, 150 178 C 200 181, 205 132, 178 128 " +
+    "C 150 124, 150 190, 215 196 C 285 202, 300 150, 342 150 " +
+    "C 385 150, 388 200, 355 202 C 322 204, 335 158, 410 166 " +
+    "C 470 172, 495 178, 520 180";
+
+  return (
+    <Figure caption="The same question, two routes. The fast one arrives first and feels finished. The slow one costs more and gets there.">
+      <svg
+        viewBox="0 0 640 270"
+        role="img"
+        aria-labelledby="two-systems-title two-systems-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="two-systems-title">Thinking fast and thinking slow</title>
+        <desc id="two-systems-desc">
+          A line starts at a question and splits in two. A short, direct line
+          rises quickly to the answer ten cents, labelled fast, fluent and
+          wrong. A long line winds through several loops before it reaches the
+          answer five cents, labelled slow, effortful and right.
+        </desc>
+
+        <text x={40} y={94} fontSize={15} fill={muted}>
+          the question
+        </text>
+
+        {/* System 1: short and sure of itself. */}
+        <path
+          d="M40 120 C 150 120, 185 70, 262 64"
+          fill="none"
+          stroke={muted}
+          strokeWidth={2}
+          strokeLinecap="round"
+        />
+        <circle cx={262} cy={64} r={5} fill={muted} />
+        <text x={278} y={62} fontSize={22} fontWeight={600} fill={text}>
+          10¢
+        </text>
+        <text x={278} y={84} fontSize={15} fill={faint}>
+          fast, fluent, wrong
+        </text>
+
+        {/* System 2: longer, looping, and right. */}
+        <path
+          d={slow}
+          fill="none"
+          stroke="var(--celeste)"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx={40} cy={120} r={5} fill={text} />
+        <circle cx={520} cy={180} r={5} fill="var(--celeste)" />
+        <text x={536} y={178} fontSize={22} fontWeight={600} fill={text}>
+          5¢
+        </text>
+        <text x={536} y={200} fontSize={15} fill={faint}>
+          slow,
+        </text>
+        <text x={536} y={218} fontSize={15} fill={faint}>
+          effortful,
+        </text>
+        <text x={536} y={236} fontSize={15} fill={faint}>
+          right
+        </text>
+      </svg>
+    </Figure>
+  );
+}
+
+/**
+ * The analogy as a pipeline: every input goes through the fast path; only
+ * when something triggers the check does it detour through the slow path
+ * before the answer. Without a trigger, the fast answer ships unchecked.
+ */
+function FastAndSlowPath() {
+  const line = "var(--line-strong)";
+  return (
+    <Figure caption="Every input takes the fast path. The slow path only runs when something triggers it; otherwise the fast answer goes out as is, right or wrong.">
+      <svg
+        viewBox="0 0 640 250"
+        role="img"
+        aria-labelledby="fast-slow-title fast-slow-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="fast-slow-title">System 1 and System 2 as a fast and a slow path</title>
+        <desc id="fast-slow-desc">
+          An input enters a box labelled System 1, the fast path: a cache,
+          autocomplete or a model. Then comes a check: was it triggered? If not,
+          the answer goes straight out, unchecked. If it was, the input detours
+          down through a box labelled System 2, the slow path: types, tests,
+          evals and review, and only then reaches the answer.
+        </desc>
+
+        {/* Input to the fast path. */}
+        <circle cx={24} cy={70} r={6} fill={text} />
+        <text x={24} y={44} fontSize={16} fill={muted} textAnchor="middle">
+          input
+        </text>
+        <line x1={30} y1={70} x2={92} y2={70} stroke={line} strokeWidth={2} />
+
+        {/* System 1. */}
+        <rect x={92} y={40} width={168} height={60} rx={4} fill="var(--bg-subtle)" stroke={line} strokeWidth={1.5} />
+        <text x={176} y={66} fontSize={18} fontWeight={600} fill={text} textAnchor="middle">
+          System 1
+        </text>
+        <text x={176} y={88} fontSize={15} fill={muted} textAnchor="middle">
+          cache, model
+        </text>
+        <text x={176} y={124} fontSize={15} fill={faint} textAnchor="middle">
+          instant, always on
+        </text>
+
+        {/* The trigger. */}
+        <line x1={260} y1={70} x2={326} y2={70} stroke={line} strokeWidth={2} />
+        <path d="M340 56 L354 70 L340 84 L326 70 Z" fill="var(--bg)" stroke={text} strokeWidth={1.5} />
+        <text x={340} y={40} fontSize={16} fill={muted} textAnchor="middle">
+          triggered?
+        </text>
+
+        {/* No: straight out, unchecked. */}
+        <line x1={354} y1={70} x2={596} y2={70} stroke={line} strokeWidth={2} strokeDasharray="6 6" />
+        <text x={475} y={60} fontSize={15} fill={faint} textAnchor="middle">
+          no: ships unchecked
+        </text>
+
+        {/* Yes: the detour through System 2. */}
+        <path
+          d="M340 84 L340 176 L392 176"
+          fill="none"
+          stroke="var(--celeste)"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+        <text x={352} y={134} fontSize={15} fill="var(--celeste-ink)">
+          yes
+        </text>
+        <rect x={392} y={146} width={168} height={60} rx={4} fill="var(--bg-subtle)" stroke="var(--celeste)" strokeWidth={1.5} />
+        <text x={476} y={172} fontSize={18} fontWeight={600} fill={text} textAnchor="middle">
+          System 2
+        </text>
+        <text x={476} y={194} fontSize={15} fill={muted} textAnchor="middle">
+          types, tests, review
+        </text>
+        <text x={476} y={230} fontSize={15} fill={faint} textAnchor="middle">
+          slow, expensive, checked
+        </text>
+        <path
+          d="M560 176 L602 176 L602 80"
+          fill="none"
+          stroke="var(--celeste)"
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+
+        {/* The answer. */}
+        <circle cx={602} cy={70} r={6} fill={text} />
+        <text x={602} y={44} fontSize={16} fill={muted} textAnchor="middle">
+          answer
+        </text>
+      </svg>
+    </Figure>
+  );
+}
+
+/**
+ * Brooks's arithmetic: AI shrinks the accidental part of the work to a
+ * sliver, but the essential part stays the same length, so the job can only
+ * get as short as its essence.
+ */
+function EssenceAndAccident() {
+  const left = 112;
+  const unit = 4.6; // px per percent of the original effort
+  const accident = 50 * unit;
+  const essence = 50 * unit;
+  const sliver = 5 * unit;
+  const essenceFill = "color-mix(in srgb, var(--celeste) 28%, var(--bg))";
+  const accidentFill = "var(--bg-active)";
+
+  return (
+    <Figure caption="Illustrative proportions. Take away the accidental work and the job gets shorter, but never shorter than its essence: if half the effort was accidental, removing all of it makes you at most twice as fast.">
+      <svg
+        viewBox="0 0 640 220"
+        role="img"
+        aria-labelledby="essence-accident-title essence-accident-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="essence-accident-title">Essence and accident</title>
+        <desc id="essence-accident-desc">
+          Two bars of total effort. Before, half the bar is accidental work,
+          like syntax, boilerplate and wiring, and half is essential work,
+          deciding what to build. With AI, the accidental part shrinks to a
+          sliver, while the essential part stays exactly as long. The removed
+          part is shown as an empty outline.
+        </desc>
+
+        <text x={left} y={30} fontSize={15} fill={faint}>
+          accidental
+        </text>
+        <text x={left + accident} y={30} fontSize={15} fill="var(--celeste-ink)">
+          essential
+        </text>
+
+        {/* Before. */}
+        <text x={0} y={72} fontSize={16} fill={muted}>
+          before
+        </text>
+        <rect x={left} y={44} width={accident} height={44} fill={accidentFill} />
+        <text x={left + 12} y={72} fontSize={15} fill={muted}>
+          syntax, wiring
+        </text>
+        <rect x={left + accident} y={44} width={essence} height={44} fill={essenceFill} stroke="var(--celeste)" strokeWidth={1.5} />
+        <text x={left + accident + 12} y={72} fontSize={15} fill={text}>
+          what to build
+        </text>
+
+        {/* With AI. */}
+        <text x={0} y={152} fontSize={16} fill={muted}>
+          with AI
+        </text>
+        <rect x={left} y={124} width={sliver} height={44} fill={accidentFill} />
+        <rect x={left + sliver} y={124} width={essence} height={44} fill={essenceFill} stroke="var(--celeste)" strokeWidth={1.5} />
+        <text x={left + sliver + 12} y={152} fontSize={15} fill={text}>
+          what to build
+        </text>
+        <rect
+          x={left + sliver + essence}
+          y={124}
+          width={accident + essence - sliver - essence}
+          height={44}
+          fill="none"
+          stroke={faint}
+          strokeWidth={1.5}
+          strokeDasharray="5 5"
+        />
+        <text x={left + sliver + essence + 12} y={152} fontSize={15} fill={faint}>
+          removed
+        </text>
+
+        {/* The floor: the essence does not shrink. */}
+        <line
+          x1={left + sliver + essence}
+          x2={left + sliver + essence}
+          y1={116}
+          y2={200}
+          stroke="var(--celeste)"
+          strokeWidth={1.5}
+        />
+        <text x={left + sliver + essence} y={214} fontSize={15} fill="var(--celeste-ink)" textAnchor="middle">
+          never shorter than this
+        </text>
+      </svg>
+    </Figure>
+  );
+}
+
+/**
+ * Taleb's ten thousand managers: no skill, a coin flip a year, and the losers
+ * leave. After five years 313 have a perfect record by chance alone.
+ */
+function TenThousandManagers() {
+  const rows = [
+    { label: "start", n: 10000 },
+    { label: "year 1", n: 5000 },
+    { label: "year 2", n: 2500 },
+    { label: "year 3", n: 1250 },
+    { label: "year 4", n: 625 },
+    { label: "year 5", n: 313 },
+  ];
+  const left = 76;
+  const full = 470;
+  const rowH = 34;
+  const top = 12;
+  const survivorFill = "color-mix(in srgb, var(--celeste) 28%, var(--bg))";
+
+  return (
+    <Figure caption="Every manager is a fair coin: a 50 percent chance of a good year, and one bad year ends a career. After five years, 313 of 10,000 have never lost money. None of them has any skill.">
+      <svg
+        viewBox={`0 0 640 ${top + rows.length * rowH + 6}`}
+        role="img"
+        aria-labelledby="managers-title managers-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="managers-title">Ten thousand managers</title>
+        <desc id="managers-desc">
+          Six bars that halve each year: 10,000 managers at the start, then
+          5,000, 2,500, 1,250, 625 and finally 313 after five years. The last
+          bar is highlighted: the managers with a perfect record, produced by
+          chance alone.
+        </desc>
+
+        {rows.map((row, i) => {
+          const y = top + i * rowH;
+          const width = Math.max(2, (row.n / 10000) * full);
+          const last = i === rows.length - 1;
+          return (
+            <g key={row.label}>
+              <text x={0} y={y + 18} fontSize={15} fill={muted}>
+                {row.label}
+              </text>
+              <rect
+                x={left}
+                y={y + 2}
+                width={width}
+                height={22}
+                fill={last ? survivorFill : "var(--bg-active)"}
+                stroke={last ? "var(--celeste)" : "none"}
+                strokeWidth={1.5}
+              />
+              <text
+                x={left + width + 10}
+                y={y + 18}
+                fontSize={15}
+                fill={last ? "var(--celeste-ink)" : text}
+              >
+                {row.n.toLocaleString("en-US")}
+                {last ? " with a perfect record" : ""}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </Figure>
+  );
+}
+
+/**
+ * Where friction belongs: how often an action happens against how expensive
+ * a mistake is. The rare, expensive corner is where to slow down on purpose.
+ */
+function WhereToSlowDown() {
+  const cells = [
+    {
+      title: "Slow down on purpose",
+      body: "Review, confirm, propose instead of act.",
+      accent: true,
+    },
+    {
+      title: "Make the safe path the fast path",
+      body: "Read-only defaults, validation, drafts.",
+    },
+    {
+      title: "Don't overthink it",
+      body: "Ship it plain and move on.",
+    },
+    {
+      title: "Keep it fast",
+      body: "Good defaults, shortcuts, and undo instead of dialogs.",
+    },
+  ];
+
+  return (
+    <Figure caption="Friction is a budget. Spend it where mistakes are expensive, and keep everything else quick and reversible.">
+      <div className="grid grid-cols-[auto_1fr] gap-x-3 text-sm">
+        <span className="row-span-2 self-center text-xs text-faint [writing-mode:vertical-rl] rotate-180">
+          Cost of a mistake →
+        </span>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line">
+          {cells.map((cell) => (
+            <div
+              key={cell.title}
+              className={
+                cell.accent
+                  ? "bg-bg p-4 shadow-[inset_0_2px_0_var(--celeste)]"
+                  : "bg-bg p-4"
+              }
+            >
+              <p
+                className={
+                  cell.accent
+                    ? "font-medium text-celeste-ink"
+                    : "font-medium text-text"
+                }
+              >
+                {cell.title}
+              </p>
+              <p className="mt-1 leading-[1.45] text-muted">{cell.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 flex justify-between text-xs text-faint">
+          <span>Rare</span>
+          <span>How often it happens →</span>
+        </div>
+      </div>
+    </Figure>
+  );
+}
+
 const figures: Record<string, () => React.ReactElement> = {
   "taste-gap": TasteGap,
   "translator-scope": TranslatorScope,
   "blast-radius": BlastRadius,
   "skill-contract": SkillContract,
   "regression-sheet": RegressionSheet,
+  "two-systems": TwoSystems,
+  "fast-and-slow-path": FastAndSlowPath,
+  "where-to-slow-down": WhereToSlowDown,
+  "essence-and-accident": EssenceAndAccident,
+  "ten-thousand-managers": TenThousandManagers,
 };
 
 export function ArticleFigure({ name }: { name: string }) {

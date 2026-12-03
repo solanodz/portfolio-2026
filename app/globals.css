@@ -1110,6 +1110,27 @@
     transform-origin: 50% 0%;
   }
 
+  /* Essence and accident: the piece tilts, as if fitting into place. */
+  .mark-puzzle {
+    transition:
+      color 150ms ease,
+      transform 600ms var(--ease-spring);
+  }
+
+  /* Fooled by randomness: the dice roll a quarter turn. */
+  .mark-dice {
+    transition:
+      color 150ms ease,
+      transform 600ms var(--ease-spring);
+  }
+
+  /* Thinking fast and slow: the hourglass turns over, then settles. */
+  .mark-hourglass {
+    transition:
+      color 150ms ease,
+      transform 700ms var(--ease-spring);
+  }
+
   @keyframes mark-draw-route {
     from {
       stroke-dashoffset: 48;
@@ -1260,6 +1281,18 @@
 
     .row-interactive:hover .mark-checklist path:nth-child(4) {
       animation: mark-draw 360ms 280ms var(--ease-out) both;
+    }
+
+    .row-interactive:hover .mark-hourglass {
+      transform: rotate(180deg);
+    }
+
+    .row-interactive:hover .mark-dice {
+      transform: rotate(90deg);
+    }
+
+    .row-interactive:hover .mark-puzzle {
+      transform: rotate(-12deg) translateY(-1px);
     }
 
     .row-interactive:hover .mark-flask {
