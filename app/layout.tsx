@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { SiteFooter } from "./components/site-footer";
@@ -75,6 +76,8 @@ export default function RootLayout({
             <SiteFooter />
           </div>
         </ThemeProvider>
+        {/* Vercel Web Analytics: counts page views, no cookies. Read by the portfolio board. */}
+        <Analytics />
       </body>
     </html>
   );
