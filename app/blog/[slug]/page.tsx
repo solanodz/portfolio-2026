@@ -17,6 +17,7 @@ import {
   serializeArticleAsMarkdown,
 } from "@/lib/articles";
 import { getArticleHeadings } from "@/lib/article-headings";
+import { jsonLd, siteName, siteUrl } from "@/lib/site";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -42,16 +43,34 @@ export async function generateMetadata({
     return {};
   }
 
+  const { title, summary, keywords, publishedAt, updatedAt } =
+    article.metadata;
+  const path = `/blog/${slug}`;
+
+  // The share image comes from ./opengraph-image.tsx, which Next adds to
+  // both the Open Graph and the Twitter tags.
   return {
-    title: `${article.metadata.title} — Solano de Zuasnabar`,
-    description: article.metadata.summary,
-    keywords: article.metadata.keywords,
+    title: `${title} — ${siteName}`,
+    description: summary,
+    keywords,
+    authors: [{ name: siteName, url: siteUrl }],
+    alternates: { canonical: path },
     openGraph: {
-      title: article.metadata.title,
-      description: article.metadata.summary,
+      title,
+      description: summary,
+      url: path,
+      siteName,
+      locale: "en_US",
       type: "article",
-      publishedTime: article.metadata.publishedAt,
-      modifiedTime: article.metadata.updatedAt,
+      publishedTime: publishedAt,
+      modifiedTime: updatedAt ?? publishedAt,
+      authors: [siteUrl],
+      tags: keywords,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: summary,
     },
   };
 }
@@ -69,12 +88,32 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const markdown = serializeArticleAsMarkdown(article);
 
   const { keywords } = article.metadata;
+  const url = `${siteUrl}/blog/${article.slug}`;
+  const postingLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.metadata.title,
+    description: article.metadata.summary,
+    datePublished: article.metadata.publishedAt,
+    dateModified: article.metadata.updatedAt ?? article.metadata.publishedAt,
+    author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: siteName, url: siteUrl },
+    publisher: { "@id": `${siteUrl}/#person` },
+    url,
+    mainEntityOfPage: url,
+    image: `${url}/opengraph-image`,
+    keywords: keywords.join(", "),
+    inLanguage: "en",
+  };
 
   return (
     <main
       className="enter"
       style={{ "--enter-y": "6px" } as React.CSSProperties}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(postingLd)}
+      />
       <article>
         <ArticleHeader
           title={article.metadata.title}

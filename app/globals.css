@@ -40,7 +40,7 @@
     The only two hues on the site, and only for an outcome: a check that
     passes or fails in the workflow chart. Dark enough to read as small text.
   */
-  --pass: #1f8a3b;
+  --pass: #1a7f37;
   --fail: #d93a3a;
 
   /*
@@ -94,7 +94,7 @@
 
   --text: #f7f8f8;
   --text-muted: #8a8f98;
-  --text-faint: #6f747c;
+  --text-faint: #7a7f88;
 
   --selection: #1b1d36;
 
@@ -120,7 +120,7 @@
 
     --text: #f7f8f8;
     --text-muted: #8a8f98;
-    --text-faint: #6f747c;
+    --text-faint: #7a7f88;
 
     --selection: #1b1d36;
 

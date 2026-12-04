@@ -8,12 +8,14 @@ import {
   getPublishedArticles,
   getReadingTimeMinutes,
 } from "@/lib/articles";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Blog — Solano de Zuasnabar",
+export const metadata: Metadata = pageMetadata({
+  title: "Writing — Solano de Zuasnabar",
   description:
     "Articles by Solano de Zuasnabar about AI engineering, production systems, and applied machine learning.",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const articles = await getPublishedArticles();

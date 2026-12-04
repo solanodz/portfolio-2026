@@ -4,16 +4,18 @@ import { WorkPath } from "@/app/components/work-path";
 import { CountUp } from "@/app/components/count-up";
 import { experience } from "@/app/data";
 import { getTotalExperienceMonths } from "@/lib/experience-duration";
+import { pageMetadata } from "@/lib/site";
 
 // "Now" and the job durations come from the date the page was rendered, so
 // regenerate it once a day instead of keeping the build date forever.
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experience — Solano de Zuasnabar",
   description:
     "Full work history of Solano de Zuasnabar — AI engineering roles, projects and the stack behind each one.",
-};
+  path: "/experience",
+});
 
 export default function ExperiencePage() {
   const roleCount = experience.length;

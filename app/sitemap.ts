@@ -15,5 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: article.metadata.updatedAt ?? article.metadata.publishedAt,
   }));
 
+  // The writing index changes whenever an article is published or updated.
+  const latest = posts.map((post) => post.lastModified).sort().at(-1);
+  const blog = pages.find((page) => page.url.endsWith("/blog"));
+  if (blog && latest) Object.assign(blog, { lastModified: latest });
+
   return [...pages, ...posts];
 }

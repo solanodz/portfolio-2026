@@ -7,10 +7,49 @@ import { Section } from "./components/section";
 import { profile, projects } from "./data";
 import { getLatestPublishedArticles } from "@/lib/articles";
 import { ArticleIcon } from "./components/article-icon";
+import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
 
 // "Now" and the job durations come from the date the page was rendered, so
 // regenerate it once a day instead of keeping the build date forever.
 export const revalidate = 86400;
+
+export const metadata = pageMetadata({
+  title: "Solano de Zuasnabar — AI Engineer",
+  description:
+    "AI Engineer from Tucumán, Argentina, building production-grade AI systems: LLM backends, RAG pipelines, multimodal search and automation.",
+  path: "/",
+});
+
+/** Who the site is about, for search engines (schema.org Person). */
+const personLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      jobTitle: profile.role,
+      url: siteUrl,
+      image: `${siteUrl}/solano.jpg`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tucumán",
+        addressCountry: "AR",
+      },
+      sameAs: profile.links
+        .filter((link) => link.href.startsWith("https://"))
+        .map((link) => link.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: siteName,
+      url: siteUrl,
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+  ],
+};
 
 const sectionGap = "mt-12 sm:mt-14";
 
@@ -31,6 +70,7 @@ export default async function Home() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personLd)} />
       <h1 className="sr-only">
         {profile.name}, {profile.role}
       </h1>

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 
 import { WorkflowFlow } from "@/app/components/workflow-flow";
 import { Context, Toolkit } from "@/app/components/workflow-sections";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How I like to work with AI — Solano de Zuasnabar",
   description:
     "The loop every request goes through when I work with AI agents, and the tools and skills I use for it.",
-};
+  path: "/workflow",
+});
 
 const sectionGap = "mt-16 sm:mt-28";
 
