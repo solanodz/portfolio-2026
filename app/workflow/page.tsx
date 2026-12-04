@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { WorkflowFlow } from "@/app/components/workflow-flow";
-import { Toolkit } from "@/app/components/workflow-sections";
+import { Context, Toolkit } from "@/app/components/workflow-sections";
 
 export const metadata: Metadata = {
   title: "How I like to work with AI — Solano de Zuasnabar",
@@ -20,15 +20,18 @@ export default function WorkflowPage() {
       <header>
         <h1 className="font-semibold text-text">How I like to work with AI</h1>
         <p className="measure mt-1 leading-[1.65] text-muted">
-          Every request goes through the same loop. Agents do most of the
-          typing; skills hold them to scope, tests, and evidence, and a failed
-          check sends the work to diagnosis before it goes anywhere else.
+          Every request goes through the same loop, scaled to its context.
+          Agents do most of the typing; skills hold them to scope, tests, and
+          evidence, and a failed check sends the work to diagnosis before it
+          goes anywhere else.
         </p>
       </header>
 
       <section aria-label="The loop" className="mt-12">
         <WorkflowFlow />
       </section>
+
+      <Context className={sectionGap} />
 
       <Toolkit className={sectionGap} />
     </main>

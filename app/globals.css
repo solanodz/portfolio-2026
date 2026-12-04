@@ -12,36 +12,36 @@
 */
 :root {
   --bg: #ffffff;
-  --bg-subtle: #f5f5f5;
-  --bg-hover: #f0f0f0;
-  --bg-active: #e8e8e8;
+  --bg-subtle: #f7f8f8;
+  --bg-hover: #f1f2f3;
+  --bg-active: #e8e9eb;
 
-  --line: #e5e5e5;
-  --line-strong: #cccccc;
+  --line: #e6e7e9;
+  --line-strong: #d0d3d8;
 
-  --text: #171717;
-  --text-muted: #5c5c5c;
-  --text-faint: #737373;
+  --text: #08090a;
+  --text-muted: #5e626a;
+  --text-faint: #6b6f76;
 
-  --selection: #dcebf8;
+  --selection: #e9ebfb;
 
   /*
-    Celeste: the sky blue of the Argentine flag, the sky over Tucumán. The
-    site's one accent. `--celeste` draws lines, dots and shapes; `--celeste-ink`
-    is the darker cut that is safe for small text; `--celeste-wash` is the
-    palest, for selection and the portrait's highlights.
+    Indigo, Linear's accent, on Linear's cool neutrals. The site's one accent.
+    `--indigo` draws lines, dots and shapes; `--indigo-ink` is the cut that is
+    safe for small text; `--indigo-wash` is the palest, for selection and soft
+    fills. Underlines never use it: they are all the same grey.
   */
-  --celeste: #5b9fda;
-  --celeste-ink: #2a6cab;
-  --celeste-wash: #dcebf8;
-  --celeste-photo: #8bbde8;
+  --indigo: #5e6ad2;
+  --indigo-ink: #4c56bd;
+  --indigo-wash: #e9ebfb;
+  --indigo-photo: #9aa2e6;
 
   /*
     The only two hues on the site, and only for an outcome: a check that
     passes or fails in the workflow chart. Dark enough to read as small text.
   */
-  --pass: #218358;
-  --fail: #ce2c31;
+  --pass: #1f8a3b;
+  --fail: #d93a3a;
 
   /*
     Motion. Strong ease-out for anything that enters or responds to input.
@@ -84,53 +84,53 @@
 }
 
 [data-theme="dark"] {
-  --bg: #000000;
-  --bg-subtle: #0d0d0d;
-  --bg-hover: #161616;
-  --bg-active: #1f1f1f;
+  --bg: #08090a;
+  --bg-subtle: #0f1011;
+  --bg-hover: #161718;
+  --bg-active: #1c1d1f;
 
-  --line: #262626;
-  --line-strong: #404040;
+  --line: #1f2023;
+  --line-strong: #2e2f33;
 
-  --text: #ededed;
-  --text-muted: #a3a3a3;
-  --text-faint: #787878;
+  --text: #f7f8f8;
+  --text-muted: #8a8f98;
+  --text-faint: #6f747c;
 
-  --selection: #1d3550;
+  --selection: #1b1d36;
 
-  --celeste: #7db8ea;
-  --celeste-ink: #a6d0f4;
-  --celeste-wash: #15283a;
-  --celeste-photo: #5e93c2;
+  --indigo: #6f7be0;
+  --indigo-ink: #8fa6ff;
+  --indigo-wash: #1b1d36;
+  --indigo-photo: #5e6ad2;
 
-  --pass: #3dd68c;
-  --fail: #ff9592;
+  --pass: #3cc163;
+  --fail: #f26d6d;
 }
 
 /* No-JS fallback: follow the system until next-themes sets data-theme. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #000000;
-    --bg-subtle: #0d0d0d;
-    --bg-hover: #161616;
-    --bg-active: #1f1f1f;
+    --bg: #08090a;
+    --bg-subtle: #0f1011;
+    --bg-hover: #161718;
+    --bg-active: #1c1d1f;
 
-    --line: #262626;
-    --line-strong: #404040;
+    --line: #1f2023;
+    --line-strong: #2e2f33;
 
-    --text: #ededed;
-    --text-muted: #a3a3a3;
-    --text-faint: #787878;
+    --text: #f7f8f8;
+    --text-muted: #8a8f98;
+    --text-faint: #6f747c;
 
-    --selection: #1d3550;
+    --selection: #1b1d36;
 
-    --celeste: #7db8ea;
-    --celeste-ink: #a6d0f4;
-    --celeste-wash: #15283a;
-    --celeste-photo: #5e93c2;
+    --indigo: #6f7be0;
+    --indigo-ink: #8fa6ff;
+    --indigo-wash: #1b1d36;
+    --indigo-photo: #5e6ad2;
 
-    --pass: #3dd68c;
-    --fail: #ff9592;
+    --pass: #3cc163;
+    --fail: #f26d6d;
   }
 }
 
@@ -152,8 +152,8 @@
   --color-text: var(--text);
   --color-muted: var(--text-muted);
   --color-faint: var(--text-faint);
-  --color-celeste: var(--celeste);
-  --color-celeste-ink: var(--celeste-ink);
+  --color-indigo: var(--indigo);
+  --color-indigo-ink: var(--indigo-ink);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -303,7 +303,7 @@
     follow: darker text, and it answers the pointer.
   */
   .mark {
-    text-decoration-color: var(--celeste);
+    text-decoration-color: var(--text-muted);
   }
 
   .link {
@@ -348,7 +348,7 @@
     height: 1.1em;
     margin-left: 0.15em;
     vertical-align: -0.2em;
-    background: var(--celeste);
+    background: var(--indigo);
     animation: caret 1.1s steps(1) infinite;
   }
 
@@ -781,7 +781,7 @@
     Frosted glass over details that can't be shown yet (see ObscuredDetails
     in work-path.tsx). The pane is a little larger than the text it covers,
     blurs what's behind it (Tailwind's backdrop utilities on the element;
-    the CSS pipeline drops a raw backdrop-filter here), carries a faint celeste tint, a lit top edge and
+    the CSS pipeline drops a raw backdrop-filter here), carries a faint indigo tint, a lit top edge and
     and a hairline border. The note sits on the glass as a small pill.
   */
   .glass {
@@ -794,7 +794,7 @@
     background:
       linear-gradient(
         160deg,
-        color-mix(in oklab, var(--celeste-wash) 45%, transparent),
+        color-mix(in oklab, var(--indigo-wash) 45%, transparent),
         transparent 55%
       ),
       color-mix(in oklab, var(--bg) 55%, transparent);
@@ -823,13 +823,13 @@
   }
 
   .glass-note svg {
-    color: var(--celeste-ink);
+    color: var(--indigo-ink);
   }
 
   /*
     Article index (see article-toc.tsx): fixed in the left margin, hidden
     until the title scrolls away. The current section gets the text color
-    and a short celeste rule.
+    and a short indigo rule.
   */
   .toc {
     position: fixed;
@@ -867,7 +867,7 @@
     left: -0.75rem;
     width: 2px;
     border-radius: 999px;
-    background: var(--celeste);
+    background: var(--indigo);
     opacity: 0;
     transition: opacity 150ms ease;
   }
@@ -912,6 +912,72 @@
     color: var(--text);
   }
 
+  /*
+    Ship, the end of the loop, sits in a dashed indigo card. The card grows
+    out by its padding on the top, left and bottom, so the text stays level
+    with Review and the connectors still meet it; its right edge stays inside
+    the column, clear of the return line that runs up the right side.
+  */
+  .flow-ship {
+    margin: -0.875rem 0 -0.875rem -1rem;
+    padding: 0.875rem 1rem;
+    border: 1.5px dashed var(--indigo);
+    border-radius: 0.75rem;
+  }
+
+  /*
+    The stage sentences fold away behind one toggle. The fold animates its
+    grid row from 0fr to 1fr (an accordion's height, without measuring it) and
+    fades the text, both on the strong ease-out.
+  */
+  .flow-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 260ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+  .flow-fold > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .flow-fold[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .flow-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    transition:
+      color 150ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .flow-toggle:active {
+    transform: scale(0.97);
+  }
+  .flow-toggle-icon {
+    transition: transform 200ms var(--ease-out);
+  }
+  .flow-toggle[aria-expanded="true"] .flow-toggle-icon {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .flow-toggle:hover {
+      color: var(--text);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-fold,
+    .flow-toggle-icon {
+      transition: opacity 150ms ease;
+    }
+  }
+
   .flow-edge {
     fill: none;
     stroke: var(--line-strong);
@@ -940,7 +1006,7 @@
   */
   .flow-beam {
     fill: none;
-    stroke: var(--celeste-ink);
+    stroke: var(--indigo-ink);
     stroke-width: 1.5;
     stroke-dashoffset: var(--beam);
     animation: flow-beam 1500ms linear infinite;
@@ -1030,171 +1096,48 @@
   }
 
   /*
-    Article icons (see article-icon.tsx): Lucide line icons, muted at rest,
-    celeste while their row is hovered, each with its own small motion.
+    Article icons (see article-icon.tsx): solid black-and-white glyphs drawn
+    and animated in Blender (blender/article_icons.py). Each image is a strip
+    of 36 frames, the resting glyph first, used as a mask over a block of the
+    text colour, so the glyph follows the theme and its cut-outs show the
+    page. The icon is a window one frame wide; the strip steps through it.
+    The motion and its easing are baked into the frames.
   */
   .row-icon {
     display: block;
+    width: 2.25rem;
+    height: 2.25rem;
+    overflow: hidden;
     color: var(--text-muted);
-    transform-origin: center;
     transition: color 150ms ease;
   }
 
-  /*
-    Icon motion. Held states (the cutlery lifting, the shield squaring up)
-    are transitions, so they ease back if the pointer leaves halfway. One-off
-    gestures (a line drawing itself, the flask swirling) are keyframes that
-    end where they started. Every part turns on its own anchor.
-  */
-  .row-icon * {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 420ms var(--ease-spring);
+  .row-icon-strip {
+    display: block;
+    width: 3600%;
+    height: 100%;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
   }
 
-  /*
-    Taste: fork and knife are rigid groups, each pivoting on the bottom of
-    its handle. They tip toward each other, clink at the top, and spring
-    back upright.
-  */
-  .mark-fork,
-  .mark-knife {
-    transform-box: view-box;
-  }
-
-  .mark-fork {
-    transform-origin: 7px 22px;
-  }
-
-  .mark-knife {
-    transform-origin: 21px 22px;
-  }
-
-  .mark-fork *,
-  .mark-knife * {
-    transition: none;
-  }
-
-  @keyframes mark-clink-fork {
-    35% {
-      transform: rotate(7deg);
-    }
-    55% {
-      transform: rotate(4deg);
-    }
-  }
-
-  @keyframes mark-clink-knife {
-    35% {
-      transform: rotate(-7deg);
-    }
-    55% {
-      transform: rotate(-4deg);
-    }
-  }
-
-  .mark-route path {
-    stroke-dasharray: 48;
-  }
-
-  .mark-shield path:nth-child(2),
-  .mark-checklist path:nth-child(n + 4) {
-    stroke-dasharray: 10;
-  }
-
-  .mark-checklist path:nth-child(-n + 3) {
-    transform-origin: 0% 50%;
-  }
-
-  .mark-flask {
-    transform-origin: 50% 0%;
-  }
-
-  /* Essence and accident: the piece tilts, as if fitting into place. */
-  .mark-puzzle {
-    transition:
-      color 150ms ease,
-      transform 600ms var(--ease-spring);
-  }
-
-  /* Fooled by randomness: the dice roll a quarter turn. */
-  .mark-dice {
-    transition:
-      color 150ms ease,
-      transform 600ms var(--ease-spring);
-  }
-
-  /* Thinking fast and slow: the hourglass turns over, then settles. */
-  .mark-hourglass {
-    transition:
-      color 150ms ease,
-      transform 700ms var(--ease-spring);
-  }
-
-  @keyframes mark-draw-route {
-    from {
-      stroke-dashoffset: 48;
-    }
+  /* 36 frames: the last step shows frame 35, then the strip is back on 0. */
+  @keyframes row-icon-play {
     to {
-      stroke-dashoffset: 0;
+      transform: translateX(calc(-100% * 35 / 36));
     }
   }
 
-  @keyframes mark-draw {
-    from {
-      stroke-dashoffset: 10;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes mark-pop {
-    40% {
-      transform: scale(1.3);
-    }
-  }
-
-  @keyframes mark-extend {
-    from {
-      transform: scaleX(0.35);
-    }
-  }
-
-  /* A swirl that settles: each swing smaller than the last. */
-  @keyframes mark-swirl {
-    20% {
-      transform: rotate(-12deg);
-    }
-    45% {
-      transform: rotate(8deg);
-    }
-    68% {
-      transform: rotate(-4deg);
-    }
-    86% {
-      transform: rotate(1.5deg);
-    }
-  }
-
-  /* The liquid lags the glass, tilting the other way. */
-  @keyframes mark-slosh {
-    25% {
-      transform: rotate(7deg);
-    }
-    50% {
-      transform: rotate(-10deg);
-    }
-    74% {
-      transform: rotate(5deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .row-icon,
-    .row-icon * {
-      animation: none !important;
-      transition: none !important;
+  /*
+    `data-playing` is set when the pointer enters the row and cleared when
+    the motion ends, so a glyph always finishes what it started instead of
+    snapping back if the pointer leaves halfway.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .row-icon[data-playing] .row-icon-strip {
+      animation: row-icon-play var(--play, 1000ms) steps(36, jump-none);
     }
   }
 
@@ -1231,76 +1174,7 @@
     }
 
     .row-interactive:hover .row-icon {
-      color: var(--celeste-ink);
-    }
-
-    /* Each icon acts out its article while its row is hovered. */
-    .row-interactive:hover .mark-fork {
-      animation: mark-clink-fork 620ms var(--ease-out);
-    }
-
-    .row-interactive:hover .mark-knife {
-      animation: mark-clink-knife 620ms var(--ease-out);
-    }
-
-    .row-interactive:hover .mark-route path {
-      animation: mark-draw-route 650ms var(--ease-out);
-    }
-
-    .row-interactive:hover .mark-route circle:first-child {
-      animation: mark-pop 360ms var(--ease-out);
-    }
-
-    .row-interactive:hover .mark-route circle:last-child {
-      animation: mark-pop 360ms 480ms var(--ease-out);
-    }
-
-    .row-interactive:hover .mark-shield path:first-child {
-      transform: scale(1.08);
-    }
-
-    .row-interactive:hover .mark-shield path:nth-child(2) {
-      animation: mark-draw 420ms 100ms var(--ease-out) both;
-    }
-
-    .row-interactive:hover .mark-checklist path:nth-child(-n + 3) {
-      animation: mark-extend 420ms var(--ease-out) both;
-    }
-
-    .row-interactive:hover .mark-checklist path:nth-child(2) {
-      animation-delay: 140ms;
-    }
-
-    .row-interactive:hover .mark-checklist path:nth-child(3) {
-      animation-delay: 280ms;
-    }
-
-    .row-interactive:hover .mark-checklist path:nth-child(5) {
-      animation: mark-draw 360ms var(--ease-out) both;
-    }
-
-    .row-interactive:hover .mark-checklist path:nth-child(4) {
-      animation: mark-draw 360ms 280ms var(--ease-out) both;
-    }
-
-    .row-interactive:hover .mark-hourglass {
-      transform: rotate(180deg);
-    }
-
-    .row-interactive:hover .mark-dice {
-      transform: rotate(90deg);
-    }
-
-    .row-interactive:hover .mark-puzzle {
-      transform: rotate(-12deg) translateY(-1px);
-    }
-
-    .row-interactive:hover .mark-flask {
-      animation: mark-swirl 900ms var(--ease-out);
-    }
-
-    .row-interactive:hover .mark-flask path:nth-child(2) {
-      animation: mark-slosh 900ms var(--ease-out);
+      color: var(--text);
     }
 
     .control:hover {
@@ -1389,6 +1263,1066 @@
 
     .control:active {
       transform: none;
+    }
+  }
+
+  /*
+    The bottom bar: the site's navigation, floating at the bottom center. The
+    active pill is a second copy of the links, lit and clipped to the current
+    page; changing page slides the clip (see Dock).
+  */
+  .dock {
+    position: fixed;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-hover) 82%, transparent);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 8px 28px rgb(0 0 0 / 0.1);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    translate: -50% 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dock-tabs {
+    position: relative;
+  }
+
+  .dock-list {
+    display: flex;
+  }
+
+  .dock-link {
+    display: block;
+    padding: 0.4375rem 0.875rem;
+    border-radius: 999px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    user-select: none;
+    transition:
+      color 150ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .dock-link:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dock-link:hover {
+      color: var(--text);
+    }
+  }
+
+  /* The lit copy: clipped to the current page, never interactive. */
+  .dock-list-active {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    pointer-events: none;
+  }
+
+  .dock-list-active[data-ready] {
+    transition: clip-path 260ms var(--ease-out);
+  }
+
+  .dock-list-active .dock-link {
+    color: var(--text);
+  }
+
+  .dock-search {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-left: 0.25rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 999px;
+  }
+
+  .dock kbd,
+  .palette kbd {
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 40rem) {
+    .dock-search {
+      display: none;
+    }
+  }
+
+  @media (max-width: 26rem) {
+    .dock {
+      font-size: 0.8125rem;
+    }
+
+    .dock-link {
+      padding-inline: 0.5625rem;
+    }
+  }
+
+  /*
+    The command palette (⌘K). No open or close animation: it answers a keyboard
+    shortcut, and should feel instant.
+  */
+  .palette {
+    width: min(34rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: none;
+    margin: 16vh auto auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0.875rem;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 60px rgb(0 0 0 / 0.18);
+    overflow: hidden;
+  }
+
+  [data-theme="dark"] .palette {
+    background: var(--bg-subtle);
+  }
+
+  .palette::backdrop {
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+  }
+
+  .palette-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: min(28rem, 68vh);
+  }
+
+  .palette-input {
+    width: 100%;
+    padding: 1rem 1.125rem 0.75rem;
+    background: transparent;
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .palette-input::placeholder {
+    color: var(--text-faint);
+  }
+
+  .palette-list {
+    flex: 1;
+    min-height: 0;
+    padding: 0 0.5rem 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .palette-group {
+    padding: 0.625rem 0.625rem 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--text-faint);
+  }
+
+  .palette-item {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5rem;
+    color: var(--text-muted);
+    cursor: default;
+    user-select: none;
+  }
+
+  .palette-item[aria-selected="true"] {
+    background: var(--bg-hover);
+    color: var(--text);
+  }
+
+  [data-theme="dark"] .palette-item[aria-selected="true"] {
+    background: var(--bg-active);
+  }
+
+  .palette-empty {
+    padding: 1rem 0.625rem 1.25rem;
+    color: var(--text-muted);
+  }
+
+  .palette-hints {
+    display: flex;
+    gap: 1rem;
+    padding: 0.625rem 1.125rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+
+  .palette-hints kbd + kbd {
+    margin-left: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dock-list-active[data-ready] {
+      transition: none;
+    }
+  }
+
+  /*
+    The encryption figure (article-figures.tsx, "how-encryption-works").
+    Its resting state is the whole explanation at once: the card at both
+    ends, scrambled and locked in between, and the copy someone in the
+    middle can take. With motion allowed, one card makes the whole trip on
+    an 8s loop: it locks, crosses, unlocks at the bank and stays there, then
+    fades out and comes back at the start. The two resting cards step aside
+    so nothing is ever drawn twice. Every layer shares one clock, and only
+    transform and opacity move.
+  */
+  .crypto-plain {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .crypto-origin,
+    .crypto-arrive {
+      opacity: 0;
+    }
+
+    .crypto-packet {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .crypto-packet,
+    .crypto-plain,
+    .crypto-scrambled,
+    .crypto-lock,
+    .crypto-shackle,
+    .crypto-copy,
+    .crypto-copy-line {
+      animation-duration: 8s;
+      animation-iteration-count: infinite;
+      animation-timing-function: var(--ease-out);
+    }
+
+    .crypto-packet {
+      animation-name: crypto-packet;
+    }
+    .crypto-plain {
+      animation-name: crypto-plain;
+    }
+    .crypto-scrambled {
+      animation-name: crypto-scrambled;
+    }
+    .crypto-lock {
+      animation-name: crypto-lock;
+    }
+    .crypto-shackle {
+      animation-name: crypto-shackle;
+    }
+    .crypto-copy {
+      animation-name: crypto-copy;
+    }
+    .crypto-copy-line {
+      animation-name: crypto-copy-line;
+    }
+  }
+
+  /*
+    The trip uses a symmetric ease-in-out (easeInOutCubic) rather than the
+    site's stronger --ease-in-out, whose long tail reads as the card
+    settling into place. The card leaves the bank with a fade and comes
+    back at the start from 97% scale, so the loop has no jump.
+  */
+  @keyframes crypto-packet {
+    0% {
+      transform: translateX(-225px) scale(1);
+      opacity: 1;
+    }
+    20% {
+      transform: translateX(-225px) scale(1);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    56% {
+      transform: translateX(225px) scale(1);
+    }
+    86% {
+      transform: translateX(225px) scale(1);
+      opacity: 1;
+    }
+    91% {
+      transform: translateX(225px) scale(1);
+      opacity: 0;
+    }
+    91.1% {
+      transform: translateX(-225px) scale(0.97);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(-225px) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes crypto-plain {
+    0%,
+    10% {
+      opacity: 1;
+    }
+    16%,
+    57% {
+      opacity: 0;
+    }
+    63%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes crypto-scrambled {
+    0%,
+    10% {
+      opacity: 0;
+    }
+    16%,
+    57% {
+      opacity: 1;
+    }
+    63%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes crypto-lock {
+    0%,
+    3% {
+      opacity: 0;
+    }
+    7%,
+    62% {
+      opacity: 1;
+    }
+    68%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes crypto-shackle {
+    0%,
+    8% {
+      transform: translateY(-6px);
+    }
+    12%,
+    56% {
+      transform: translateY(0);
+    }
+    60%,
+    100% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes crypto-copy {
+    0%,
+    34% {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    42%,
+    84% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes crypto-copy-line {
+    0%,
+    33% {
+      opacity: 0;
+    }
+    38%,
+    84% {
+      opacity: 1;
+    }
+    90%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /*
+    Essence and accident (article-figures.tsx). At rest: the finished
+    picture. With motion, on a 7s loop, the "with AI" bar starts as long as
+    "before", its accidental part shrinks in place, the essential part slides
+    left without getting shorter, and the two marks show where it stops.
+  */
+  .brooks-accident {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0.1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brooks-row,
+    .brooks-accident,
+    .brooks-essence,
+    .brooks-removed,
+    .brooks-marks {
+      animation-duration: 7s;
+      animation-iteration-count: infinite;
+      animation-timing-function: var(--ease-out);
+    }
+    .brooks-row {
+      animation-name: brooks-row;
+    }
+    .brooks-accident {
+      animation-name: brooks-accident;
+    }
+    .brooks-essence {
+      animation-name: brooks-essence;
+    }
+    .brooks-removed {
+      animation-name: brooks-removed;
+    }
+    .brooks-marks {
+      animation-name: brooks-marks;
+    }
+  }
+
+  @keyframes brooks-row {
+    0%,
+    88% {
+      opacity: 1;
+    }
+    93% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* The shrink uses easeInOutCubic: a steady, even squeeze. */
+  @keyframes brooks-accident {
+    0%,
+    18% {
+      transform: scaleX(1);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    56%,
+    93% {
+      transform: scaleX(0.1);
+    }
+    93.1%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes brooks-essence {
+    0%,
+    18% {
+      transform: translateX(207px);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    56%,
+    93% {
+      transform: translateX(0);
+    }
+    93.1%,
+    100% {
+      transform: translateX(207px);
+    }
+  }
+
+  @keyframes brooks-removed {
+    0%,
+    56% {
+      opacity: 0;
+    }
+    62%,
+    88% {
+      opacity: 1;
+    }
+    93%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes brooks-marks {
+    0%,
+    58% {
+      opacity: 0;
+    }
+    66%,
+    88% {
+      opacity: 1;
+    }
+    93%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /*
+    Ten thousand managers (article-figures.tsx). At rest: the end of year 5,
+    the losers faded and the 8 survivors lit. With motion, on a 10s loop,
+    half of the remaining dots go out each year and the count follows.
+  */
+  .coin-dot {
+    fill: var(--text);
+    opacity: 0.16;
+  }
+  .coin-survivor {
+    fill: var(--indigo);
+    opacity: 1;
+  }
+  .coin-count {
+    opacity: 0;
+  }
+  .coin-count-5 {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .coin-dot,
+    .coin-count {
+      animation-duration: 10s;
+      animation-iteration-count: infinite;
+      animation-timing-function: var(--ease-out);
+    }
+    .coin-survivor {
+      animation-name: coin-survivor;
+    }
+    .coin-y1 {
+      animation-name: coin-y1;
+    }
+    .coin-y2 {
+      animation-name: coin-y2;
+    }
+    .coin-y3 {
+      animation-name: coin-y3;
+    }
+    .coin-y4 {
+      animation-name: coin-y4;
+    }
+    .coin-y5 {
+      animation-name: coin-y5;
+    }
+    .coin-count-0 {
+      animation-name: coin-count-0;
+    }
+    .coin-count-1 {
+      animation-name: coin-count-1;
+    }
+    .coin-count-2 {
+      animation-name: coin-count-2;
+    }
+    .coin-count-3 {
+      animation-name: coin-count-3;
+    }
+    .coin-count-4 {
+      animation-name: coin-count-4;
+    }
+    .coin-count-5 {
+      animation-name: coin-count-5;
+    }
+  }
+
+  @keyframes coin-y1 {
+    0%,
+    19% {
+      opacity: 1;
+    }
+    22%,
+    92% {
+      opacity: 0.16;
+    }
+    97%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes coin-y2 {
+    0%,
+    30% {
+      opacity: 1;
+    }
+    33%,
+    92% {
+      opacity: 0.16;
+    }
+    97%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes coin-y3 {
+    0%,
+    41% {
+      opacity: 1;
+    }
+    44%,
+    92% {
+      opacity: 0.16;
+    }
+    97%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes coin-y4 {
+    0%,
+    52% {
+      opacity: 1;
+    }
+    55%,
+    92% {
+      opacity: 0.16;
+    }
+    97%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes coin-y5 {
+    0%,
+    63% {
+      opacity: 1;
+    }
+    66%,
+    92% {
+      opacity: 0.16;
+    }
+    97%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes coin-survivor {
+    0%,
+    66% {
+      fill: var(--text);
+    }
+    71%,
+    92% {
+      fill: var(--indigo);
+    }
+    97%,
+    100% {
+      fill: var(--text);
+    }
+  }
+
+  @keyframes coin-count-0 {
+    0%,
+    19% {
+      opacity: 1;
+    }
+    21%,
+    95% {
+      opacity: 0;
+    }
+    98%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes coin-count-1 {
+    0%,
+    19% {
+      opacity: 0;
+    }
+    21%,
+    30% {
+      opacity: 1;
+    }
+    32%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes coin-count-2 {
+    0%,
+    30% {
+      opacity: 0;
+    }
+    32%,
+    41% {
+      opacity: 1;
+    }
+    43%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes coin-count-3 {
+    0%,
+    41% {
+      opacity: 0;
+    }
+    43%,
+    52% {
+      opacity: 1;
+    }
+    54%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes coin-count-4 {
+    0%,
+    52% {
+      opacity: 0;
+    }
+    54%,
+    63% {
+      opacity: 1;
+    }
+    65%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes coin-count-5 {
+    0%,
+    63% {
+      opacity: 0;
+    }
+    65%,
+    92% {
+      opacity: 1;
+    }
+    94%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /*
+    Where the model sits (article-figures.tsx, wrong-answer-held-back).
+    Pieces rest hidden under boxes; at rest a good answer is on its way to
+    the user and a wrong one sits in the held-back box. With motion, one 14s
+    loop runs the same request twice: 0-50% the answer passes, 50-100% it is
+    wrong. Moves use easeInOutCubic; distances are box centre to box centre.
+  */
+  .ship-good {
+    transform: translateX(272px);
+  }
+  .ship-wrong {
+    transform: translate(181px, 110px);
+  }
+  .ship-think,
+  .ship-lookup,
+  .ship-checking,
+  .ship-deliver,
+  .ship-pass,
+  .ship-fail {
+    opacity: 0;
+  }
+  .ship-pass,
+  .ship-fail {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ship-call,
+    .ship-reply,
+    .ship-question,
+    .ship-good,
+    .ship-wrong,
+    .ship-think,
+    .ship-lookup,
+    .ship-checking,
+    .ship-deliver,
+    .ship-pass,
+    .ship-fail,
+    .ship-log {
+      animation-duration: 14s;
+      animation-iteration-count: infinite;
+      animation-timing-function: var(--ease-out);
+      animation-fill-mode: both;
+    }
+    .ship-call {
+      animation-name: ship-call;
+    }
+    .ship-reply {
+      animation-name: ship-reply;
+    }
+    .ship-question {
+      animation-name: ship-question;
+    }
+    .ship-good {
+      animation-name: ship-good;
+    }
+    .ship-wrong {
+      animation-name: ship-wrong;
+    }
+    .ship-think {
+      animation-name: ship-think;
+    }
+    .ship-lookup {
+      animation-name: ship-lookup;
+    }
+    .ship-checking {
+      animation-name: ship-checking;
+    }
+    .ship-deliver {
+      animation-name: ship-deliver;
+    }
+    .ship-pass {
+      animation-name: ship-pass;
+    }
+    .ship-fail {
+      animation-name: ship-fail;
+    }
+    .ship-log {
+      animation-name: ship-log;
+    }
+  }
+
+  /* Question to model, once per pass. */
+  @keyframes ship-question {
+    0%,
+    2%,
+    50%,
+    52% {
+      transform: translateX(0);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    8%,
+    49.9%,
+    58%,
+    100% {
+      transform: translateX(181px);
+    }
+  }
+
+  /* The model thinks while it reads. */
+  @keyframes ship-think {
+    0%,
+    8%,
+    50%,
+    58% {
+      opacity: 0;
+    }
+    9.5%,
+    18%,
+    59.5%,
+    68% {
+      opacity: 0.14;
+    }
+    20%,
+    49%,
+    70%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* A tool call goes down to the read-only tools, rows come back up. */
+  @keyframes ship-call {
+    0%,
+    9%,
+    50%,
+    59% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    13%,
+    49.9%,
+    63%,
+    100% {
+      transform: translateY(90px);
+    }
+  }
+  @keyframes ship-reply {
+    0%,
+    14%,
+    50%,
+    64% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    18%,
+    49.9%,
+    68%,
+    100% {
+      transform: translateY(-90px);
+    }
+  }
+  @keyframes ship-lookup {
+    0%,
+    12%,
+    50%,
+    62% {
+      opacity: 0;
+    }
+    13%,
+    14.5%,
+    63%,
+    64.5% {
+      opacity: 0.16;
+    }
+    16%,
+    49%,
+    66%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* The check looks at each answer as it arrives. */
+  @keyframes ship-checking {
+    0%,
+    25%,
+    50%,
+    75% {
+      opacity: 0;
+    }
+    26%,
+    27.5%,
+    76%,
+    77.5% {
+      opacity: 0.18;
+    }
+    29%,
+    49%,
+    79%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Pass one: the answer clears the check and reaches the user. It rests
+     under the user box until the loop sends it back under the model. */
+  @keyframes ship-good {
+    0%,
+    19% {
+      transform: translateX(0);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    25%,
+    29% {
+      transform: translateX(181px);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    35%,
+    100% {
+      transform: translateX(363px);
+    }
+  }
+  @keyframes ship-pass {
+    0%,
+    27% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    28.5%,
+    44% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    46%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+  @keyframes ship-deliver {
+    0%,
+    35% {
+      opacity: 0;
+    }
+    36.5% {
+      opacity: 0.16;
+    }
+    41%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes ship-log {
+    0%,
+    36% {
+      opacity: 0;
+    }
+    39%,
+    94% {
+      opacity: 1;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Pass two: the answer is wrong, the check rejects it, and it drops into
+     the held-back box. The user gets nothing. */
+  @keyframes ship-wrong {
+    0%,
+    69% {
+      opacity: 1;
+      transform: translate(0, 0);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    75%,
+    80% {
+      opacity: 1;
+      transform: translate(181px, 0);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    87%,
+    94% {
+      opacity: 1;
+      transform: translate(181px, 110px);
+    }
+    97%,
+    99.9% {
+      opacity: 0;
+      transform: translate(181px, 110px);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+  }
+  @keyframes ship-fail {
+    0%,
+    77% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    78.5%,
+    94% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    96%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
     }
   }
 }

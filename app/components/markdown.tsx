@@ -183,7 +183,7 @@ export function Markdown({
   className?: string;
 }) {
   return (
-    <div className={cn("leading-[1.7] text-text *:max-w-[65ch]", className)}>
+    <div className={cn("leading-[1.7] text-text *:max-w-[72ch] [&>figure]:max-w-[65ch]", className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={createComponents()}

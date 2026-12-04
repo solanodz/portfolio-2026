@@ -64,7 +64,7 @@ export function ArticleToc({ headings }: { headings: ArticleHeading[] }) {
   return (
     <nav
       aria-label="On this page"
-      className="toc hidden xl:block"
+      className="toc hidden min-[85rem]:block"
       data-visible={visible || undefined}
     >
       <p className="text-xs text-faint">On this page</p>

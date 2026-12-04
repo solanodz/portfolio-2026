@@ -1,84 +1,85 @@
-import {
-  Dices,
-  FlaskConical,
-  Hourglass,
-  ListChecks,
-  Puzzle,
-  Route,
-  ShieldCheck,
-  type LucideIcon,
-  type LucideProps,
-} from "lucide-react";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 /**
- * Lucide's Utensils, path for path, with the fork's two strokes grouped so
- * fork and knife each move as one rigid piece.
- */
-function Utensils(props: LucideProps) {
-  const { size = 24, strokeWidth = 2, className, ...rest } = props;
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      {...rest}
-    >
-      <g className="mark-fork">
-        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-        <path d="M7 2v20" />
-      </g>
-      <g className="mark-knife">
-        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-      </g>
-    </svg>
-  );
-}
-
-/**
- * One Lucide icon per article, chosen for the article's idea, each with its
- * own small hover motion (see `.mark-*` in globals.css):
+ * One solid black-and-white glyph per article, chosen for the article's
+ * idea. They are drawn and animated in Blender (see blender/article_icons.py)
+ * into public/article-icons, one strip of frames each: the resting glyph,
+ * then its motion (styled by `.row-icon` in globals.css).
  *
  * - taste: fork and knife, they clink
- * - prototype to production: a route, its line starts moving
- * - assume the model is wrong: a shield with a check, a firm pulse
- * - skills that agents follow: a checklist, the checks redraw
- * - evals: a flask, it swirls
- * - thinking fast and slow: an hourglass, it turns over
- * - essence and accident: a puzzle piece, it tilts into place
- * - fooled by randomness: dice, they roll a quarter turn
+ * - prototype to production: a road, something runs it and arrives
+ * - assume the model is wrong: a shield, its check is drawn again
+ * - skills that agents follow: a clipboard, its rows are ticked off
+ * - evals: a flask, a wave runs through the liquid
+ * - thinking fast and slow: an hourglass, it turns over and the sand runs
+ * - essence and accident: a puzzle piece, lifted and pressed into place
+ * - fooled by randomness: a die, thrown twice
+ * - the lock has a deadline: a padlock, sprung open and pushed shut
+ *
+ * A new article needs its glyph added to the Blender script and its slug
+ * added here. `play` is the length of the motion in ms.
  */
-const marks: Record<string, { name: string; Icon: LucideIcon }> = {
-  "if-you-want-good-taste-you-have-to-eat": {
-    name: "taste",
-    Icon: Utensils as LucideIcon,
-  },
-  "from-prototype-to-production": { name: "route", Icon: Route },
-  "shipping-ai-systems": { name: "shield", Icon: ShieldCheck },
-  "writing-agent-skills": { name: "checklist", Icon: ListChecks },
-  "evaluating-llm-features": { name: "flask", Icon: FlaskConical },
-  "a-machine-that-only-thinks-fast": { name: "hourglass", Icon: Hourglass },
-  "whats-left-when-code-is-cheap": { name: "puzzle", Icon: Puzzle },
-  "fooled-by-one-good-run": { name: "dice", Icon: Dices },
+const marks: Record<string, { name: string; play: number }> = {
+  "if-you-want-good-taste-you-have-to-eat": { name: "taste", play: 900 },
+  "from-prototype-to-production": { name: "route", play: 1000 },
+  "shipping-ai-systems": { name: "shield", play: 800 },
+  "writing-agent-skills": { name: "checklist", play: 1100 },
+  "evaluating-llm-features": { name: "flask", play: 1100 },
+  "a-machine-that-only-thinks-fast": { name: "hourglass", play: 1500 },
+  "whats-left-when-code-is-cheap": { name: "puzzle", play: 900 },
+  "fooled-by-one-good-run": { name: "dice", play: 1200 },
+  "the-lock-has-a-deadline": { name: "lock", play: 1000 },
 };
 
 export function ArticleIcon({ slug }: { slug: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
   const mark = marks[slug];
+
+  // The motion starts when the pointer enters the row and always runs to
+  // its end: leaving halfway does not cut it, entering again does not
+  // restart it. Touch and reduced motion get the still glyph.
+  useEffect(() => {
+    const icon = ref.current;
+    const row = icon?.closest(".row-interactive");
+    if (!icon || !row) return;
+
+    const canPlay = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    const play = () => {
+      if (canPlay.matches) icon.dataset.playing = "";
+    };
+    const stop = () => {
+      delete icon.dataset.playing;
+    };
+
+    row.addEventListener("pointerenter", play);
+    icon.addEventListener("animationend", stop);
+    icon.addEventListener("animationcancel", stop);
+    return () => {
+      row.removeEventListener("pointerenter", play);
+      icon.removeEventListener("animationend", stop);
+      icon.removeEventListener("animationcancel", stop);
+    };
+  }, []);
+
   if (!mark) return null;
-  const { Icon, name } = mark;
+
+  const mask = `url(/article-icons/${mark.name}.webp)`;
 
   return (
-    <Icon
+    <span
+      ref={ref}
       aria-hidden
-      size={22}
-      strokeWidth={1.5}
-      className={`row-icon mark-${name}`}
-    />
+      className="row-icon"
+      style={{ "--play": `${mark.play}ms` } as React.CSSProperties}
+    >
+      <span
+        className="row-icon-strip"
+        style={{ maskImage: mask, WebkitMaskImage: mask }}
+      />
+    </span>
   );
 }

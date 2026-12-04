@@ -1,8 +1,21 @@
-import { toolkit } from "../workflow-data";
+import { contexts, toolkit } from "../workflow-data";
 import { DefinitionList } from "./definition-list";
 import { Section } from "./section";
 
 const HARNESS_REPO = "https://github.com/solanodz/harness-engineering-skills";
+
+export function Context({ className }: { className?: string }) {
+  return (
+    <Section title="It depends on the context" className={className}>
+      <p className="measure mb-6 leading-[1.65] text-muted">
+        This is the method I like to use, not a script I run the same way every
+        time. The loop stays the same; how much of it runs depends on the work.
+        The stages shrink or grow, and verify never gets skipped.
+      </p>
+      <DefinitionList items={contexts} />
+    </Section>
+  );
+}
 
 export function Toolkit({ className }: { className?: string }) {
   return (

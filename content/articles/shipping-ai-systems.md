@@ -18,15 +18,8 @@ It will be. Not often, if the work is good, but at a rate no prompt brings to ze
 
 Everything below fits in one picture. The model sits in the middle and is never trusted with the edges.
 
-```mermaid
-flowchart TD
-  accTitle: Where the model sits in a production request
-  accDescr: A user question goes to the model. The model can only call read-only tools over curated data. Its answer passes a validation step. If it passes, the user gets the answer and the turn is logged. If it fails, the answer is held back.
-  Q[User question] --> M[Model]
-  M <-- tool calls --> T[Read-only tools<br/>over curated data]
-  M --> V{Validation}
-  V -- passes --> A[Answer to user<br/>+ audit log]
-  V -- fails --> H[Held back,<br/>not shown]
+```figure
+wrong-answer-held-back
 ```
 
 ## Narrow what the model can see

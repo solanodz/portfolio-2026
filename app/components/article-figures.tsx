@@ -232,7 +232,7 @@ function TranslatorScope() {
                   <span
                     className={
                       column.translated
-                        ? "text-xs font-normal text-celeste-ink"
+                        ? "text-xs font-normal text-indigo-ink"
                         : "text-xs font-normal text-faint"
                     }
                   >
@@ -346,7 +346,7 @@ function BlastRadius() {
                   {row.without}
                 </td>
                 <td className="border-b border-line py-2.5 align-top text-text">
-                  <span className="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-celeste align-middle" />
+                  <span className="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-indigo align-middle" />
                   {row.with}
                 </td>
               </tr>
@@ -354,6 +354,214 @@ function BlastRadius() {
           </tbody>
         </table>
       </div>
+    </Figure>
+  );
+}
+
+/**
+ * Shipping AI systems: one request, start to finish, twice. A question goes
+ * into the model, the model reads through its read-only tools, and its answer
+ * goes to the check. The first time the answer passes: it reaches the user and
+ * the turn is logged. The second time it is wrong: the check stops it and it
+ * is held back.
+ *
+ * Every moving piece rests hidden under a box, so pieces enter and leave by
+ * sliding out from under one box and in under the next. The resting drawing
+ * (all that reduced motion gets) shows a good answer on its way to the user
+ * and a wrong one in the held-back box. With motion, the `.ship-*` rules in
+ * globals.css run both passes on one 14s loop.
+ */
+function WrongAnswerHeldBack() {
+  const rowY = 62;
+  const lowY = 172;
+  const boxW = 96;
+  const boxH = 44;
+  const col = [0, 181, 362, 544];
+  const centre = (i: number) => col[i] + boxW / 2;
+  const pill = { w: 60, h: 24 };
+
+  const frame = (x: number, y: number, dashed = false, accent = false) => (
+    <rect
+      x={x}
+      y={y - boxH / 2}
+      width={boxW}
+      height={boxH}
+      rx={10}
+      fill={dashed ? "none" : "var(--bg)"}
+      stroke={accent ? "var(--indigo)" : dashed ? faint : "var(--line-strong)"}
+      strokeWidth={1.5}
+      strokeDasharray={dashed ? "4 4" : undefined}
+    />
+  );
+
+  const overlay = (className: string, x: number, y: number, fill = "var(--indigo)") => (
+    <rect
+      className={className}
+      x={x}
+      y={y - boxH / 2}
+      width={boxW}
+      height={boxH}
+      rx={10}
+      fill={fill}
+    />
+  );
+
+  const label = (x: number, y: number, words: string, accent = false) => (
+    <text x={x} y={y + 5} fontSize={15} textAnchor="middle" fill={accent ? "var(--indigo-ink)" : text}>
+      {words}
+    </text>
+  );
+
+  // A pill starts centred under the model box.
+  const pillX = centre(1) - pill.w / 2;
+  const pillY = rowY - pill.h / 2;
+  const message = (className: string, words: string, kind: "question" | "good" | "wrong", x = pillX) => (
+    <g className={className}>
+      <rect
+        x={x}
+        y={pillY}
+        width={pill.w}
+        height={pill.h}
+        rx={12}
+        fill={kind === "good" ? "var(--indigo)" : "var(--bg)"}
+        stroke={kind === "good" ? "none" : text}
+        strokeWidth={1.5}
+        strokeDasharray={kind === "wrong" ? "3 3" : undefined}
+      />
+      <text
+        x={x + pill.w / 2}
+        y={pillY + 16}
+        fontSize={12}
+        textAnchor="middle"
+        fill={kind === "good" ? "var(--bg)" : text}
+      >
+        {words}
+      </text>
+    </g>
+  );
+
+  const rows = (x: number, y: number, widths: number[], className?: string[]) =>
+    widths.map((w, i) => (
+      <line
+        key={i}
+        className={className?.[i]}
+        x1={x + 12}
+        x2={x + 12 + w}
+        y1={y - 10 + i * 10}
+        y2={y - 10 + i * 10}
+        stroke={className?.[i] ? "var(--indigo)" : "var(--line-strong)"}
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
+    ));
+
+  const link = (x1: number, y1: number, x2: number, y2: number, dashed = false) => (
+    <line
+      x1={x1}
+      y1={y1}
+      x2={x2}
+      y2={y2}
+      stroke="var(--line-strong)"
+      strokeWidth={1.5}
+      strokeDasharray={dashed ? "3 5" : undefined}
+    />
+  );
+
+  const badgeX = col[2] + boxW;
+  const badgeY = rowY - boxH / 2;
+
+  return (
+    <Figure caption="One request, twice. The model only reads, through tools over curated data, and every answer passes a check before anyone sees it. When the answer holds up, the user gets it and the turn is logged. When it is wrong, it is held back.">
+      <svg
+        viewBox="0 0 640 226"
+        role="img"
+        aria-labelledby="ship-title ship-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="ship-title">Where the model sits in a production request</title>
+        <desc id="ship-desc">
+          A question goes from the user to the model. The model calls
+          read-only tools over curated data and gets rows back. Its answer
+          goes to a check. The first time, the answer passes: the check marks
+          it, it reaches the user and the turn is written to an audit log.
+          The second time, the answer is wrong: the check rejects it and it
+          drops into a box labelled held back, so the user never sees it.
+        </desc>
+
+        {/* Wiring. */}
+        {link(col[0] + boxW, rowY, col[1], rowY)}
+        {link(col[1] + boxW, rowY, col[2], rowY)}
+        {link(col[2] + boxW, rowY, col[3], rowY)}
+        {link(centre(1), rowY + boxH / 2, centre(1), lowY - boxH / 2)}
+        {link(centre(2), rowY + boxH / 2, centre(2), lowY - boxH / 2, true)}
+        {link(centre(3), rowY + boxH / 2, centre(3), lowY - boxH / 2)}
+
+        {/* The held-back box has no fill, so it sits under the pills. */}
+        {frame(col[2], lowY, true)}
+
+        {/* Moving pieces, drawn before the boxes that hide them. */}
+        <circle className="ship-call" cx={centre(1) - 6} cy={rowY + 10} r={4} fill={text} />
+        <circle className="ship-reply" cx={centre(1) + 6} cy={lowY - 10} r={4} fill="var(--indigo)" />
+        {message("ship-question", "question", "question", centre(0) - pill.w / 2)}
+        {message("ship-good", "answer", "good")}
+        {message("ship-wrong", "wrong", "wrong")}
+
+        {/* Boxes. */}
+        {frame(col[0], rowY)}
+        {label(centre(0), rowY, "Question")}
+
+        {frame(col[1], rowY)}
+        {overlay("ship-think", col[1], rowY)}
+        {label(centre(1), rowY, "Model")}
+
+        {frame(col[2], rowY, false, true)}
+        {overlay("ship-checking", col[2], rowY)}
+        {label(centre(2), rowY, "Check", true)}
+
+        {frame(col[3], rowY)}
+        {overlay("ship-deliver", col[3], rowY)}
+        {label(centre(3), rowY, "User")}
+
+        {frame(col[1], lowY)}
+        {overlay("ship-lookup", col[1], lowY)}
+        {rows(col[1], lowY, [72, 52, 64])}
+
+        {frame(col[3], lowY)}
+        {rows(col[3], lowY, [60, 44, 68], ["", "", "ship-log"])}
+
+        <text x={centre(1)} y={lowY + boxH / 2 + 22} fontSize={15} textAnchor="middle" fill={muted}>
+          Read-only tools
+        </text>
+        <text x={centre(2)} y={lowY + boxH / 2 + 22} fontSize={15} textAnchor="middle" fill={faint}>
+          Held back
+        </text>
+        <text x={centre(3)} y={lowY + boxH / 2 + 22} fontSize={15} textAnchor="middle" fill={muted}>
+          Audit log
+        </text>
+
+        {/* The check's verdict, on its corner. */}
+        <g className="ship-pass">
+          <circle cx={badgeX} cy={badgeY} r={11} fill="var(--pass)" />
+          <path
+            d={`M ${badgeX - 5} ${badgeY} l 3.5 3.5 l 6.5 -7`}
+            fill="none"
+            stroke="var(--bg)"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+        <g className="ship-fail">
+          <circle cx={badgeX} cy={badgeY} r={11} fill="var(--fail)" />
+          <path
+            d={`M ${badgeX - 4} ${badgeY - 4} l 8 8 M ${badgeX + 4} ${badgeY - 4} l -8 8`}
+            stroke="var(--bg)"
+            strokeWidth={2}
+            strokeLinecap="round"
+          />
+        </g>
+      </svg>
     </Figure>
   );
 }
@@ -380,13 +588,13 @@ function SkillContract() {
           <pre className="mt-3 overflow-x-auto font-mono text-[0.75rem] leading-6 text-text">
             <span className="text-faint">description:</span>
             {" Use when a feature\n  is done but nothing was run.\n\n"}
-            <span className="text-celeste-ink">## Done</span>
+            <span className="text-indigo-ink">## Done</span>
             {"\npnpm test exits 0\n\n"}
-            <span className="text-celeste-ink">## Scope</span>
+            <span className="text-indigo-ink">## Scope</span>
             {"\nsrc/billing/** only\n\n"}
-            <span className="text-celeste-ink">## Verify</span>
+            <span className="text-indigo-ink">## Verify</span>
             {"\npnpm test billing\n\n"}
-            <span className="text-celeste-ink">## When blocked</span>
+            <span className="text-indigo-ink">## When blocked</span>
             {"\nStop. Write why in\nPROGRESS.md."}
           </pre>
         </div>
@@ -432,7 +640,7 @@ function RegressionSheet() {
 
   const mark = (ok: boolean) =>
     ok ? (
-      <span className="text-celeste-ink">pass</span>
+      <span className="text-indigo-ink">pass</span>
     ) : (
       <span className="text-muted">fail</span>
     );
@@ -555,13 +763,13 @@ function TwoSystems() {
         <path
           d={slow}
           fill="none"
-          stroke="var(--celeste)"
+          stroke="var(--indigo)"
           strokeWidth={2.5}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <circle cx={40} cy={120} r={5} fill={text} />
-        <circle cx={520} cy={180} r={5} fill="var(--celeste)" />
+        <circle cx={520} cy={180} r={5} fill="var(--indigo)" />
         <text x={536} y={178} fontSize={22} fontWeight={600} fill={text}>
           5¢
         </text>
@@ -640,14 +848,14 @@ function FastAndSlowPath() {
         <path
           d="M340 84 L340 176 L392 176"
           fill="none"
-          stroke="var(--celeste)"
+          stroke="var(--indigo)"
           strokeWidth={2.5}
           strokeLinejoin="round"
         />
-        <text x={352} y={134} fontSize={15} fill="var(--celeste-ink)">
+        <text x={352} y={134} fontSize={15} fill="var(--indigo-ink)">
           yes
         </text>
-        <rect x={392} y={146} width={168} height={60} rx={4} fill="var(--bg-subtle)" stroke="var(--celeste)" strokeWidth={1.5} />
+        <rect x={392} y={146} width={168} height={60} rx={4} fill="var(--bg-subtle)" stroke="var(--indigo)" strokeWidth={1.5} />
         <text x={476} y={172} fontSize={18} fontWeight={600} fill={text} textAnchor="middle">
           System 2
         </text>
@@ -660,7 +868,7 @@ function FastAndSlowPath() {
         <path
           d="M560 176 L602 176 L602 80"
           fill="none"
-          stroke="var(--celeste)"
+          stroke="var(--indigo)"
           strokeWidth={2.5}
           strokeLinejoin="round"
         />
@@ -686,13 +894,15 @@ function EssenceAndAccident() {
   const accident = 50 * unit;
   const essence = 50 * unit;
   const sliver = 5 * unit;
-  const essenceFill = "color-mix(in srgb, var(--celeste) 28%, var(--bg))";
+  const tenfold = 10 * unit;
+  const essenceFill = "color-mix(in srgb, var(--indigo) 28%, var(--bg))";
   const accidentFill = "var(--bg-active)";
+  const floorX = left + sliver + essence;
 
   return (
-    <Figure caption="Illustrative proportions. Take away the accidental work and the job gets shorter, but never shorter than its essence: if half the effort was accidental, removing all of it makes you at most twice as fast.">
+    <Figure caption="Illustrative proportions. Take away the accidental work and the job gets shorter, but never shorter than its essence: if half the effort was accidental, removing all of it makes you at most twice as fast. Ten times faster would need the bar to end at the dashed line.">
       <svg
-        viewBox="0 0 640 220"
+        viewBox="0 0 640 228"
         role="img"
         aria-labelledby="essence-accident-title essence-accident-desc"
         className="h-auto w-full overflow-visible"
@@ -703,14 +913,15 @@ function EssenceAndAccident() {
           Two bars of total effort. Before, half the bar is accidental work,
           like syntax, boilerplate and wiring, and half is essential work,
           deciding what to build. With AI, the accidental part shrinks to a
-          sliver, while the essential part stays exactly as long. The removed
-          part is shown as an empty outline.
+          sliver, while the essential part stays exactly as long, so the job
+          gets at most twice as fast. A dashed line near the start marks
+          where the bar would have to end to be ten times faster.
         </desc>
 
         <text x={left} y={30} fontSize={15} fill={faint}>
           accidental
         </text>
-        <text x={left + accident} y={30} fontSize={15} fill="var(--celeste-ink)">
+        <text x={left + accident} y={30} fontSize={15} fill="var(--indigo-ink)">
           essential
         </text>
 
@@ -722,46 +933,58 @@ function EssenceAndAccident() {
         <text x={left + 12} y={72} fontSize={15} fill={muted}>
           syntax, wiring
         </text>
-        <rect x={left + accident} y={44} width={essence} height={44} fill={essenceFill} stroke="var(--celeste)" strokeWidth={1.5} />
+        <rect x={left + accident} y={44} width={essence} height={44} fill={essenceFill} stroke="var(--indigo)" strokeWidth={1.5} />
         <text x={left + accident + 12} y={72} fontSize={15} fill={text}>
           what to build
         </text>
 
-        {/* With AI. */}
+        {/* With AI. With motion, the accidental part shrinks in place and
+            the essential part slides left without getting any shorter. */}
         <text x={0} y={152} fontSize={16} fill={muted}>
           with AI
         </text>
-        <rect x={left} y={124} width={sliver} height={44} fill={accidentFill} />
-        <rect x={left + sliver} y={124} width={essence} height={44} fill={essenceFill} stroke="var(--celeste)" strokeWidth={1.5} />
-        <text x={left + sliver + 12} y={152} fontSize={15} fill={text}>
-          what to build
-        </text>
-        <rect
-          x={left + sliver + essence}
-          y={124}
-          width={accident + essence - sliver - essence}
-          height={44}
-          fill="none"
-          stroke={faint}
-          strokeWidth={1.5}
-          strokeDasharray="5 5"
-        />
-        <text x={left + sliver + essence + 12} y={152} fontSize={15} fill={faint}>
-          removed
-        </text>
+        <g className="brooks-row">
+          <rect
+            className="brooks-removed"
+            x={floorX}
+            y={124}
+            width={accident - sliver}
+            height={44}
+            fill="none"
+            stroke={faint}
+            strokeWidth={1.5}
+            strokeDasharray="5 5"
+          />
+          <text className="brooks-removed" x={floorX + 12} y={152} fontSize={15} fill={faint}>
+            removed
+          </text>
+          <rect
+            className="brooks-accident"
+            x={left}
+            y={124}
+            width={accident}
+            height={44}
+            fill={accidentFill}
+          />
+          <g className="brooks-essence">
+            <rect x={left + sliver} y={124} width={essence} height={44} fill={essenceFill} stroke="var(--indigo)" strokeWidth={1.5} />
+            <text x={left + sliver + 12} y={152} fontSize={15} fill={text}>
+              what to build
+            </text>
+          </g>
+        </g>
 
-        {/* The floor: the essence does not shrink. */}
-        <line
-          x1={left + sliver + essence}
-          x2={left + sliver + essence}
-          y1={116}
-          y2={200}
-          stroke="var(--celeste)"
-          strokeWidth={1.5}
-        />
-        <text x={left + sliver + essence} y={214} fontSize={15} fill="var(--celeste-ink)" textAnchor="middle">
-          never shorter than this
-        </text>
+        {/* Where ten times faster would end, and the floor that holds. */}
+        <g className="brooks-marks">
+          <line x1={left + tenfold} x2={left + tenfold} y1={116} y2={200} stroke={faint} strokeWidth={1.5} strokeDasharray="3 4" />
+          <text x={left + tenfold} y={218} fontSize={15} fill={faint} textAnchor="middle">
+            10× faster
+          </text>
+          <line x1={floorX} x2={floorX} y1={116} y2={200} stroke="var(--indigo)" strokeWidth={1.5} />
+          <text x={floorX} y={218} fontSize={15} fill="var(--indigo-ink)" textAnchor="middle">
+            2× faster, and no further
+          </text>
+        </g>
       </svg>
     </Figure>
   );
@@ -771,25 +994,49 @@ function EssenceAndAccident() {
  * Taleb's ten thousand managers: no skill, a coin flip a year, and the losers
  * leave. After five years 313 have a perfect record by chance alone.
  */
-function TenThousandManagers() {
-  const rows = [
-    { label: "start", n: 10000 },
-    { label: "year 1", n: 5000 },
-    { label: "year 2", n: 2500 },
-    { label: "year 3", n: 1250 },
-    { label: "year 4", n: 625 },
-    { label: "year 5", n: 313 },
+/**
+ * Each dot stands for about 39 managers, 256 dots for 10,000. The order in
+ * which they lose is shuffled once, with a fixed seed, so the server and the
+ * browser draw the same grid: 128 lose in year 1, then 64, 32, 16 and 8, and
+ * 8 dots (313 managers) never lose.
+ */
+const managerFates: number[] = (() => {
+  const fates = [
+    ...Array(128).fill(1),
+    ...Array(64).fill(2),
+    ...Array(32).fill(3),
+    ...Array(16).fill(4),
+    ...Array(8).fill(5),
+    ...Array(8).fill(0),
   ];
-  const left = 76;
-  const full = 470;
-  const rowH = 34;
-  const top = 12;
-  const survivorFill = "color-mix(in srgb, var(--celeste) 28%, var(--bg))";
+  let seed = 7;
+  const random = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  for (let i = fates.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [fates[i], fates[j]] = [fates[j], fates[i]];
+  }
+  return fates;
+})();
+
+function TenThousandManagers() {
+  const counts = [
+    { label: "start", n: "10,000" },
+    { label: "after year 1", n: "5,000" },
+    { label: "after year 2", n: "2,500" },
+    { label: "after year 3", n: "1,250" },
+    { label: "after year 4", n: "625" },
+    { label: "after year 5", n: "313" },
+  ];
+  const step = 14;
+  const top = 8;
 
   return (
-    <Figure caption="Every manager is a fair coin: a 50 percent chance of a good year, and one bad year ends a career. After five years, 313 of 10,000 have never lost money. None of them has any skill.">
+    <Figure caption="Every manager is a fair coin: a 50 percent chance of a good year, and one bad year ends a career. Each dot is about 39 managers. After five years, 313 of 10,000 have never lost money. None of them has any skill.">
       <svg
-        viewBox={`0 0 640 ${top + rows.length * rowH + 6}`}
+        viewBox="0 0 640 236"
         role="img"
         aria-labelledby="managers-title managers-desc"
         className="h-auto w-full overflow-visible"
@@ -797,42 +1044,37 @@ function TenThousandManagers() {
       >
         <title id="managers-title">Ten thousand managers</title>
         <desc id="managers-desc">
-          Six bars that halve each year: 10,000 managers at the start, then
-          5,000, 2,500, 1,250, 625 and finally 313 after five years. The last
-          bar is highlighted: the managers with a perfect record, produced by
-          chance alone.
+          A grid of 256 dots, each standing for about 39 managers. Every
+          year half of the remaining dots go out at random: 10,000 managers
+          at the start, then 5,000, 2,500, 1,250, 625 and finally 313 after
+          five years. The 8 dots left are highlighted: the managers with a
+          perfect record, produced by chance alone.
         </desc>
 
-        {rows.map((row, i) => {
-          const y = top + i * rowH;
-          const width = Math.max(2, (row.n / 10000) * full);
-          const last = i === rows.length - 1;
+        {managerFates.map((fate, i) => {
+          const col = i % 16;
+          const row = Math.floor(i / 16);
           return (
-            <g key={row.label}>
-              <text x={0} y={y + 18} fontSize={15} fill={muted}>
-                {row.label}
-              </text>
-              <rect
-                x={left}
-                y={y + 2}
-                width={width}
-                height={22}
-                fill={last ? survivorFill : "var(--bg-active)"}
-                stroke={last ? "var(--celeste)" : "none"}
-                strokeWidth={1.5}
-              />
-              <text
-                x={left + width + 10}
-                y={y + 18}
-                fontSize={15}
-                fill={last ? "var(--celeste-ink)" : text}
-              >
-                {row.n.toLocaleString("en-US")}
-                {last ? " with a perfect record" : ""}
-              </text>
-            </g>
+            <circle
+              key={i}
+              className={fate === 0 ? "coin-dot coin-survivor" : `coin-dot coin-y${fate}`}
+              cx={8 + col * step}
+              cy={top + 6 + row * step}
+              r={4.5}
+            />
           );
         })}
+
+        {counts.map((count, i) => (
+          <g key={count.label} className={`coin-count coin-count-${i}`}>
+            <text x={276} y={104} fontSize={48} fill={i === 5 ? "var(--indigo-ink)" : text}>
+              {count.n}
+            </text>
+            <text x={278} y={136} fontSize={15} fill={muted}>
+              {i === 5 ? "with a perfect record, after year 5" : `with a perfect record, ${count.label}`}
+            </text>
+          </g>
+        ))}
       </svg>
     </Figure>
   );
@@ -875,14 +1117,14 @@ function WhereToSlowDown() {
               key={cell.title}
               className={
                 cell.accent
-                  ? "bg-bg p-4 shadow-[inset_0_2px_0_var(--celeste)]"
+                  ? "bg-bg p-4 shadow-[inset_0_2px_0_var(--indigo)]"
                   : "bg-bg p-4"
               }
             >
               <p
                 className={
                   cell.accent
-                    ? "font-medium text-celeste-ink"
+                    ? "font-medium text-indigo-ink"
                     : "font-medium text-text"
                 }
               >
@@ -901,6 +1143,419 @@ function WhereToSlowDown() {
   );
 }
 
+type CardFace = { number: string; name: string; expiry: string };
+
+/** Example card details. 4242... is the standard test number, not a real card. */
+const exampleCard: CardFace = {
+  number: "4242 4242 4242 4242",
+  name: "ANA GARCÍA",
+  expiry: "12/29",
+};
+const scrambledCard: CardFace = {
+  number: "k9#Q x!2L w7$P a1@Z",
+  name: "Q#X8 L!WZ",
+  expiry: "?k/9#",
+};
+
+const CARD_W = 170;
+const CARD_H = 107;
+const CARD_TOP = 44;
+
+/**
+ * Gradients for the card. Drawn once per figure; the ids are unique because
+ * a page shows this figure at most once.
+ */
+function CardDefs() {
+  return (
+    <defs>
+      <linearGradient id="card-body" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#3a3a3f" />
+        <stop offset="0.55" stopColor="#1c1c20" />
+        <stop offset="1" stopColor="#0e0e10" />
+      </linearGradient>
+      <linearGradient id="card-sheen" x1="0" y1="0" x2="0.6" y2="1">
+        <stop offset="0" stopColor="#ffffff" stopOpacity="0.14" />
+        <stop offset="0.45" stopColor="#ffffff" stopOpacity="0.03" />
+        <stop offset="0.46" stopColor="#ffffff" stopOpacity="0" />
+      </linearGradient>
+      <linearGradient id="card-chip" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#f1dfa6" />
+        <stop offset="0.5" stopColor="#c9ac62" />
+        <stop offset="1" stopColor="#9a7f3c" />
+      </linearGradient>
+    </defs>
+  );
+}
+
+/**
+ * A card-network mark in the style of the familiar two overlapping circles,
+ * red and yellow, with an orange overlap.
+ */
+function NetworkMark({ cx, cy, ghost }: { cx: number; cy: number; ghost: boolean }) {
+  const r = 9.5;
+  const gap = 13;
+  const left = cx - gap / 2;
+  const right = cx + gap / 2;
+  const half = Math.sqrt(r * r - (gap / 2) ** 2);
+  const lens = `M ${cx} ${cy - half} A ${r} ${r} 0 0 1 ${cx} ${cy + half} A ${r} ${r} 0 0 1 ${cx} ${cy - half} Z`;
+
+  if (ghost) {
+    return (
+      <g fill="none" stroke={faint} strokeWidth={1.2}>
+        <circle cx={left} cy={cy} r={r} />
+        <circle cx={right} cy={cy} r={r} />
+      </g>
+    );
+  }
+  return (
+    <g>
+      <circle cx={left} cy={cy} r={r} fill="#eb001b" />
+      <circle cx={right} cy={cy} r={r} fill="#f79e1b" />
+      <path d={lens} fill="#ff5f00" />
+    </g>
+  );
+}
+
+/** A payment card drawn at a horizontal centre: the real card, or a copy. */
+function PaymentCard({
+  cx,
+  face,
+  look,
+}: {
+  cx: number;
+  face: CardFace;
+  look: "card" | "copy";
+}) {
+  const x0 = cx - CARD_W / 2;
+  const y0 = CARD_TOP;
+  const copy = look === "copy";
+  const ink = copy ? faint : "#f4f4f5";
+  const soft = copy ? faint : "rgba(244, 244, 245, 0.62)";
+  const mono = { fontFamily: "var(--font-mono)" };
+  const chip = { x: x0 + 15, y: y0 + 31, w: 25, h: 19 };
+  const wave = { x: chip.x + chip.w + 7, y: chip.y + chip.h / 2 };
+
+  return (
+    <g>
+      <rect
+        x={x0}
+        y={y0}
+        width={CARD_W}
+        height={CARD_H}
+        rx={10}
+        fill={copy ? "var(--bg)" : "url(#card-body)"}
+        stroke={copy ? faint : "rgba(255, 255, 255, 0.16)"}
+        strokeWidth={copy ? 1.5 : 1}
+        strokeDasharray={copy ? "4 4" : undefined}
+      />
+      {copy ? null : (
+        <rect x={x0} y={y0} width={CARD_W} height={CARD_H} rx={10} fill="url(#card-sheen)" />
+      )}
+
+      <text
+        x={x0 + CARD_W - 14}
+        y={y0 + 19}
+        fontSize={9}
+        textAnchor="end"
+        fill={soft}
+        letterSpacing="0.08em"
+      >
+        debit
+      </text>
+
+      {/* The chip, with its contact lines. */}
+      <rect
+        x={chip.x}
+        y={chip.y}
+        width={chip.w}
+        height={chip.h}
+        rx={3.5}
+        fill={copy ? "none" : "url(#card-chip)"}
+        stroke={copy ? faint : "rgba(0, 0, 0, 0.25)"}
+        strokeWidth={copy ? 1.2 : 0.6}
+      />
+      <g stroke={copy ? faint : "rgba(70, 52, 14, 0.45)"} strokeWidth={0.7} fill="none">
+        <path d={`M ${chip.x} ${chip.y + 6.5} h 8 M ${chip.x} ${chip.y + 12.5} h 8`} />
+        <path d={`M ${chip.x + chip.w} ${chip.y + 6.5} h -8 M ${chip.x + chip.w} ${chip.y + 12.5} h -8`} />
+        <rect x={chip.x + 8} y={chip.y + 4} width={chip.w - 16} height={chip.h - 8} rx={1.5} />
+      </g>
+
+      {/* Contactless. */}
+      <g stroke={soft} strokeWidth={1.2} fill="none" strokeLinecap="round">
+        {[3, 6, 9].map((r) => (
+          <path
+            key={r}
+            d={`M ${wave.x + r * 0.7} ${wave.y - r * 0.7} A ${r} ${r} 0 0 1 ${wave.x + r * 0.7} ${wave.y + r * 0.7}`}
+          />
+        ))}
+      </g>
+
+      <text x={x0 + 15} y={y0 + 70} fontSize={11.5} fill={ink} style={mono} letterSpacing="0.02em">
+        {face.number}
+      </text>
+
+      <text x={x0 + 70} y={y0 + 82} fontSize={4.6} fill={soft} letterSpacing="0.06em">
+        <tspan x={x0 + 70} dy={0}>VALID</tspan>
+        <tspan x={x0 + 70} dy={5}>THRU</tspan>
+      </text>
+      <text x={x0 + 87} y={y0 + 86} fontSize={9.5} fill={ink} style={mono}>
+        {face.expiry}
+      </text>
+
+      <text x={x0 + 15} y={y0 + 97} fontSize={9} fill={ink} letterSpacing="0.08em">
+        {face.name}
+      </text>
+
+      <NetworkMark cx={x0 + CARD_W - 29} cy={y0 + CARD_H - 19} ghost={copy} />
+    </g>
+  );
+}
+
+/**
+ * How encryption works, for readers who have never thought about it, with
+ * the case everyone knows: paying online. The card details are locked on
+ * your device, cross the internet as noise, can be copied by anyone on the
+ * way, and are unlocked only by the bank. Example numbers only.
+ *
+ * The resting drawing shows every step at once (and is all that reduced
+ * motion gets). With motion, the `.crypto-*` rules in globals.css play the
+ * same steps in order, on one shared 8s loop.
+ */
+function HowEncryptionWorks() {
+  const centres = { you: 95, net: 320, bank: 545 };
+  const roadY = CARD_TOP + CARD_H / 2;
+  const labelY = CARD_TOP + CARD_H + 24;
+  const copyShift = 168;
+
+  const label = (cx: number, y: number, words: string, fill = muted) => (
+    <text x={cx} y={y} fontSize={15} textAnchor="middle" fill={fill}>
+      {words}
+    </text>
+  );
+
+  return (
+    <Figure caption="Paying online, with example numbers. Your card details are locked on your device before they leave. Anyone on the way can copy what passes, but all they get is noise. Only the bank has the key that turns it back into your card.">
+      <svg
+        viewBox={`0 0 640 ${CARD_TOP + CARD_H + copyShift + 30}`}
+        role="img"
+        aria-labelledby="crypto-title crypto-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="crypto-title">How encryption protects a card payment</title>
+        <CardDefs />
+        <desc id="crypto-desc">
+          On the left, your card with example details: 4242 4242 4242 4242,
+          Ana García, 12/29. It is locked and scrambled into unreadable
+          characters before it crosses the internet in the middle. Someone in
+          the middle can copy it, but the copy only shows the scrambled
+          characters. On the right, your bank unlocks it and reads the card
+          details again.
+        </desc>
+
+        {/* The road between the two ends. */}
+        <line
+          x1={centres.you + CARD_W / 2 + 5}
+          x2={centres.bank - CARD_W / 2 - 5}
+          y1={roadY}
+          y2={roadY}
+          stroke="var(--line-strong)"
+          strokeWidth={1.5}
+          strokeDasharray="2 6"
+          strokeLinecap="round"
+        />
+
+        {/* Where the card rests at each end, so the empty end still reads as
+            a place for a card while it travels. */}
+        {[centres.you, centres.bank].map((cx) => (
+          <rect
+            key={cx}
+            x={cx - CARD_W / 2 - 5}
+            y={CARD_TOP - 5}
+            width={CARD_W + 10}
+            height={CARD_H + 10}
+            rx={14}
+            fill="none"
+            stroke="var(--line-strong)"
+            strokeWidth={1.5}
+            strokeDasharray="4 4"
+          />
+        ))}
+
+        {/* Your card. With motion, the travelling card plays this part. */}
+        <g className="crypto-origin">
+          <PaymentCard cx={centres.you} face={exampleCard} look="card" />
+        </g>
+
+        {/* What the bank reads. With motion, the travelling card plays this part. */}
+        <g className="crypto-arrive">
+          <PaymentCard cx={centres.bank} face={exampleCard} look="card" />
+        </g>
+
+        {/* The copy someone in the middle can take. */}
+        <line
+          className="crypto-copy-line"
+          x1={centres.net}
+          x2={centres.net}
+          y1={labelY + 12}
+          y2={CARD_TOP + copyShift - 6}
+          stroke={faint}
+          strokeWidth={1.5}
+          strokeDasharray="2 5"
+          strokeLinecap="round"
+        />
+        <g className="crypto-copy">
+          <g transform={`translate(0 ${copyShift})`}>
+            <PaymentCard cx={centres.net} face={scrambledCard} look="copy" />
+          </g>
+        </g>
+
+        {/* The card details on their way: locked, then unlocked at the end. */}
+        <g className="crypto-packet">
+          <g className="crypto-scrambled">
+            <PaymentCard cx={centres.net} face={scrambledCard} look="card" />
+          </g>
+          <g className="crypto-plain">
+            <PaymentCard cx={centres.net} face={exampleCard} look="card" />
+          </g>
+          <g className="crypto-lock">
+            <g className="crypto-shackle">
+              <path
+                d={`M ${centres.net - 6} ${CARD_TOP - 18} v -6 a 6 6 0 0 1 12 0 v 6`}
+                fill="none"
+                stroke={text}
+                strokeWidth={2.5}
+              />
+            </g>
+            <rect
+              x={centres.net - 10}
+              y={CARD_TOP - 20}
+              width={20}
+              height={15}
+              rx={3.5}
+              fill={text}
+            />
+          </g>
+        </g>
+
+        {label(centres.you, labelY, "You")}
+        {label(centres.net, labelY, "The internet")}
+        {label(centres.bank, labelY, "Your bank")}
+        {label(
+          centres.net,
+          CARD_TOP + CARD_H + copyShift + 24,
+          "What anyone in between can copy",
+          faint,
+        )}
+      </svg>
+    </Figure>
+  );
+}
+
+/**
+ * How many physical qubits the published estimates say it takes to break
+ * today's public-key encryption, against a machine that exists. The scale is
+ * logarithmic, so the rows are dots on a track, not bars: a bar's length
+ * would mean nothing without a zero.
+ */
+function QubitsToBreak() {
+  const rows = [
+    { label: "Needed, as estimated in 2019", n: 20_000_000, value: "20 million" },
+    { label: "Needed, as estimated in 2025", n: 1_000_000, value: "under 1 million" },
+    { label: "Needed, as estimated in 2026", n: 500_000, value: "under 500,000" },
+    { label: "Google's Willow chip, which exists", n: 105, value: "105", real: true },
+  ];
+  const ticks = [
+    { n: 100, label: "100" },
+    { n: 10_000, label: "10,000" },
+    { n: 1_000_000, label: "1 million" },
+    { n: 100_000_000, label: "100 million" },
+  ];
+  const left = 8;
+  const span = 500;
+  const rowH = 52;
+  const top = 6;
+  const axisY = top + rows.length * rowH + 4;
+  // 10 qubits at the left edge, 100 million at the right.
+  const x = (n: number) => left + ((Math.log10(n) - 1) / 7) * span;
+
+  return (
+    <Figure caption="How many qubits a quantum computer would need to open today's locks, according to studies from three different years, next to a real chip. Each gridline is 100 times the one before: the gap is still enormous, and it is closing from the top.">
+      <svg
+        viewBox={`0 0 640 ${axisY + 26}`}
+        role="img"
+        aria-labelledby="qubits-title qubits-desc"
+        className="h-auto w-full overflow-visible"
+        style={{ fontFamily: "inherit" }}
+      >
+        <title id="qubits-title">Qubits needed to break encryption</title>
+        <desc id="qubits-desc">
+          Four values on a logarithmic scale. Three are estimates of the
+          qubits needed to break today&apos;s encryption: 20 million in 2019,
+          under 1 million in 2025 and under 500,000 in 2026. The fourth is a
+          real machine: Google&apos;s Willow chip, with 105 qubits.
+        </desc>
+
+        {ticks.map((tick) => (
+          <g key={tick.n}>
+            <line
+              x1={x(tick.n)}
+              x2={x(tick.n)}
+              y1={top}
+              y2={axisY}
+              stroke="var(--line)"
+              strokeWidth={1}
+            />
+            <text
+              x={x(tick.n)}
+              y={axisY + 20}
+              fontSize={14}
+              textAnchor="middle"
+              fill={faint}
+            >
+              {tick.label}
+            </text>
+          </g>
+        ))}
+
+        {rows.map((row, i) => {
+          const y = top + i * rowH;
+          const cx = x(row.n);
+          return (
+            <g key={row.label}>
+              <text x={left} y={y + 18} fontSize={15} fill={muted}>
+                {row.label}
+              </text>
+              <line
+                x1={left}
+                x2={cx}
+                y1={y + 36}
+                y2={y + 36}
+                stroke={row.real ? "var(--indigo)" : "var(--text-faint)"}
+                strokeWidth={2}
+              />
+              <circle
+                cx={cx}
+                cy={y + 36}
+                r={6}
+                fill={row.real ? "var(--indigo)" : "var(--text)"}
+              />
+              <text
+                x={cx + 14}
+                y={y + 41}
+                fontSize={15}
+                fill={row.real ? "var(--indigo-ink)" : text}
+              >
+                {row.value}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </Figure>
+  );
+}
+
 const figures: Record<string, () => React.ReactElement> = {
   "taste-gap": TasteGap,
   "translator-scope": TranslatorScope,
@@ -912,6 +1567,9 @@ const figures: Record<string, () => React.ReactElement> = {
   "where-to-slow-down": WhereToSlowDown,
   "essence-and-accident": EssenceAndAccident,
   "ten-thousand-managers": TenThousandManagers,
+  "qubits-to-break": QubitsToBreak,
+  "how-encryption-works": HowEncryptionWorks,
+  "wrong-answer-held-back": WrongAnswerHeldBack,
 };
 
 export function ArticleFigure({ name }: { name: string }) {

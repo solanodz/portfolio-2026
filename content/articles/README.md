@@ -61,7 +61,7 @@ regression-sheet
 ```
 ````
 
-Available: `taste-gap`, `translator-scope`, `blast-radius`, `skill-contract`, `regression-sheet`, `two-systems`, `fast-and-slow-path`, `where-to-slow-down`, `essence-and-accident`, `ten-thousand-managers`. Add one only when it shows something the prose can't: real data, a comparison, a before and after.
+Available: `taste-gap`, `translator-scope`, `blast-radius`, `skill-contract`, `regression-sheet`, `two-systems`, `fast-and-slow-path`, `where-to-slow-down`, `essence-and-accident`, `ten-thousand-managers`, `qubits-to-break`, `how-encryption-works`, `wrong-answer-held-back`. Add one only when it shows something the prose can't: real data, a comparison, a before and after.
 
 ## Videos
 

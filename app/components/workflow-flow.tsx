@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, X } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Check, ChevronDown, X } from "lucide-react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import { cn } from "@/lib/utils";
 import { workflowStages, type WorkflowStageId } from "../workflow-data";
@@ -345,6 +345,11 @@ function buildEdges(rects: Record<WorkflowStageId, Rect>, width: number) {
  * other, so the whole chart reads as work in motion. The stage under the
  * pointer darkens. The motion rests while the chart is off screen, and does
  * not run for visitors who ask for reduced motion.
+ *
+ * Each stage's sentence starts folded away, so the chart first reads as names
+ * and skills. One toggle opens every sentence at once: opening them one by one
+ * would leave each row uneven and make the connectors jump. The connectors
+ * re-route as the text grows, because the list's resize re-measures them.
  */
 export function WorkflowFlow() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -355,6 +360,8 @@ export function WorkflowFlow() {
   } | null>(null);
   const [hovered, setHovered] = useState<WorkflowStageId | null>(null);
   const [inView, setInView] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const listId = useId();
   const reducedMotion = usePrefersReducedMotion();
 
   const running = inView && !reducedMotion;
@@ -407,7 +414,20 @@ export function WorkflowFlow() {
 
   return (
     <div>
+      <div className="mb-8 flex justify-end">
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          onClick={() => setExpanded((open) => !open)}
+          className="flow-toggle"
+        >
+          {expanded ? "Hide details" : "Show details"}
+          <ChevronDown aria-hidden className="flow-toggle-icon size-3.5" strokeWidth={2} />
+        </button>
+      </div>
       <ol
+        id={listId}
         ref={listRef}
         aria-label="Workflow, from request to ship"
         className="relative grid grid-cols-1 gap-y-20 sm:grid-cols-3 sm:gap-x-10 sm:gap-y-[5.5rem]"
@@ -433,6 +453,7 @@ export function WorkflowFlow() {
               className={cn(
                 "flow-node sm:self-start",
                 branch && "ml-20 sm:ml-0",
+                stage.id === "ship" && "flow-ship",
                 WIDE_CELL[stage.id],
               )}
             >
@@ -441,9 +462,13 @@ export function WorkflowFlow() {
                   {stage.label}
                 </span>
               </p>
-              <p className="flow-detail mt-1 leading-[1.6] sm:text-sm sm:leading-[1.6]">
-                {stage.description}
-              </p>
+              <div className="flow-fold" data-open={expanded} inert={!expanded}>
+                <div>
+                  <p className="flow-detail pt-1 leading-[1.6] sm:text-sm sm:leading-[1.6]">
+                    {stage.description}
+                  </p>
+                </div>
+              </div>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
                 {stage.skills.map((skill) => skill.name).join(", ")}
               </p>
