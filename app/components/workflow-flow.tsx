@@ -3,6 +3,7 @@
 import { Check, ChevronDown, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { workflowStages, type WorkflowStageId } from "../workflow-data";
 
@@ -419,7 +420,13 @@ export function WorkflowFlow() {
           type="button"
           aria-expanded={expanded}
           aria-controls={listId}
-          onClick={() => setExpanded((open) => !open)}
+          onClick={() => {
+            setExpanded((open) => {
+              const next = !open;
+              trackEvent("workflow_details_toggle", { expanded: next });
+              return next;
+            });
+          }}
           className="flow-toggle"
         >
           {expanded ? "Hide details" : "Show details"}

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
+import { trackEvent } from "@/lib/analytics";
 import { profile } from "../data";
 
 type PaletteArticle = { slug: string; title: string };
@@ -123,6 +124,7 @@ export function CommandPalette({ articles }: { articles: PaletteArticle[] }) {
       setCopied(false);
       dialog.showModal();
       inputRef.current?.focus();
+      trackEvent("command_palette_open");
     }
 
     function onKeyDown(event: KeyboardEvent) {
@@ -149,8 +151,13 @@ export function CommandPalette({ articles }: { articles: PaletteArticle[] }) {
   }, [activeIndex, results]);
 
   function run(command: Command) {
+    trackEvent("command_palette_run", {
+      command_id: command.id,
+      group: command.group,
+    });
     command.run();
     if (command.id === "copy-email") {
+      trackEvent("copy_email", { source: "command_palette" });
       setCopied(true);
       window.setTimeout(() => dialogRef.current?.close(), 700);
       return;

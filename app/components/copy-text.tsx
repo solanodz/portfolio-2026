@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type CopyTextProps = {
@@ -12,6 +13,9 @@ type CopyTextProps = {
   className?: string;
   /** Applied to both labels, e.g. `link` for an underlined inline control. */
   labelClassName?: string;
+  /** Named analytics event fired after a successful copy. */
+  event?: string;
+  eventProperties?: Record<string, string | number | boolean | null | undefined>;
 };
 
 function legacyCopy(text: string) {
@@ -42,6 +46,8 @@ export function CopyText({
   copiedLabel = "Copied",
   className,
   labelClassName,
+  event,
+  eventProperties,
 }: CopyTextProps) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -63,10 +69,11 @@ export function CopyText({
 
     if (!ok) return;
 
+    if (event) trackEvent(event, eventProperties);
     setCopied(true);
     clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => setCopied(false), 1600);
-  }, [value]);
+  }, [event, eventProperties, value]);
 
   return (
     <button

@@ -3,6 +3,8 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { trackEvent } from "@/lib/analytics";
+
 const iconClass =
   "col-start-1 row-start-1 size-4 transition-[opacity,rotate,scale,filter] duration-200 ease-out";
 
@@ -17,7 +19,11 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       aria-label="Toggle color theme"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={() => {
+        const next = resolvedTheme === "dark" ? "light" : "dark";
+        setTheme(next);
+        trackEvent("theme_toggle", { theme: next });
+      }}
       className={`control grid place-items-center rounded-md p-2 select-none ${className}`}
     >
       <Sun

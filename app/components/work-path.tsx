@@ -4,6 +4,7 @@ import { ChevronDown, Lock } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import {
   getExperienceCompanyId,
@@ -112,7 +113,15 @@ function ProjectList({
               id={getExperienceProjectId(jobId, scopeId, highlight.title)}
               aria-expanded={isOpen}
               aria-controls={panelId}
-              onClick={() => toggle(itemId)}
+              onClick={() => {
+                if (!isOpen) {
+                  trackEvent("experience_project_open", {
+                    title: highlight.title,
+                    job: jobId,
+                  });
+                }
+                toggle(itemId);
+              }}
               className="row row-interactive w-[calc(100%+2rem)] scroll-mt-8 flex-row items-center justify-between gap-4 py-2"
             >
               <span className="min-w-0 text-text">{highlight.title}</span>

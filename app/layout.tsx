@@ -85,7 +85,7 @@ export default async function RootLayout({
           <Dock />
           <CommandPalette articles={paletteArticles} />
         </ThemeProvider>
-        {/* Vercel Web Analytics: counts page views, no cookies. Read by the portfolio board. */}
+        {/* Vercel Web Analytics page views. PostHog (instrumentation-client) holds sessions. */}
         <Analytics />
       </body>
     </html>

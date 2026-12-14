@@ -49,7 +49,9 @@ export function SiteHeader() {
 
         {isHome ? (
           <p className="measure mt-1 leading-[1.65] text-muted">
-            <span className="mark">{profile.role}</span> from {location}.
+            <span className="mark">{profile.role}</span> from {location}. I
+            build LLM agents, RAG pipelines and multimodal search that run in
+            production.
             {currentJob ? (
               <>
                 {" "}

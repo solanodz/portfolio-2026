@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
 
 import { ArticleIcon } from "@/app/components/article-icon";
+import { trackEvent } from "@/lib/analytics";
 import { Row, RowList } from "@/app/components/row";
 
 export type BlogArticleListItem = {
@@ -45,6 +46,9 @@ export function BlogArticleList({ articles, tags }: BlogArticleListProps) {
       const query = params.toString();
       router.replace(query ? `${pathname}?${query}` : pathname, {
         scroll: false,
+      });
+      trackEvent("blog_filter", {
+        tags: nextTags.join(",") || "all",
       });
     },
     [pathname, router, searchParams],

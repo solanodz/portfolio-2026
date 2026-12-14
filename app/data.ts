@@ -103,18 +103,67 @@ export const experience: Experience[] = [
     logoBackground: "bg-black",
     brandColor: "#f2e000",
     website: "https://piconsulting.com.ar/",
-    obscureDetails: true,
-    obscureDetailsMessage: "Recently started",
     summary:
       "Data & AI consulting — embedded with enterprise clients to design and ship production AI systems.",
-    stack: ["Python", "OpenAI API", "FastAPI", "Azure", "SQL Server"],
+    stack: ["Python", "Azure", "OCR", "Power Automate", "React", "Node.js", "Express"],
     clients: [
       {
         id: "CLI-001",
         context: "Enterprise client",
         summary:
-          "Embedded AI engineering for an enterprise client — production systems and automation workflows.",
-        highlights: [],
+          "AI automation for enterprise operations — I work with area leads to find manual processes worth automating and ship them end to end.",
+        stack: [
+          "Python",
+          "Azure OCR",
+          "SharePoint",
+          "Microsoft Entra ID",
+          "Power Automate",
+          "React",
+          "Node.js",
+          "Express",
+        ],
+        highlights: [
+          {
+            title: "OCR document pipeline",
+            icon: "scan-search",
+            detail: [
+              {
+                type: "p",
+                text: "Scheduled monthly process that turns PDF documents into ready-to-use spreadsheets with no manual data entry.",
+              },
+              {
+                type: "p",
+                text: "What I built and owned:",
+              },
+              {
+                type: "ul",
+                items: [
+                  "Collects PDFs from SharePoint with Microsoft Entra ID authentication.",
+                  "Extracts the data with Azure OCR and generates the output spreadsheet in another SharePoint site.",
+                  "Runs end to end on a schedule at the end of each month.",
+                ],
+              },
+            ],
+          },
+          {
+            title: "Alerts & follow-up automation",
+            icon: "workflow",
+            detail: [
+              {
+                type: "p",
+                text: "Notifications and reporting that replaced manual follow-ups across the team.",
+              },
+              {
+                type: "ul",
+                items: [
+                  "Power Automate flows that alert each owner about their overdue objectives.",
+                  "Monthly review report and alerts whenever tracked items change.",
+                  "Second phase in progress: a web platform with React, Node.js and Express, including automated emails.",
+                ],
+              },
+            ],
+          },
+        ],
       },
     ],
   },

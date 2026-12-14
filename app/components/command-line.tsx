@@ -3,6 +3,8 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { trackEvent } from "@/lib/analytics";
+
 /**
  * A shell command you can take with you: prompt, command, a resting caret,
  * and a copy button that confirms in place.
@@ -19,6 +21,7 @@ export function CommandLine({ command }: { command: string }) {
     } catch {
       return;
     }
+    trackEvent("copy_command", { command });
     setCopied(true);
     clearTimeout(timeout.current);
     timeout.current = setTimeout(() => setCopied(false), 1600);

@@ -1,6 +1,7 @@
 import { ExperienceTimeline } from "./components/experience-timeline";
 import { CommandLine } from "./components/command-line";
 import { CopyText } from "./components/copy-text";
+import { OutboundLink } from "./components/outbound-link";
 import { MarkedText } from "./components/marked-text";
 import { Row, RowList } from "./components/row";
 import { Section } from "./components/section";
@@ -8,6 +9,8 @@ import { profile, projects } from "./data";
 import { getLatestPublishedArticles } from "@/lib/articles";
 import { ArticleIcon } from "./components/article-icon";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
+import { after } from "next/server";
+import { flushLogs, logInfo } from "@/lib/posthog-logs";
 
 // "Now" and the job durations come from the date the page was rendered, so
 // regenerate it once a day instead of keeping the build date forever.
@@ -65,6 +68,9 @@ function linkFor(label: string) {
 
 export default async function Home() {
   const articles = await getLatestPublishedArticles(5);
+  // Runs on each (daily) regeneration of the home page.
+  logInfo("home_page_rendered", { article_count: articles.length });
+  after(flushLogs);
   const github = linkFor("GitHub");
   const linkedin = linkFor("LinkedIn");
 
@@ -96,14 +102,13 @@ export default async function Home() {
             {projects.map((project) => (
               <li key={project.name} className="row">
                 <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <a
+                  <OutboundLink
                     href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    label={project.name}
                     className="link min-w-0"
                   >
                     {project.name}
-                  </a>
+                  </OutboundLink>
                   <span className="shrink-0 text-sm text-muted">
                     {project.kind}
                   </span>
@@ -159,30 +164,22 @@ export default async function Home() {
             value={profile.email}
             copiedLabel="Copied to clipboard"
             labelClassName="link"
+            event="copy_email"
+            eventProperties={{ source: "home" }}
           >
             {profile.email}
           </CopyText>
           {github || linkedin ? ", or find me on " : "."}
           {github ? (
-            <a
-              href={github.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link"
-            >
+            <OutboundLink href={github.href} label="GitHub" className="link">
               GitHub
-            </a>
+            </OutboundLink>
           ) : null}
           {github && linkedin ? " and " : null}
           {linkedin ? (
-            <a
-              href={linkedin.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link"
-            >
+            <OutboundLink href={linkedin.href} label="LinkedIn" className="link">
               LinkedIn
-            </a>
+            </OutboundLink>
           ) : null}
           {github || linkedin ? "." : null}
         </p>
