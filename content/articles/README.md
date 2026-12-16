@@ -63,6 +63,8 @@ regression-sheet
 
 Available: `taste-gap`, `translator-scope`, `blast-radius`, `skill-contract`, `regression-sheet`, `two-systems`, `fast-and-slow-path`, `where-to-slow-down`, `essence-and-accident`, `ten-thousand-managers`, `qubits-to-break`, `how-encryption-works`, `wrong-answer-held-back`. Add one only when it shows something the prose can't: real data, a comparison, a before and after.
 
+A figure that loops uses `AnimatedFigure` (`app/components/animated-figure.tsx`) instead of `Figure`, so readers can pause it.
+
 ## Videos
 
 A fenced `youtube` block embeds a YouTube video (privacy-enhanced, lazy-loaded), with an optional caption after a `|`:

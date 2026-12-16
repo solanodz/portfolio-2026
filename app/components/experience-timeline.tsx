@@ -25,9 +25,17 @@ const at = (ratio: number) => ({ "--at": ratio }) as CSSProperties;
 // above the line instead.
 const LABEL_SHARE = 0.27;
 
+/** Black and white: ink for the current job, grey for the rest, darker when it overlaps another. */
+function bandShade(end: string | null, lane: number) {
+  if (!end) return "var(--text)";
+  return lane > 0
+    ? "color-mix(in srgb, var(--text) 45%, var(--bg))"
+    : "var(--line-strong)";
+}
+
 /**
  * Work history after evilrabbit's Lifeline: a rule with a tick at each new
- * year, a band in each company's color over the months spent there (bands
+ * year, a band in black or grey over the months spent there (bands
  * that overlap stack on top of each other), and a marker where each job
  * began with the company's logo beside its name, placed
  * by month so the gaps are to scale. Jobs sit under the line; one that would
@@ -92,7 +100,7 @@ export function ExperienceTimeline() {
                 "--at": ratio(from),
                 "--size": ratio(to) - ratio(from),
                 "--lane": lane,
-                "--band": job.brandColor ?? "var(--line-strong)",
+                "--band": bandShade(job.end, lane),
               } as CSSProperties
             }
           />

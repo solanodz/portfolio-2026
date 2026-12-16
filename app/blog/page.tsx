@@ -38,7 +38,7 @@ export default async function BlogPage() {
         <h1 className="text-[2rem] leading-[1.12] font-semibold tracking-[-0.025em] text-text sm:text-[2.625rem]">
           Writing
         </h1>
-        <p className="measure mt-4 text-[1.0625rem] leading-[1.6] text-muted">
+        <p className="mt-4 text-[1.0625rem] leading-[1.6] text-muted">
           Notes on AI engineering, product systems, and the work behind taking
           prototypes into production.
         </p>

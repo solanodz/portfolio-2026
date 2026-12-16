@@ -43,11 +43,11 @@ export default function ExperiencePage() {
     >
       <header>
         <h1 className="font-semibold text-text">Experience</h1>
-        <p className="measure mt-1 leading-[1.65] text-muted">
+        <p className="mt-1 leading-[1.65] text-muted">
           A closer look at where I&apos;ve worked, the projects I&apos;ve
           shipped, and the stack behind each one.
         </p>
-        <p className="measure mt-4 leading-[1.65] text-muted">
+        <p className="mt-4 leading-[1.65] text-muted">
           {years > 0 ? (
             <>
               <CountUp to={years} /> {plural(years, "year")}

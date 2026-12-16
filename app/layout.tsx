@@ -1,25 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 
 import { CommandPalette } from "./components/command-palette";
-import { Dock } from "./components/dock";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { SiteNav } from "./components/site-nav";
 import { ThemeProvider } from "./components/theme-provider";
 import "./globals.css";
 import { getPublishedArticles } from "@/lib/articles";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** The site's only typeface, for titles and text alike. */
-const sans = Geist({
-  variable: "--font-geist",
+/** Titles and text alike. */
+const sans = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-/** Code only: the monospaced cut of the same family. */
+/** Code only. */
 const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -76,13 +76,14 @@ export default async function RootLayout({
     >
       <body>
         <ThemeProvider>
-          {/* The bottom padding leaves room for the floating bar. */}
-          <div className="mx-auto w-full max-w-4xl px-6 pt-14 pb-30 sm:pt-20 sm:pb-34">
+          {/* One width for the whole site: a 43.5rem column plus the side padding.
+              In rem, not ch, so it doesn't change with the typeface. */}
+          <div className="mx-auto w-full max-w-[46.5rem] px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
+            <SiteNav />
             <SiteHeader />
             {children}
             <SiteFooter />
           </div>
-          <Dock />
           <CommandPalette articles={paletteArticles} />
         </ThemeProvider>
         {/* Vercel Web Analytics page views. PostHog (instrumentation-client) holds sessions. */}

@@ -21,7 +21,7 @@ export default function WorkflowPage() {
     >
       <header>
         <h1 className="font-semibold text-text">How I like to work with AI</h1>
-        <p className="measure mt-1 leading-[1.65] text-muted">
+        <p className="mt-1 leading-[1.65] text-muted">
           Every request goes through the same loop, scaled to its context.
           Agents do most of the typing; skills hold them to scope, tests, and
           evidence, and a failed check sends the work to diagnosis before it
