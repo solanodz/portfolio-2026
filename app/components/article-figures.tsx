@@ -9,6 +9,8 @@
  * light and dark themes like the text around them.
  */
 
+import { AnimatedFigure } from "./animated-figure";
+
 const muted = "var(--text-muted)";
 const faint = "var(--text-faint)";
 const text = "var(--text)";
@@ -471,7 +473,7 @@ function WrongAnswerHeldBack() {
   const badgeY = rowY - boxH / 2;
 
   return (
-    <Figure caption="One request, twice. The model only reads, through tools over curated data, and every answer passes a check before anyone sees it. When the answer holds up, the user gets it and the turn is logged. When it is wrong, it is held back.">
+    <AnimatedFigure name="wrong-answer-held-back" caption="One request, twice. The model only reads, through tools over curated data, and every answer passes a check before anyone sees it. When the answer holds up, the user gets it and the turn is logged. When it is wrong, it is held back.">
       <svg
         viewBox="0 0 640 226"
         role="img"
@@ -562,7 +564,7 @@ function WrongAnswerHeldBack() {
           />
         </g>
       </svg>
-    </Figure>
+    </AnimatedFigure>
   );
 }
 
@@ -846,7 +848,7 @@ function FastAndSlowPath() {
 
         {/* Yes: the detour through System 2. */}
         <path
-          d="M340 84 L340 176 L392 176"
+          d="M340 84 L340 176 L367 176"
           fill="none"
           stroke="var(--indigo)"
           strokeWidth={2.5}
@@ -855,18 +857,18 @@ function FastAndSlowPath() {
         <text x={352} y={134} fontSize={15} fill="var(--indigo-ink)">
           yes
         </text>
-        <rect x={392} y={146} width={168} height={60} rx={4} fill="var(--bg-subtle)" stroke="var(--indigo)" strokeWidth={1.5} />
-        <text x={476} y={172} fontSize={18} fontWeight={600} fill={text} textAnchor="middle">
+        <rect x={367} y={146} width={208} height={60} rx={4} fill="var(--bg-subtle)" stroke="var(--indigo)" strokeWidth={1.5} />
+        <text x={471} y={172} fontSize={18} fontWeight={600} fill={text} textAnchor="middle">
           System 2
         </text>
-        <text x={476} y={194} fontSize={15} fill={muted} textAnchor="middle">
+        <text x={471} y={194} fontSize={15} fill={muted} textAnchor="middle">
           types, tests, review
         </text>
-        <text x={476} y={230} fontSize={15} fill={faint} textAnchor="middle">
+        <text x={471} y={230} fontSize={15} fill={faint} textAnchor="middle">
           slow, expensive, checked
         </text>
         <path
-          d="M560 176 L602 176 L602 80"
+          d="M575 176 L602 176 L602 80"
           fill="none"
           stroke="var(--indigo)"
           strokeWidth={2.5}
@@ -900,7 +902,7 @@ function EssenceAndAccident() {
   const floorX = left + sliver + essence;
 
   return (
-    <Figure caption="Illustrative proportions. Take away the accidental work and the job gets shorter, but never shorter than its essence: if half the effort was accidental, removing all of it makes you at most twice as fast. Ten times faster would need the bar to end at the dashed line.">
+    <AnimatedFigure name="essence-and-accident" caption="Illustrative proportions. Take away the accidental work and the job gets shorter, but never shorter than its essence: if half the effort was accidental, removing all of it makes you at most twice as fast. Ten times faster would need the bar to end at the dashed line.">
       <svg
         viewBox="0 0 640 228"
         role="img"
@@ -986,7 +988,7 @@ function EssenceAndAccident() {
           </text>
         </g>
       </svg>
-    </Figure>
+    </AnimatedFigure>
   );
 }
 
@@ -1034,7 +1036,7 @@ function TenThousandManagers() {
   const top = 8;
 
   return (
-    <Figure caption="Every manager is a fair coin: a 50 percent chance of a good year, and one bad year ends a career. Each dot is about 39 managers. After five years, 313 of 10,000 have never lost money. None of them has any skill.">
+    <AnimatedFigure name="ten-thousand-managers" caption="Every manager is a fair coin: a 50 percent chance of a good year, and one bad year ends a career. Each dot is about 39 managers. After five years, 313 of 10,000 have never lost money. None of them has any skill.">
       <svg
         viewBox="0 0 640 236"
         role="img"
@@ -1076,7 +1078,7 @@ function TenThousandManagers() {
           </g>
         ))}
       </svg>
-    </Figure>
+    </AnimatedFigure>
   );
 }
 
@@ -1334,7 +1336,7 @@ function HowEncryptionWorks() {
   );
 
   return (
-    <Figure caption="Paying online, with example numbers. Your card details are locked on your device before they leave. Anyone on the way can copy what passes, but all they get is noise. Only the bank has the key that turns it back into your card.">
+    <AnimatedFigure name="how-encryption-works" caption="Paying online, with example numbers. Your card details are locked on your device before they leave. Anyone on the way can copy what passes, but all they get is noise. Only the bank has the key that turns it back into your card.">
       <svg
         viewBox={`0 0 640 ${CARD_TOP + CARD_H + copyShift + 30}`}
         role="img"
@@ -1448,7 +1450,7 @@ function HowEncryptionWorks() {
           faint,
         )}
       </svg>
-    </Figure>
+    </AnimatedFigure>
   );
 }
 

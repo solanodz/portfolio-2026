@@ -6,7 +6,7 @@
 
 /*
   One calm column, as quiet as it can be. Warm neutrals only (Radix "sand"
-  scale), no accent hue. One typeface (Geist) at one size: titles differ from
+  scale), no accent hue. One typeface (Inter) at one size: titles differ from
   text by weight, never by size or face. No borders and no filled panels;
   whitespace separates sections, and the only fill is the hover plate on rows.
 */
@@ -155,17 +155,17 @@
   --color-indigo: var(--indigo);
   --color-indigo-ink: var(--indigo-ink);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-heading: var(--font-sans);
 
   /*
-    Geist is a variable font, so every weight sits a notch above the usual
-    steps: regular text is 450, and the two emphasis weights move up with it.
+    Inter is a variable font: titles use 575, a notch under semibold, which is
+    enough contrast against regular text without looking heavy.
   */
-  --font-weight-normal: 450;
-  --font-weight-medium: 550;
-  --font-weight-semibold: 650;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 575;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -218,15 +218,22 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-weight: 450;
+    font-weight: 400;
     font-size: 1rem;
     line-height: 1.5;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
     overflow-x: clip;
+  }
+
+  /* Monospaced columns only line up at their natural spacing. */
+  code,
+  pre {
+    letter-spacing: 0;
   }
 
   a {
@@ -334,7 +341,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 26rem;
     margin-top: 0.75rem;
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
@@ -392,7 +398,7 @@
   }
 
   /*
-    A job's band: its color over its months. --lane stacks overlapping bands,
+    A job's band: its shade over its months (grey for past work, ink for now). --lane stacks overlapping bands,
     each lane one band plus a 2px gap further out (left here, up when wide).
   */
   .lifeline-band {
@@ -402,8 +408,7 @@
     left: calc(var(--x) - var(--w) / 2 - var(--lane) * (var(--w) + 2px));
     width: var(--w);
     height: calc(var(--size) * var(--len));
-    /* Reads as translucent, but mixed with the page so the rule stays hidden. */
-    background: color-mix(in srgb, var(--band) 75%, var(--bg));
+    background: var(--band);
   }
 
   /* The current job has no end yet: its band thins out into the rule. */
@@ -892,11 +897,6 @@
     }
   }
 
-  /* Prose never runs the full column; rows do. */
-  .measure {
-    max-width: 65ch;
-  }
-
   /*
     Workflow flowchart ("How I like to work with AI"). No boxes: a stage is a name, a
     sentence and its skills, and thin arrows connect them. Each arrow carries
@@ -1266,107 +1266,54 @@
     }
   }
 
-  /*
-    The bottom bar: the site's navigation, floating at the bottom center. The
-    active pill is a second copy of the links, lit and clipped to the current
-    page; changing page slides the clip (see Dock).
-  */
-  .dock {
-    position: fixed;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    left: 50%;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    padding: 0.25rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--bg-hover) 82%, transparent);
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.05),
-      0 8px 28px rgb(0 0 0 / 0.1);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    translate: -50% 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .dock-tabs {
-    position: relative;
-  }
-
-  .dock-list {
-    display: flex;
-  }
-
-  .dock-link {
+  /* The links at the top of the page (site-nav.tsx); the current page is darker. */
+  .nav-link {
     display: block;
-    padding: 0.4375rem 0.875rem;
-    border-radius: 999px;
+    padding: 0.5rem;
     color: var(--text-muted);
-    white-space: nowrap;
-    user-select: none;
     transition:
       color 150ms ease,
       transform 160ms var(--ease-out);
   }
 
-  .dock-link:active {
+  /* The narrowest phones: four links and the theme button still fit one row. */
+  @media (max-width: 22rem) {
+    .nav-link {
+      padding-inline: 0.3125rem;
+    }
+  }
+
+  .nav-link[aria-current] {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .nav-link:active {
     transform: scale(0.97);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .dock-link:hover {
+    .nav-link:hover {
       color: var(--text);
     }
   }
 
-  /* The lit copy: clipped to the current page, never interactive. */
-  .dock-list-active {
-    position: absolute;
-    inset: 0;
-    background: var(--bg);
-    pointer-events: none;
+  @media (min-width: 40rem) {
+    .nav-link {
+      padding-inline: 0.625rem;
+    }
   }
 
-  .dock-list-active[data-ready] {
-    transition: clip-path 260ms var(--ease-out);
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link:active {
+      transform: none;
+    }
   }
 
-  .dock-list-active .dock-link {
-    color: var(--text);
-  }
-
-  .dock-search {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-left: 0.25rem;
-    padding: 0.4375rem 0.625rem;
-    border-radius: 999px;
-  }
-
-  .dock kbd,
   .palette kbd {
     font-family: inherit;
     font-size: 0.75rem;
     color: var(--text-faint);
-  }
-
-  @media (max-width: 40rem) {
-    .dock-search {
-      display: none;
-    }
-  }
-
-  @media (max-width: 26rem) {
-    .dock {
-      font-size: 0.8125rem;
-    }
-
-    .dock-link {
-      padding-inline: 0.5625rem;
-    }
   }
 
   /*
@@ -1464,10 +1411,9 @@
     margin-left: 0.25rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .dock-list-active[data-ready] {
-      transition: none;
-    }
+  /* A figure paused by its button (animated-figure.tsx) freezes in place. */
+  figure[data-paused] * {
+    animation-play-state: paused;
   }
 
   /*

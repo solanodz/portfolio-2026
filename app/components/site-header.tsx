@@ -25,7 +25,7 @@ export function SiteHeader() {
   if (isArticle) {
     return (
       <header
-        className="enter -mt-6 mb-10 text-sm leading-[1.4] sm:-mt-10 lg:absolute lg:top-8 lg:left-8 lg:m-0 xl:fixed xl:z-10"
+        className="enter mb-10 text-sm leading-[1.4] lg:absolute lg:top-8 lg:left-8 lg:m-0 xl:fixed xl:z-10"
         style={{ "--enter-y": "6px" } as React.CSSProperties}
       >
         <Link href="/" className="font-medium text-text">
@@ -48,7 +48,7 @@ export function SiteHeader() {
         </Link>
 
         {isHome ? (
-          <p className="measure mt-1 leading-[1.65] text-muted">
+          <p className="mt-1 leading-[1.65] text-muted">
             <span className="mark">{profile.role}</span> from {location}. I
             build LLM agents, RAG pipelines and multimodal search that run in
             production.

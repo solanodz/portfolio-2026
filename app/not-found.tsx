@@ -12,7 +12,7 @@ export default function NotFound() {
       style={{ "--enter-y": "6px" } as React.CSSProperties}
     >
       <h1 className="font-semibold text-text">Page not found</h1>
-      <p className="measure mt-1 leading-[1.65] text-muted">
+      <p className="mt-1 leading-[1.65] text-muted">
         This page doesn&apos;t exist, or it moved. The{" "}
         <Link href="/" className="link">
           home page

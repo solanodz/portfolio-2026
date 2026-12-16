@@ -77,8 +77,6 @@ export type Experience = {
   icon: IconName;
   logo?: string;
   logoBackground?: string;
-  /** The company's own color, taken from its logo; paints its timeline band. */
-  brandColor?: string;
   website?: string;
   obscureDetails?: boolean;
   obscureDetailsMessage?: string;
@@ -101,26 +99,25 @@ export const experience: Experience[] = [
     icon: "briefcase",
     logo: "/pi-consulting-logo.png",
     logoBackground: "bg-black",
-    brandColor: "#f2e000",
     website: "https://piconsulting.com.ar/",
     summary:
       "Data & AI consulting — embedded with enterprise clients to design and ship production AI systems.",
-    stack: ["Python", "Azure", "OCR", "Power Automate", "React", "Node.js", "Express"],
+    stack: ["Python", "Azure", "OCR", "React", "Node.js", "Express", "PostgreSQL"],
     clients: [
       {
         id: "CLI-001",
-        context: "Enterprise client",
+        context: "Insurance company",
         summary:
-          "AI automation for enterprise operations — I work with area leads to find manual processes worth automating and ship them end to end.",
+          "AI and automation for internal operations — I work with area leads to find manual processes worth automating and ship them end to end.",
         stack: [
           "Python",
           "Azure OCR",
           "SharePoint",
           "Microsoft Entra ID",
-          "Power Automate",
           "React",
           "Node.js",
           "Express",
+          "Azure PostgreSQL",
         ],
         highlights: [
           {
@@ -146,19 +143,19 @@ export const experience: Experience[] = [
             ],
           },
           {
-            title: "Alerts & follow-up automation",
+            title: "Alerts & follow-up platform",
             icon: "workflow",
             detail: [
               {
                 type: "p",
-                text: "Notifications and reporting that replaced manual follow-ups across the team.",
+                text: "Web platform where the team tracks its objectives and each owner gets reminded on time. Everything is managed in one place, with no spreadsheets to maintain.",
               },
               {
                 type: "ul",
                 items: [
-                  "Power Automate flows that alert each owner about their overdue objectives.",
-                  "Monthly review report and alerts whenever tracked items change.",
-                  "Second phase in progress: a web platform with React, Node.js and Express, including automated emails.",
+                  "React front end with a Node.js and Express backend, and all data stored in Azure PostgreSQL.",
+                  "Sign-in with Microsoft accounts, and users managed from the platform itself.",
+                  "Email reminders over SMTP, with configurable recipients, periods and sending times.",
                 ],
               },
             ],
@@ -176,7 +173,6 @@ export const experience: Experience[] = [
     color: "teal",
     icon: "briefcase",
     logo: "/tecbi_logo.jpeg",
-    brandColor: "#5fc032",
     website: "https://tecnologiabi.com/",
     summary:
       "Design and deployment of production AI systems for multiple clients — direct stakeholder contact and ownership from prototype through iteration in production.",
@@ -407,8 +403,6 @@ export const experience: Experience[] = [
     color: "indigo",
     icon: "sparkles",
     logo: "/develative_logo.jpeg",
-    // The logo is black and white, so the band follows the text color.
-    brandColor: "var(--text)",
     website: "https://develative.com/",
     summary:
       "Venture capital startup. Built AI-driven automation workflows to support an internal investment management platform.",
@@ -569,6 +563,8 @@ export const agentSkills: AgentSkillGroup[] = [
 ];
 
 export type Project = {
+  /** Square logo in /public, shown beside the name. */
+  logo?: string;
   name: string;
   href: string;
   description: string;
@@ -580,6 +576,14 @@ export type Project = {
 
 /** Public work anyone can open. Client work lives in `experience`. */
 export const projects: Project[] = [
+  {
+    name: "mgv",
+    logo: "/mgv-logo.svg",
+    href: "https://github.com/solanodz/mgv",
+    kind: "Open source · MCP server",
+    description:
+      "Motion graphics films made from a web page, through your agent. Give it a URL, pick the story and how it moves, and approve the final render.",
+  },
   {
     name: "Harness Engineering",
     href: "https://github.com/solanodz/harness-engineering-skills",

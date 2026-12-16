@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ExperienceTimeline } from "./components/experience-timeline";
 import { CommandLine } from "./components/command-line";
 import { CopyText } from "./components/copy-text";
@@ -82,7 +83,7 @@ export default async function Home() {
       </h1>
 
       <Section title="About" enterDelay={70}>
-        <p className="measure leading-[1.65] text-muted">
+        <p className="leading-[1.65] text-muted">
           <MarkedText text={profile.summary} phrases={summaryKeyPhrases} />
         </p>
       </Section>
@@ -102,13 +103,25 @@ export default async function Home() {
             {projects.map((project) => (
               <li key={project.name} className="row">
                 <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <OutboundLink
-                    href={project.href}
-                    label={project.name}
-                    className="link min-w-0"
-                  >
-                    {project.name}
-                  </OutboundLink>
+                  <span className="flex min-w-0 items-baseline gap-2">
+                    {project.logo ? (
+                      <Image
+                        src={project.logo}
+                        alt=""
+                        width={18}
+                        height={18}
+                        unoptimized
+                        className="shrink-0 self-center"
+                      />
+                    ) : null}
+                    <OutboundLink
+                      href={project.href}
+                      label={project.name}
+                      className="link min-w-0"
+                    >
+                      {project.name}
+                    </OutboundLink>
+                  </span>
                   <span className="shrink-0 text-sm text-muted">
                     {project.kind}
                   </span>
@@ -127,7 +140,7 @@ export default async function Home() {
         enterDelay={170}
         className={sectionGap}
       >
-        <p className="measure leading-[1.65] text-muted">
+        <p className="leading-[1.65] text-muted">
           Agents do most of the typing; skills hold them to scope, tests, and
           evidence. The loop every request goes through, and what I use for it,
           has its own page.
@@ -158,7 +171,7 @@ export default async function Home() {
       ) : null}
 
       <Section title="Contact" enterDelay={230} className={sectionGap}>
-        <p className="measure leading-[1.65] text-muted">
+        <p className="leading-[1.65] text-muted">
           Reach me at{" "}
           <CopyText
             value={profile.email}

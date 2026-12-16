@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 /**
  * The link preview for one article: the title large on the white page, and
  * the author underneath, small, with the round grayscale photo. next/og
- * draws in Geist by default, the site's only typeface.
+ * draws in Geist by default.
  */
 export default async function Image({
   params,

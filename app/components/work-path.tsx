@@ -142,7 +142,7 @@ function ProjectList({
               className="disclosure"
             >
               <div>
-                <div className="measure pt-1 pb-4">
+                <div className="pt-1 pb-4">
                   <ProjectDetail detail={highlight.detail} />
                 </div>
               </div>
@@ -176,10 +176,10 @@ function Engagement({
   return (
     <div className={cn("mt-8", className)}>
       <h3 className="font-medium text-text">{context}</h3>
-      <p className="measure mt-1 leading-[1.65] text-muted">{summary}</p>
+      <p className="mt-1 leading-[1.65] text-muted">{summary}</p>
 
       {stack?.length ? (
-        <p className="measure mt-3 text-sm leading-relaxed text-muted">
+        <p className="mt-3 text-sm leading-relaxed text-muted">
           <span className="text-text">Stack</span> {stack.join(", ")}
         </p>
       ) : null}
@@ -224,7 +224,7 @@ function ObscuredDetails({
 function WorkGroup({ job }: { job: Job }) {
   const details = job.clients ? (
     <>
-      <p className="measure mt-4 leading-[1.65] text-muted">{job.summary}</p>
+      <p className="mt-4 leading-[1.65] text-muted">{job.summary}</p>
       {job.clients.map((client) => (
         <Engagement
           key={client.id}
@@ -250,7 +250,7 @@ function WorkGroup({ job }: { job: Job }) {
       className="mt-4"
     />
   ) : (
-    <p className="measure mt-4 leading-[1.65] text-muted">{job.summary}</p>
+    <p className="mt-4 leading-[1.65] text-muted">{job.summary}</p>
   );
 
   return (

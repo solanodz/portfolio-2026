@@ -8,7 +8,7 @@ const HARNESS_REPO = "https://github.com/solanodz/harness-engineering-skills";
 export function Context({ className }: { className?: string }) {
   return (
     <Section title="It depends on the context" className={className}>
-      <p className="measure mb-6 leading-[1.65] text-muted">
+      <p className="mb-6 leading-[1.65] text-muted">
         This is the method I like to use, not a script I run the same way every
         time. The loop stays the same; how much of it runs depends on the work.
         The stages shrink or grow, and verify never gets skipped.
@@ -23,7 +23,7 @@ export function Toolkit({ className }: { className?: string }) {
     <Section title="What I use" className={className}>
       <DefinitionList items={toolkit} />
 
-      <p className="measure mt-8 leading-[1.65] text-muted">
+      <p className="mt-8 leading-[1.65] text-muted">
         I also built{" "}
         <OutboundLink href={HARNESS_REPO} label="Harness Engineering" className="link">
           Harness Engineering
