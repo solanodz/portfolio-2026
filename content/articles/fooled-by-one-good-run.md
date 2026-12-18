@@ -1,6 +1,7 @@
 ---
 title: "Fooled by one good run"
 summary: "Nassim Taleb's Fooled by Randomness is about traders who mistake luck for skill. Language models give every builder the same trap: one good output looks like a good prompt."
+description: "Taleb's Fooled by Randomness is about mistaking luck for skill. With language models, one good output looks like a good prompt."
 publishedAt: "2026-12-03"
 keywords:
   - AI

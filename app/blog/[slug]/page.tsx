@@ -17,7 +17,7 @@ import {
   serializeArticleAsMarkdown,
 } from "@/lib/articles";
 import { getArticleHeadings } from "@/lib/article-headings";
-import { jsonLd, siteName, siteUrl } from "@/lib/site";
+import { jsonLd, siteName, siteUrl, xHandle } from "@/lib/site";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -43,15 +43,19 @@ export async function generateMetadata({
     return {};
   }
 
-  const { title, summary, keywords, publishedAt, updatedAt } =
-    article.metadata;
+  const { title, summary, keywords, publishedAt, updatedAt } = article.metadata;
+  const description = article.metadata.description ?? summary;
   const path = `/blog/${slug}`;
+  // Search results cut titles past ~60 characters, so the name only goes
+  // after the article's title when both fit.
+  const fullTitle = `${title} — ${siteName}`;
+  const pageTitle = fullTitle.length <= 60 ? fullTitle : title;
 
   // The share image comes from ./opengraph-image.tsx, which Next adds to
   // both the Open Graph and the Twitter tags.
   return {
-    title: `${title} — ${siteName}`,
-    description: summary,
+    title: pageTitle,
+    description,
     keywords,
     authors: [{ name: siteName, url: siteUrl }],
     alternates: {
@@ -60,7 +64,7 @@ export async function generateMetadata({
     },
     openGraph: {
       title,
-      description: summary,
+      description,
       url: path,
       siteName,
       locale: "en_US",
@@ -72,8 +76,9 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      creator: xHandle,
       title,
-      description: summary,
+      description,
     },
   };
 }
@@ -96,10 +101,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.metadata.title,
-    description: article.metadata.summary,
+    description: article.metadata.description ?? article.metadata.summary,
     datePublished: article.metadata.publishedAt,
     dateModified: article.metadata.updatedAt ?? article.metadata.publishedAt,
-    author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: siteName, url: siteUrl },
+    author: {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: siteName,
+      url: siteUrl,
+    },
     publisher: { "@id": `${siteUrl}/#person` },
     url,
     mainEntityOfPage: url,

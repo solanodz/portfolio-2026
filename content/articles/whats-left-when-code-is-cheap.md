@@ -1,6 +1,7 @@
 ---
 title: "What's left when code is cheap"
 summary: "Fred Brooks split software's difficulty into essence and accident in 1986. AI is the biggest attack on the accident so far, which is exactly why the essence is now most of the job."
+description: "Fred Brooks split software's difficulty into essence and accident in 1986. AI attacks the accident, so the essence is now most of the job."
 publishedAt: "2026-12-02"
 keywords:
   - AI

@@ -1,6 +1,7 @@
 ---
 title: "From prototype to production: ship the boring path first"
 summary: "The order I follow to take an AI feature out of a notebook: scope it, ship the thinnest path that finishes the job, and let real usage decide what gets polished."
+description: "How I take an AI feature out of a notebook: scope it, ship the thinnest path that works, and let real usage decide what gets polished."
 publishedAt: "2026-10-29"
 updatedAt: "2026-11-18"
 keywords:

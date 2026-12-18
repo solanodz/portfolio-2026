@@ -1,6 +1,7 @@
 ---
 title: "If you want good taste, you have to eat."
 summary: "When execution is free, the bottleneck is knowing what good looks like. Notes on Jason Liu's talk about ambition, taste, and why you can't prompt your way to judgment."
+description: "When execution is free, the bottleneck is knowing what good looks like. Notes on Jason Liu's talk on ambition, taste, and judgment."
 publishedAt: "2026-12-02"
 keywords:
   - AI

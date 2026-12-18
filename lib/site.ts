@@ -6,6 +6,16 @@ export const siteUrl = "https://www.solanodz.com";
 /** The site's name, as shown in link previews. */
 export const siteName = "Solano de Zuasnabar";
 
+/** The X account named as author when a page is shared on X. */
+export const xHandle = "@solanodzf";
+
+/**
+ * When the home, Experience and Workflow pages last changed in a way worth
+ * telling search engines about. Bump it with each real content change; the
+ * sitemap uses it (articles carry their own dates).
+ */
+export const pagesUpdatedAt = "2026-12-18";
+
 /** The site-wide share image (app/opengraph-image.tsx). */
 const siteImage = {
   url: "/opengraph-image",
@@ -44,6 +54,7 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      creator: xHandle,
       title,
       description,
       images: [siteImage],

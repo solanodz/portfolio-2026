@@ -1,6 +1,7 @@
 ---
 title: "A machine that only thinks fast"
 summary: "Kahneman's two systems explain why language models sound right when they are wrong, why we believe them anyway, and where good engineering and good design slow down on purpose."
+description: "Kahneman's two systems explain why language models sound right when they are wrong, and why we believe them anyway."
 publishedAt: "2026-12-02"
 keywords:
   - AI
