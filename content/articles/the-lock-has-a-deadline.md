@@ -9,11 +9,11 @@ keywords:
 draft: false
 ---
 
-On Sunday, November 29, a post on X claimed that an AI lab had cracked the encryption that protects most of the internet. Elon Musk replied that he had heard the same thing. On Monday, Anthropic published [research](https://github.com/anthropics/formal-math/tree/main/lattices) in which one of its AI models found a new way to attack the math behind the newest kind of encryption. On Wednesday, the NSA asked the people who run the US government's most sensitive systems to upgrade their encryption faster.
+On November 29, a post on X claimed that an AI lab had cracked the encryption that protects most of the internet. Elon Musk replied that he had heard the same thing. On Monday, Anthropic published [research](https://github.com/anthropics/formal-math/tree/main/lattices) in which one of its AI models found a new way to attack the math behind the newest kind of encryption. On Wednesday, the NSA asked the people who run the US government's most sensitive systems to upgrade their encryption faster.
 
 By Thursday, nothing had been broken. Your bank, your messages and your passwords are as safe as they were a week ago. And yet the companies that know the most about this moved their own deadlines closer.
 
-To see why both things are true, you need to know what encryption is. It takes five minutes.
+To see why both things are true, you need to know what encryption is.
 
 ## What encryption is
 
@@ -27,7 +27,7 @@ The trick is a special kind of lock: anyone can close it, and only one key opens
 
 The lock is made of math. Take two huge prime numbers and multiply them: a computer does it instantly. Now take only the result and try to find the two numbers again: the best computers on Earth would need far longer than the age of the universe. It is easy in one direction and practically impossible in the other.
 
-There is one catch. Nobody has proved that the way back is impossible. We only know that very capable people have looked for a shortcut for decades and not found one. A lock is safe until someone finds the shortcut.
+Nobody has proved that the way back is impossible. We only know that very capable people have looked for a shortcut for decades and not found one. A lock is safe until someone finds the shortcut.
 
 ## What a quantum computer changes
 
@@ -68,7 +68,3 @@ Most of this change arrives without you noticing. Cloudflare says 73 percent of 
 - **Keep everything updated.** New locks arrive as updates to your phone, your browser and your apps. Old versions keep the old locks.
 - **If you build software, know where your encryption is and how long your data has to stay secret.** Long-lived data is the urgent part.
 - **Read past the headline.** "Encryption is broken" travelled faster this week than the research, which said the opposite.
-
-## Change the lock while it holds
-
-A lock was never a proof. It is a bet that nobody has found the shortcut yet, and this year the search got faster on two sides: the machines, and now the models. The time to change a lock is while it still holds.

@@ -10,7 +10,7 @@ keywords:
 draft: false
 ---
 
-Teams skip evaluation for the same reason people skip the gym: the version in their head is too big to start. A benchmark, a labeling pipeline, a dashboard. So they ship on vibes and find out from users.
+Teams skip evaluation because the version in their head is too big to start. A benchmark, a labeling pipeline, a dashboard. So they ship on vibes and find out from users.
 
 My view is that twenty cases you run on every change are worth more than two thousand you do not. Evaluation is a habit before it is infrastructure.
 

@@ -549,11 +549,11 @@
     sets data-armed after mount, then data-play). A playhead crosses the rule
     in --draw; anything at --at appears as the head reaches it. Bands grow
     behind the head; a band that overlaps another grows on top of it, then
-    springs out into its own row. Afterwards a light keeps running along the
+    springs out into its own row. Afterwards a light runs once along the
     current job. Timing is linear so everything stays in step with the head.
   */
   .lifeline {
-    --draw: 2400ms;
+    --draw: 700ms;
     --clip-from: inset(0 0 100% 0);
     --pop-from: 0 1;
   }
@@ -593,7 +593,7 @@
     animation:
       lifeline-grow calc(var(--size) * var(--draw)) linear
         calc(var(--at) * var(--draw)) both,
-      lifeline-lift 700ms var(--ease-spring)
+      lifeline-lift 400ms var(--ease-spring)
         calc((var(--at) + var(--size)) * var(--draw) + 80ms) both;
   }
 
@@ -613,11 +613,11 @@
   }
 
   .lifeline[data-armed] .lifeline-event {
-    animation: lifeline-arrive 560ms var(--ease-out)
-      calc(var(--at) * var(--draw) + 140ms) both;
+    animation: lifeline-arrive 300ms var(--ease-out)
+      calc(var(--at) * var(--draw) + 40ms) both;
   }
 
-  /* After the drawing: a soft light runs along the current job, toward now. */
+  /* After the drawing: a soft light runs once along the current job, toward now. */
   .lifeline[data-armed] .lifeline-band[data-ongoing]::after {
     content: "";
     position: absolute;
@@ -630,8 +630,8 @@
     );
     background-size: 100% 40%;
     background-repeat: no-repeat;
-    animation: lifeline-shine-y 2.6s var(--ease-in-out)
-      calc(var(--draw) + 400ms) infinite both;
+    animation: lifeline-shine-y 1.6s var(--ease-in-out)
+      calc(var(--draw) + 200ms) both;
   }
 
   .lifeline:not([data-play]) * ,
@@ -934,9 +934,10 @@
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
+    /* Closing is quicker than opening, like `.disclosure`. */
     transition:
-      grid-template-rows 260ms var(--ease-out),
-      opacity 200ms var(--ease-out);
+      grid-template-rows 180ms var(--ease-out),
+      opacity 150ms var(--ease-out);
   }
   .flow-fold > div {
     min-height: 0;
@@ -945,6 +946,7 @@
   .flow-fold[data-open="true"] {
     grid-template-rows: 1fr;
     opacity: 1;
+    transition-duration: 260ms, 200ms;
   }
 
   .flow-toggle {
@@ -1213,6 +1215,131 @@
     }
   }
 
+  /*
+    A project's film (see project-film.tsx): a small still that grows into the
+    player. The still hides while the player is out, as if it were the same
+    object. The stage around the player is dark in both themes.
+  */
+  .film {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    align-self: flex-start;
+    margin-top: 0.75rem;
+    border-radius: 0.5rem;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .film-still {
+    position: relative;
+    display: block;
+    width: 8rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: #0c0d0b;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .film-still[data-open="true"] {
+    visibility: hidden;
+  }
+
+  .film-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: auto;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.65);
+    color: #fff;
+    transition: scale 200ms var(--ease-out);
+  }
+
+  .film-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .film-dialog[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .film-dialog::backdrop {
+    background: transparent;
+  }
+
+  /* The page stays put behind the player, so closing lands on the still. */
+  html:has(.film-dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* --scrollbar is the width the hidden scrollbar leaves (project-film.tsx). */
+  html:has(.film-dialog[open]) body {
+    padding-right: calc(env(safe-area-inset-right) + var(--scrollbar, 0px));
+  }
+
+  /* The stage is dark in both themes. */
+  .film-dialog :focus-visible {
+    outline-color: #fff;
+  }
+
+  .film-player video:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .film-shade {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.85);
+  }
+
+  .film-player {
+    position: relative;
+    width: min(72rem, 100vw - 2rem, (100dvh - 8rem) * 16 / 9);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #0c0d0b;
+    transform-origin: top left;
+  }
+
+  .film-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    padding: 0.625rem;
+    border-radius: 999px;
+    color: #fff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .film:hover .film-play {
+      scale: 1.08;
+    }
+
+    .film-close:hover {
+      background: rgb(255 255 255 / 0.12);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .film:active {
+      transform: scale(0.97);
+    }
+  }
+
   /* Two labels share one grid cell and crossfade through a touch of blur. */
   .swap {
     display: inline-grid;
@@ -1221,15 +1348,21 @@
 
   .swap > * {
     grid-area: 1 / 1;
-    transition:
-      opacity 200ms ease,
-      filter 200ms ease;
+    transition: 150ms var(--ease-out);
+    transition-property: opacity, filter, scale;
   }
 
   .swap > [data-hidden="true"] {
     opacity: 0;
-    filter: blur(3px);
+    filter: blur(2px);
     pointer-events: none;
+  }
+
+  /* Icons also grow a touch as they arrive; words would look like they jump. */
+  @media (prefers-reduced-motion: no-preference) {
+    .swap > svg[data-hidden="true"] {
+      scale: 0.8;
+    }
   }
 
   /* Disclosure panel: grid rows animate the height, the content fades with it. */

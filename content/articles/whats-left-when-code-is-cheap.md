@@ -19,11 +19,11 @@ essence-and-accident
 
 ## Two kinds of difficulty
 
-Brooks splits the difficulty of building software in two.
+The author splits the difficulty of building software in two.
 
 **Accidental difficulty** comes from the tools, not the problem. Syntax, boilerplate, wiring an API, configuring a build, translating an idea you already have into something a machine will run. It is real work, but nothing about it is inherent to what you are building.
 
-**Essential difficulty** is the idea itself. Brooks calls it the conceptual construct: the data, how its parts relate, how it behaves in every case. It would still be there with perfect tools, because it is what the software *is*.
+**Essential difficulty** is the idea itself. Brooks calls it the conceptual construct: the data, how its parts relate, how it behaves in every case. It would still be there with perfect tools, because it is what the software is.
 
 His point was that the great advances of the past, like high-level languages, time-sharing and unified programming environments, had all attacked the accident. They worked, and they had removed so much of it that most of what remained was essence.
 
