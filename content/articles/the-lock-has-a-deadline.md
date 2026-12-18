@@ -1,6 +1,7 @@
 ---
 title: "The lock has a deadline"
 summary: "This week an AI model found a new way to attack the newest kind of encryption, and the NSA asked for a faster upgrade. Nothing was broken. This is what encryption is, what quantum computers change, and why it matters to everyone."
+description: "An AI model found a new way to attack the newest kind of encryption. Nothing was broken. What encryption is and what quantum computers change."
 publishedAt: "2026-12-04"
 keywords:
   - Security

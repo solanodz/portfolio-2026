@@ -29,6 +29,7 @@ Your markdown body goes here.
 | --- | --- | --- |
 | `title` | yes | Page title |
 | `summary` | yes | Shown on `/blog` and home previews |
+| `description` | no | Search-result snippet, at most ~155 characters. Falls back to `summary`; add it when the summary is longer |
 | `publishedAt` | yes | `YYYY-MM-DD` |
 | `updatedAt` | no | `YYYY-MM-DD` |
 | `keywords` | no | Badge tags |

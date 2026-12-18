@@ -10,7 +10,7 @@ import { ThemeProvider } from "./components/theme-provider";
 import "./globals.css";
 import { formatArticleDate } from "@/lib/article-format";
 import { getPublishedArticles } from "@/lib/articles";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, xHandle } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** Titles and text alike. */
@@ -48,6 +48,10 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Solano de Zuasnabar",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: xHandle,
   },
 };
 

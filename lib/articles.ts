@@ -3,10 +3,7 @@ import path from "node:path";
 
 import matter from "gray-matter";
 
-import {
-  getArticleHeadings,
-  type ArticleHeading,
-} from "./article-headings";
+import { getArticleHeadings, type ArticleHeading } from "./article-headings";
 
 export {
   formatArticleDate,
@@ -20,6 +17,8 @@ const articleFileExtension = ".md";
 export type ArticleMetadata = {
   title: string;
   summary: string;
+  /** Search-result snippet, at most ~155 characters; falls back to summary. */
+  description?: string;
   publishedAt: string;
   updatedAt?: string;
   keywords: string[];
@@ -66,21 +65,32 @@ function parseMetadata(data: Record<string, unknown>): ArticleMetadata | null {
   return {
     title: data.title.trim(),
     summary: data.summary.trim(),
+    description: isNonEmptyString(data.description)
+      ? data.description.trim()
+      : undefined,
     publishedAt: data.publishedAt.trim(),
-    updatedAt: isNonEmptyString(data.updatedAt) ? data.updatedAt.trim() : undefined,
+    updatedAt: isNonEmptyString(data.updatedAt)
+      ? data.updatedAt.trim()
+      : undefined,
     keywords: parseKeywords(data.keywords),
     draft: Boolean(data.draft),
   };
 }
 
 export function serializeArticleAsMarkdown(article: Article) {
-  const { title, summary, publishedAt, updatedAt, keywords } = article.metadata;
+  const { title, summary, description, publishedAt, updatedAt, keywords } =
+    article.metadata;
   const frontmatter = [
     "---",
     `title: ${JSON.stringify(title)}`,
     `summary: ${JSON.stringify(summary)}`,
-    `publishedAt: ${JSON.stringify(publishedAt)}`,
   ];
+
+  if (description) {
+    frontmatter.push(`description: ${JSON.stringify(description)}`);
+  }
+
+  frontmatter.push(`publishedAt: ${JSON.stringify(publishedAt)}`);
 
   if (updatedAt) {
     frontmatter.push(`updatedAt: ${JSON.stringify(updatedAt)}`);
@@ -162,12 +172,16 @@ export async function getPublishedArticles(): Promise<Article[]> {
   return articles.filter((article) => !article.metadata.draft);
 }
 
-export async function getLatestPublishedArticles(limit = 3): Promise<Article[]> {
+export async function getLatestPublishedArticles(
+  limit = 3,
+): Promise<Article[]> {
   const articles = await getPublishedArticles();
   return articles.slice(0, limit);
 }
 
-export async function getPublishedArticle(slug: string): Promise<Article | null> {
+export async function getPublishedArticle(
+  slug: string,
+): Promise<Article | null> {
   const articles = await getPublishedArticles();
   return articles.find((article) => article.slug === slug) ?? null;
 }
@@ -250,7 +264,9 @@ export function getRelatedArticles(
     slug,
     metadata,
     sharedKeywords:
-      sharedKeywords.length > 0 ? sharedKeywords : metadata.keywords.slice(0, 3),
+      sharedKeywords.length > 0
+        ? sharedKeywords
+        : metadata.keywords.slice(0, 3),
   }));
 }
 
