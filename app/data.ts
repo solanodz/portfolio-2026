@@ -26,6 +26,11 @@ export const profile = {
       handle: "in/solanodz",
     },
     {
+      label: "X",
+      href: "https://x.com/solanodzf",
+      handle: "@solanodzf",
+    },
+    {
       label: "Email",
       href: "mailto:solanodz.dev@gmail.com",
       handle: "solanodz.dev@gmail.com",

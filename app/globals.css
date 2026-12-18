@@ -293,9 +293,14 @@
 }
 
 @layer components {
-  /* Inline link and key phrase: a dotted underline; the text never moves. */
-  .link,
-  .mark {
+  /*
+    `.mark` is emphasis on a key phrase: a dotted underline in the color of the
+    text around it. `.link` is something you can follow: brighter text, no
+    underline, and it dims under the pointer. Inside an article the text is as
+    bright as a link, so links there (`.link-inline`) keep the dotted line.
+  */
+  .mark,
+  .link-inline {
     text-decoration-line: underline;
     text-decoration-style: dotted;
     text-decoration-color: var(--text-muted);
@@ -304,16 +309,13 @@
     text-decoration-skip-ink: none;
   }
 
-  /*
-    Every underline on the site is dotted. `.mark` is emphasis on a key phrase:
-    it keeps the color of the text around it. `.link` is something you can
-    follow: darker text, and it answers the pointer.
-  */
-  .mark {
-    text-decoration-color: var(--text-muted);
+  .link {
+    color: var(--text);
+    text-decoration-line: none;
+    transition: color 150ms ease;
   }
 
-  .link {
+  .link-inline {
     color: var(--text);
     transition: text-decoration-color 150ms ease;
   }
@@ -1168,6 +1170,10 @@
   /* Sticky hover on touch is a tell; only pointer devices get hover states. */
   @media (hover: hover) and (pointer: fine) {
     .link:hover {
+      color: var(--text-muted);
+    }
+
+    .link-inline:hover {
       text-decoration-color: var(--text);
     }
 
@@ -2404,4 +2410,195 @@
       transform: scale(1);
     }
   }
+}
+
+/*
+ * Timeline dates show only while a job is hovered or focused. They keep their
+ * space, so nothing shifts. Touch screens have no hover, so they always show.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .lifeline-date {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .lifeline-event:hover .lifeline-date,
+  .lifeline-event:focus-within .lifeline-date {
+    opacity: 1;
+  }
+}
+
+/* The newest article under the home intro: one line, a smaller glyph. */
+.row-compact {
+  padding-block: 0.5rem;
+}
+
+.row-compact .row-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+
+/*
+  The email in the intro copies on click. It does not dim like a link: a small
+  "Copy" tooltip rises from it on hover (scale from 0.97 and fade, origin at
+  the email, 150ms ease-out), the press scales it to 0.97, and the label then
+  crossfades with a blur to the confirmation (.swap). The tooltip leaves while
+  the confirmation shows.
+*/
+.copy-email {
+  position: relative;
+  transition: transform 160ms var(--ease-out);
+}
+
+.copy-email:active {
+  transform: scale(0.97);
+}
+
+.copy-email::before {
+  content: "Copy";
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.97) translateY(2px);
+  transform-origin: bottom center;
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy-email:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.copy-email:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+
+.copy-email:has(> [aria-hidden][data-hidden="false"])::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-email,
+  .copy-email::before {
+    transform: none !important;
+  }
+}
+
+/*
+  A project row is clickable anywhere: the name's link stretches over the row.
+  Controls inside it (the film, the copy button, the npm link) sit above that
+  layer so they keep working on their own.
+*/
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project :is(button, a:not(.project-link)) {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+  GitHub, LinkedIn and X after "find me here": stacked like a fan, they spread
+  apart on hover. Transform only; the spread answers the pointer, so a strong
+  ease-out at 260ms, and the collapse is quicker (200ms). Each logo follows
+  the one before 30ms later. Touch screens have no hover, so there they rest spread
+  and each is easy to tap. Nothing follows them on the line (no period), so
+  the spread has room.
+*/
+.stack-fan {
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  /* Centred on the lowercase letters of the line, not sitting on its baseline. */
+  vertical-align: middle;
+  margin-left: 0.4em;
+}
+
+.stack-fan-item {
+  display: inline-flex;
+  color: var(--text);
+  transition: transform 200ms var(--ease-out);
+}
+
+.stack-fan-item svg {
+  margin: 0;
+  rotate: 0deg;
+  background: var(--bg);
+}
+
+.stack-fan-item:nth-child(1) {
+  z-index: 3;
+  transform: rotate(-7deg);
+}
+
+.stack-fan-item:nth-child(2) {
+  z-index: 2;
+  transform: translateX(-0.85em) rotate(8deg);
+}
+
+.stack-fan-item:nth-child(3) {
+  z-index: 1;
+  transform: translateX(-1.7em) rotate(-4deg);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stack-fan:hover .stack-fan-item {
+    transition-duration: 260ms;
+  }
+
+  .stack-fan:hover .stack-fan-item:nth-child(2) {
+    transition-delay: 30ms;
+  }
+
+  .stack-fan:hover .stack-fan-item:nth-child(3) {
+    transition-delay: 60ms;
+  }
+
+  .stack-fan:hover .stack-fan-item:nth-child(1) {
+    transform: rotate(-4deg);
+  }
+
+  .stack-fan:hover .stack-fan-item:nth-child(2) {
+    transform: translateX(0.4em) rotate(5deg);
+  }
+
+  .stack-fan:hover .stack-fan-item:nth-child(3) {
+    transform: translateX(0.8em) rotate(-3deg);
+  }
+}
+
+@media (hover: none) {
+  .stack-fan-item:nth-child(2) {
+    transform: translateX(0.4em) rotate(5deg);
+  }
+
+  .stack-fan-item:nth-child(3) {
+    transform: translateX(0.8em) rotate(-3deg);
+  }
+}
+
+/* The same fan starting a line (the footer), with no gap before it. */
+.stack-fan.stack-fan-start {
+  margin-left: 0;
 }

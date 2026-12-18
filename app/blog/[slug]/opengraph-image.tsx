@@ -27,7 +27,7 @@ export default async function Image({
   const article = await getPublishedArticle(slug);
   const title = article?.metadata.title ?? "Writing";
 
-  const photo = await readFile(join(process.cwd(), "public/solano.jpg"));
+  const photo = await readFile(join(process.cwd(), "public/portrait.jpg"));
   const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
 
   return new ImageResponse(

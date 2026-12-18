@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ExperienceTimeline } from "./components/experience-timeline";
 import { CommandLine } from "./components/command-line";
-import { CopyText } from "./components/copy-text";
 import { NpmDownloads } from "./components/npm-downloads";
 import { OutboundLink } from "./components/outbound-link";
 import { ProjectFilm } from "./components/project-film";
@@ -35,7 +34,7 @@ const personLd = {
       name: profile.name,
       jobTitle: profile.role,
       url: siteUrl,
-      image: `${siteUrl}/solano.jpg`,
+      image: `${siteUrl}/portrait.jpg`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Tucumán",
@@ -58,17 +57,11 @@ const personLd = {
 
 const sectionGap = "mt-12 sm:mt-14";
 
-function linkFor(label: string) {
-  return profile.links.find((link) => link.label === label);
-}
-
 export default async function Home() {
   const articles = await getLatestPublishedArticles(5);
   // Runs on each (daily) regeneration of the home page.
   logInfo("home_page_rendered", { article_count: articles.length });
   after(flushLogs);
-  const github = linkFor("GitHub");
-  const linkedin = linkFor("LinkedIn");
 
   return (
     <main>
@@ -76,6 +69,7 @@ export default async function Home() {
       <h1 className="sr-only">
         {profile.name}, {profile.role}
       </h1>
+
 
       <Section
         title="Experience"
@@ -91,8 +85,10 @@ export default async function Home() {
             {projects.map((project) => (
               <li
                 key={project.name}
-                // A hairline, centred in the space between two projects.
-                className="row relative not-first:mt-7 not-first:before:absolute not-first:before:inset-x-4 not-first:before:-top-4 not-first:before:h-px not-first:before:bg-line"
+                // A hairline, centred in the space between two projects. The
+                // whole project is the link (see .project-link); the film,
+                // the command and the npm count stay their own controls.
+                className="row row-interactive project relative not-first:mt-7 not-first:before:absolute not-first:before:inset-x-4 not-first:before:-top-4 not-first:before:h-px not-first:before:bg-line"
               >
                 <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <span className="flex min-w-0 items-baseline gap-2">
@@ -109,7 +105,7 @@ export default async function Home() {
                     <OutboundLink
                       href={project.href}
                       label={project.name}
-                      className="link min-w-0"
+                      className="project-link min-w-0 text-text"
                     >
                       {project.name}
                     </OutboundLink>
@@ -166,33 +162,6 @@ export default async function Home() {
         </Section>
       ) : null}
 
-      <Section title="Contact" enterDelay={200} className={sectionGap}>
-        <p className="leading-[1.65] text-muted">
-          Reach me at{" "}
-          <CopyText
-            value={profile.email}
-            copiedLabel="Copied to clipboard"
-            labelClassName="link"
-            event="copy_email"
-            eventProperties={{ source: "home" }}
-          >
-            {profile.email}
-          </CopyText>
-          {github || linkedin ? ", or find me on " : "."}
-          {github ? (
-            <OutboundLink href={github.href} label="GitHub" className="link">
-              GitHub
-            </OutboundLink>
-          ) : null}
-          {github && linkedin ? " and " : null}
-          {linkedin ? (
-            <OutboundLink href={linkedin.href} label="LinkedIn" className="link">
-              LinkedIn
-            </OutboundLink>
-          ) : null}
-          {github || linkedin ? "." : null}
-        </p>
-      </Section>
     </main>
   );
 }

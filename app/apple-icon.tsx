@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 /** Home-screen icon: the portrait, full bleed; iOS rounds the corners. */
 export default async function AppleIcon() {
-  const photo = await readFile(join(process.cwd(), "public/solano.jpg"));
+  const photo = await readFile(join(process.cwd(), "public/portrait.jpg"));
   const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
 
   return new ImageResponse(

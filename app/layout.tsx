@@ -8,6 +8,7 @@ import { SiteHeader } from "./components/site-header";
 import { SiteNav } from "./components/site-nav";
 import { ThemeProvider } from "./components/theme-provider";
 import "./globals.css";
+import { formatArticleDate } from "@/lib/article-format";
 import { getPublishedArticles } from "@/lib/articles";
 import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -62,8 +63,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // The command palette searches articles by title.
-  const paletteArticles = (await getPublishedArticles()).map((article) => ({
+  // Newest first. The command palette searches them by title; the home
+  // intro links the newest one.
+  const articles = await getPublishedArticles();
+  const paletteArticles = articles.map((article) => ({
     slug: article.slug,
     title: article.metadata.title,
   }));
@@ -80,7 +83,15 @@ export default async function RootLayout({
               In rem, not ch, so it doesn't change with the typeface. */}
           <div className="mx-auto w-full max-w-[46.5rem] px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
             <SiteNav />
-            <SiteHeader />
+            <SiteHeader
+              latest={
+                articles[0] && {
+                  slug: articles[0].slug,
+                  title: articles[0].metadata.title,
+                  date: formatArticleDate(articles[0].metadata.publishedAt),
+                }
+              }
+            />
             {children}
             <SiteFooter />
           </div>

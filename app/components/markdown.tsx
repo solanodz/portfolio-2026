@@ -86,7 +86,7 @@ function createComponents(): Components {
       return (
         <a
           href={href}
-          className="link"
+          className="link-inline"
           {...(isExternal
             ? { target: "_blank", rel: "noopener noreferrer" }
             : {})}
