@@ -2,16 +2,19 @@ import Image from "next/image";
 
 import { profile } from "../data";
 
-/** The portrait: grayscale at rest, full color on hover. */
-export function Portrait() {
+/**
+ * The portrait: a small square in color, sized from the font of the line it
+ * sits on, so it reads as part of the name.
+ */
+export function Portrait({ className = "" }: { className?: string }) {
   return (
     <Image
-      src="/solano.jpg"
+      src="/portrait.jpg"
       alt={`Portrait of ${profile.name}`}
-      width={88}
-      height={88}
+      width={64}
+      height={64}
       priority
-      className="mb-4 block size-22 rounded-full object-cover grayscale transition-[filter] duration-300 ease-[ease] hover:grayscale-0"
+      className={`inline-block size-[1.6em] shrink-0 rounded-[0.3em] object-cover align-middle ${className}`}
     />
   );
 }

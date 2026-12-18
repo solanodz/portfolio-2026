@@ -162,7 +162,7 @@ export function ExperienceTimeline() {
                 {job.company}
               </Link>
               <span className="block text-muted">{job.role}</span>
-              <span className="block text-[0.8125rem] text-faint tabular-nums">
+              <span className="lifeline-date block text-[0.8125rem] text-faint tabular-nums">
                 {formatExperiencePeriod(job.start, job.end)}
               </span>
             </p>

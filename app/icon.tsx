@@ -8,7 +8,7 @@ export const contentType = "image/png";
 
 /** The favicon: the portrait from /public, cropped to a circle. */
 export default async function Icon() {
-  const photo = await readFile(join(process.cwd(), "public/solano.jpg"));
+  const photo = await readFile(join(process.cwd(), "public/portrait.jpg"));
   const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
 
   return new ImageResponse(
