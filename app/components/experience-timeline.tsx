@@ -136,10 +136,7 @@ export function ExperienceTimeline() {
           >
             {job.logo ? (
               <span
-                className={cn(
-                  "lifeline-logo",
-                  job.logoBackground ?? "bg-bg",
-                )}
+                className={cn("lifeline-logo", job.logoBackground ?? "bg-bg")}
               >
                 <Image
                   src={job.logo}
@@ -149,7 +146,9 @@ export function ExperienceTimeline() {
                   unoptimized
                   className={cn(
                     "size-full",
-                    job.logoBackground ? "object-contain p-[3px]" : "object-cover",
+                    job.logoBackground
+                      ? "object-contain p-[3px]"
+                      : "object-cover",
                   )}
                 />
               </span>
@@ -161,7 +160,10 @@ export function ExperienceTimeline() {
               >
                 {job.company}
               </Link>
-              <span className="block text-muted">{job.role}</span>
+              {/* Wide screens: one line, "Company · Role" (see .lifeline-role). */}
+              <span className="lifeline-role block text-muted sm:inline">
+                {job.role}
+              </span>
               <span className="lifeline-date block text-[0.8125rem] text-faint tabular-nums">
                 {formatExperiencePeriod(job.start, job.end)}
               </span>

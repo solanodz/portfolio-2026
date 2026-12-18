@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 import { WorkPath } from "@/app/components/work-path";
 import { CountUp } from "@/app/components/count-up";
+import { ExperienceTotal } from "@/app/components/experience-total";
 import { experience } from "@/app/data";
-import { getTotalExperienceMonths } from "@/lib/experience-duration";
 import { pageMetadata } from "@/lib/site";
 
 // "Now" and the job durations come from the date the page was rendered, so
@@ -30,9 +30,6 @@ export default function ExperiencePage() {
     }
     return total + (job.highlights?.length ?? 0);
   }, 0);
-  const totalMonths = getTotalExperienceMonths(experience);
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
   const plural = (count: number, unit: string) =>
     count === 1 ? unit : `${unit}s`;
 
@@ -48,18 +45,7 @@ export default function ExperiencePage() {
           shipped, and the stack behind each one.
         </p>
         <p className="mt-4 leading-[1.65] text-muted">
-          {years > 0 ? (
-            <>
-              <CountUp to={years} /> {plural(years, "year")}
-            </>
-          ) : null}
-          {years > 0 && months > 0 ? " and " : null}
-          {months > 0 ? (
-            <>
-              <CountUp to={months} /> {plural(months, "month")}
-            </>
-          ) : null}{" "}
-          of experience in <CountUp to={roleCount} />{" "}
+          <ExperienceTotal /> of experience in <CountUp to={roleCount} />{" "}
           {plural(roleCount, "role")} and{" "}
           <CountUp to={projectCount} prefix="+" />{" "}
           {plural(projectCount, "project")}.

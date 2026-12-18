@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ExperienceTimeline } from "./components/experience-timeline";
+import { ExperienceTotal } from "./components/experience-total";
 import { CommandLine } from "./components/command-line";
 import { NpmDownloads } from "./components/npm-downloads";
 import { OutboundLink } from "./components/outbound-link";
@@ -55,7 +56,7 @@ const personLd = {
   ],
 };
 
-const sectionGap = "mt-12 sm:mt-14";
+const sectionGap = "mt-16 sm:mt-20";
 
 export default async function Home() {
   const articles = await getLatestPublishedArticles(5);
@@ -65,14 +66,21 @@ export default async function Home() {
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personLd)} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(personLd)}
+      />
       <h1 className="sr-only">
         {profile.name}, {profile.role}
       </h1>
 
-
       <Section
         title="Experience"
+        subtitle={
+          <>
+            <ExperienceTotal plain /> as an AI Engineer
+          </>
+        }
         action={{ href: "/experience", label: "View all" }}
         enterDelay={70}
       >
@@ -161,7 +169,6 @@ export default async function Home() {
           </RowList>
         </Section>
       ) : null}
-
     </main>
   );
 }
