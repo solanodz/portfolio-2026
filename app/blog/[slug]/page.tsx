@@ -54,7 +54,10 @@ export async function generateMetadata({
     description: summary,
     keywords,
     authors: [{ name: siteName, url: siteUrl }],
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: { "text/markdown": `${path}.md` },
+    },
     openGraph: {
       title,
       description: summary,

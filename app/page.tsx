@@ -2,8 +2,9 @@ import Image from "next/image";
 import { ExperienceTimeline } from "./components/experience-timeline";
 import { CommandLine } from "./components/command-line";
 import { CopyText } from "./components/copy-text";
+import { NpmDownloads } from "./components/npm-downloads";
 import { OutboundLink } from "./components/outbound-link";
-import { MarkedText } from "./components/marked-text";
+import { ProjectFilm } from "./components/project-film";
 import { Row, RowList } from "./components/row";
 import { Section } from "./components/section";
 import { profile, projects } from "./data";
@@ -57,12 +58,6 @@ const personLd = {
 
 const sectionGap = "mt-12 sm:mt-14";
 
-/** The phrases of the summary that carry the pitch; they get the dotted underline. */
-const summaryKeyPhrases = [
-  "production-grade AI systems",
-  "prototype to production",
-];
-
 function linkFor(label: string) {
   return profile.links.find((link) => link.label === label);
 }
@@ -82,26 +77,23 @@ export default async function Home() {
         {profile.name}, {profile.role}
       </h1>
 
-      <Section title="About" enterDelay={70}>
-        <p className="leading-[1.65] text-muted">
-          <MarkedText text={profile.summary} phrases={summaryKeyPhrases} />
-        </p>
-      </Section>
-
       <Section
         title="Experience"
         action={{ href: "/experience", label: "View all" }}
-        enterDelay={130}
-        className={sectionGap}
+        enterDelay={70}
       >
         <ExperienceTimeline />
       </Section>
 
       {projects.length > 0 ? (
-        <Section title="Projects" enterDelay={150} rows className={sectionGap}>
+        <Section title="Projects" enterDelay={110} rows className={sectionGap}>
           <RowList>
             {projects.map((project) => (
-              <li key={project.name} className="row">
+              <li
+                key={project.name}
+                // A hairline, centred in the space between two projects.
+                className="row relative not-first:mt-7 not-first:before:absolute not-first:before:inset-x-4 not-first:before:-top-4 not-first:before:h-px not-first:before:bg-line"
+              >
                 <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <span className="flex min-w-0 items-baseline gap-2">
                     {project.logo ? (
@@ -127,7 +119,11 @@ export default async function Home() {
                   </span>
                 </span>
                 <span className="text-muted">{project.description}</span>
+                {project.film ? (
+                  <ProjectFilm project={project.name} film={project.film} />
+                ) : null}
                 {project.note ? <CommandLine command={project.note} /> : null}
+                {project.npm ? <NpmDownloads {...project.npm} /> : null}
               </li>
             ))}
           </RowList>
@@ -137,7 +133,7 @@ export default async function Home() {
       <Section
         title="How I like to work with AI"
         action={{ href: "/workflow", label: "View" }}
-        enterDelay={170}
+        enterDelay={140}
         className={sectionGap}
       >
         <p className="leading-[1.65] text-muted">
@@ -151,7 +147,7 @@ export default async function Home() {
         <Section
           title="Writing"
           action={{ href: "/blog", label: "View all" }}
-          enterDelay={190}
+          enterDelay={170}
           rows
           className={sectionGap}
         >
@@ -170,7 +166,7 @@ export default async function Home() {
         </Section>
       ) : null}
 
-      <Section title="Contact" enterDelay={230} className={sectionGap}>
+      <Section title="Contact" enterDelay={200} className={sectionGap}>
         <p className="leading-[1.65] text-muted">
           Reach me at{" "}
           <CopyText

@@ -13,7 +13,7 @@ Imagine ten thousand fund managers, and give none of them any skill. Each year, 
 
 Those 313 get interviewed. They have a method, a philosophy and a book deal. Nobody interviews the other 9,687.
 
-That thought experiment is from Nassim Taleb's *Fooled by Randomness*, published in 2001, when he was still an options trader. The book is about markets, but its subject is broader: we are bad at telling luck from skill, and we are worst at it when the result is the only thing we can see. I reread it this year because language models put every builder in the trader's position.
+That thought experiment is from Nassim Taleb's *Fooled by Randomness*, published in 2001, when he was still an options trader. The book is about markets, but its subject is broader: we are bad at telling luck from skill, and we are worst at it when the result is the only thing we can see.
 
 ```figure
 ten-thousand-managers
@@ -29,7 +29,7 @@ Taleb would call the working prompt a survivor. It is the output you kept, from 
 
 ## Too close to see the signal
 
-The book has an example I keep coming back to. A retired dentist invests with a strategy that returns 15 percent a year with 10 percent volatility, which is excellent. Over any given year, the chance of seeing a gain is 93 percent. But he checks his account every minute. At that scale, the chance of seeing a gain is barely above half, so most of what he watches is noise, and every loss hurts more than a gain pleases him. A good strategy, checked too often, feels like a bad one.
+The book has this example: A retired dentist invests with a strategy that returns 15 percent a year with 10 percent volatility, which is excellent. Over any given year, the chance of seeing a gain is 93 percent. But he checks his account every minute. At that scale, the chance of seeing a gain is barely above half, so most of what he watches is noise, and every loss hurts more than a gain pleases him. A good strategy, checked too often, feels like a bad one.
 
 Reading one output after every change is checking every minute. The model may be getting better or worse, and a single reading cannot tell you which. What you see is variance, and variance invents stories: the new instruction "broke" something, the old example "fixed" it. Usually neither happened.
 
@@ -37,7 +37,7 @@ Reading one output after every change is checking every minute. The model may be
 
 The 313 managers have a modern equivalent: the demo. The agent that built a whole app from one sentence, the screenshot of a perfect answer, the thread about a weekend project. Some are real. But they reach you because they worked, and the same prompt failing nine times out of ten never reaches anyone. Taleb calls the people missing from the record a cemetery: invisible, so they never count against the story.
 
-This cuts both ways. I have dropped models and tools after one bad run, which is just as superstitious as adopting one after a good run. One draw is one draw.
+This cuts both ways. I have dropped models and tools after one bad run, which is just as superstitious as adopting one after a good run.
 
 ## Judge the bet, not the outcome
 
@@ -49,9 +49,9 @@ Agents make this concrete. An agent with permission to run any shell command can
 
 I mentioned in [A machine that only thinks fast](/blog/a-machine-that-only-thinks-fast) that I look at many runs, not the best one. Taleb is the reason why, and it turned into a few habits:
 
-- **Measure rates, not results.** A prompt passes 17 of 20 runs, not "it works". When I compare two prompts, I compare their rates over the same cases. A difference of one run is noise.
+- **Measure rates, not results.** A prompt passes 17 of 20 runs, not "it works". When I compare two prompts, I compare their rates over the same cases. 
 - **Decide the sample before looking.** I choose the cases and the number of runs before the change, so I cannot stop the moment I see what I hoped for. My regression set from [Evaluating LLM features](/blog/evaluating-llm-features) does this by default.
-- **Check at the right frequency.** I do not judge a prompt after every edit. I make a batch of changes, then run the set. Fewer readings, each one meaningful.
+- **Check at the right frequency.** I do not judge a prompt after every edit. I make a batch of changes, then run the set.
 - **Keep the cemetery.** I log failed outputs next to good ones, and I keep the prompts that did not work. A record of only successes is a story, not data.
 - **Judge risky actions by their worst case.** For anything an agent can do that is expensive to undo, a clean track record does not count. The permission has to be safe in the runs that have not happened yet.
 
@@ -59,4 +59,4 @@ I mentioned in [A machine that only thinks fast](/blog/a-machine-that-only-think
 
 Taleb is not against success. His point is that respect for randomness is a skill, and that it looks like caution to people who confuse luck with talent.
 
-Models made output cheap and plentiful. What they did not make cheap is knowing which of those outputs you can count on. One good run is a story. Twenty runs are a measurement.
+Models made output cheap and plentiful. What they did not make cheap is knowing which of those outputs you can count on.

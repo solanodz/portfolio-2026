@@ -9,9 +9,7 @@ keywords:
 draft: false
 ---
 
-The line I keep repeating from Jason Liu's talk at the AI Engineer Code Summit is short: if you want good taste, you have to eat.
-
-Jason works on developer experience at OpenAI. His talk is about ambition in a world where execution is nearly free. His point is that ambition is not how many tokens you burn or how many agents you leave running overnight. It is how you approach the work. Taste is where that matters most, so that is where I'll spend most of this post. Then I'll cover the two other ideas he builds around it.
+Jason Liu works on developer experience at OpenAI. His talk is about ambition in a world where execution is nearly free. His point is that ambition is not how many tokens you burn or how many agents you leave running overnight. It is how you approach the work. Taste is where that matters most, so that is where I'll spend most of this post. Then I'll cover the two other ideas he builds around it.
 
 ```youtube
 bFcob2p6u3A | Execution Is Free. How Ambitious Are You? Jason Liu, OpenAI, at AI Engineer (19 min).
@@ -19,7 +17,7 @@ bFcob2p6u3A | Execution Is Free. How Ambitious Are You? Jason Liu, OpenAI, at AI
 
 ## Execution is free, so what is left?
 
-Jason frames the talk around three fears people have about AI, and pairs each one with an answer:
+He frames the talk around three fears people have about AI, and pairs each one with an answer:
 
 | The fear | The answer |
 | --- | --- |

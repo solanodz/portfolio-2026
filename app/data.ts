@@ -14,8 +14,6 @@ export const profile = {
   location: "Tucumán — Argentina",
   email: "solanodz.dev@gmail.com",
   phone: "+54 381 664 0453",
-  summary:
-    "AI Engineer with experience building and deploying production-grade AI systems — from LLM-powered backends and RAG pipelines to multimodal search and automation workflows. I work autonomously in fast-moving environments, taking ownership from prototype to production and iterating based on real usage and stakeholder feedback.",
   links: [
     {
       label: "GitHub",
@@ -562,6 +560,19 @@ export const agentSkills: AgentSkillGroup[] = [
   },
 ];
 
+export type ProjectFilm = {
+  src: string;
+  poster: string;
+  title: string;
+  seconds: number;
+};
+
+/** A published package; `since` is the day of its first release. */
+export type NpmPackage = {
+  name: string;
+  since: string;
+};
+
 export type Project = {
   /** Square logo in /public, shown beside the name. */
   logo?: string;
@@ -572,6 +583,10 @@ export type Project = {
   kind: string;
   /** Optional line under the description, e.g. how to try it. */
   note?: string;
+  /** Optional 16:9 film that opens from a still under the description. */
+  film?: ProjectFilm;
+  /** Optional npm package whose all-time downloads are shown. */
+  npm?: NpmPackage;
 };
 
 /** Public work anyone can open. Client work lives in `experience`. */
@@ -583,6 +598,12 @@ export const projects: Project[] = [
     kind: "Open source · MCP server",
     description:
       "Motion graphics films made from a web page, through your agent. Give it a URL, pick the story and how it moves, and approve the final render.",
+    film: {
+      src: "/films/mgv.mp4",
+      poster: "/films/mgv.jpg",
+      title: "How it works",
+      seconds: 37,
+    },
   },
   {
     name: "Harness Engineering",
@@ -591,6 +612,7 @@ export const projects: Project[] = [
     description:
       "Agent skills for Cursor, Claude Code, and Codex that keep agent loops scoped, verified, and resumable.",
     note: "npx harness-skills install",
+    npm: { name: "harness-skills", since: "2026-06-16" },
   },
 ];
 

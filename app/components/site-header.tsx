@@ -48,32 +48,38 @@ export function SiteHeader() {
         </Link>
 
         {isHome ? (
-          <p className="mt-1 leading-[1.65] text-muted">
-            <span className="mark">{profile.role}</span> from {location}. I
-            build LLM agents, RAG pipelines and multimodal search that run in
-            production.
-            {currentJob ? (
-              <>
-                {" "}
-                Working at{" "}
-                {currentJob.website ? (
-                  <a
-                    href={currentJob.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link"
-                  >
-                    {currentJob.company}
-                  </a>
-                ) : (
-                  currentJob.company
-                )}
-                .
-              </>
-            ) : null}{" "}
-            Away from the screen I&apos;m usually at the gym, on a golf course,
-            or up in the mountains on my mountain bike.
-          </p>
+          <div className="mt-1 space-y-3 leading-[1.65] text-muted">
+            <p>
+              <span className="mark">{profile.role}</span> from {location}. I
+              build LLM agents, RAG pipelines, multimodal search and
+              automations. I take them from{" "}
+              <span className="mark">prototype to production</span>, then keep
+              improving them with real usage and feedback.
+              {currentJob ? (
+                <>
+                  {" "}
+                  Working at{" "}
+                  {currentJob.website ? (
+                    <a
+                      href={currentJob.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link"
+                    >
+                      {currentJob.company}
+                    </a>
+                  ) : (
+                    currentJob.company
+                  )}
+                  .
+                </>
+              ) : null}
+            </p>
+            <p>
+              Away from the screen I&apos;m usually at the gym, on a golf
+              course, or up in the mountains on my mountain bike.
+            </p>
+          </div>
         ) : (
           <p className="text-muted">{profile.role}</p>
         )}

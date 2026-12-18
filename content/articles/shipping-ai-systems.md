@@ -10,7 +10,7 @@ keywords:
 draft: false
 ---
 
-Most advice about production AI is about making the model more right. I get more out of the opposite question: what happens in this system when the model is wrong?
+Most advice about production AI is about making the model more right. I get more out of this question: what happens in this system when the model is wrong?
 
 It will be. Not often, if the work is good, but at a rate no prompt brings to zero. So I design as if the model were the least reliable component I have, and decide in advance what each mistake can touch.
 
