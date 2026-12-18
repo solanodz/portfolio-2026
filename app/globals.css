@@ -474,12 +474,13 @@
   @media (min-width: 40rem) {
     .lifeline {
       --y: 2.25rem;
-      --text-h: 4rem;
+      /* One line per job: "Company · Role"; the dates float on hover. */
+      --text-h: 1.5rem;
       height: calc(var(--y) + 1.25rem + var(--text-h));
     }
 
     .lifeline[data-above] {
-      --y: calc(var(--text-h) + 3.75rem);
+      --y: calc(var(--text-h) + 3.25rem);
     }
 
     .lifeline-rule {
@@ -522,9 +523,38 @@
     .lifeline-event {
       top: calc(var(--y) + 1.25rem);
       right: auto;
-      left: min(calc(var(--at) * 100%), calc(100% - 11.5rem));
+      left: min(calc(var(--at) * 100%), calc(100% - 13.5rem));
       width: max-content;
-      max-width: 13rem;
+      max-width: 15rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lifeline-event .lifeline-logo {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.3125rem;
+    }
+
+    .lifeline-event p {
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .lifeline-role::before {
+      content: " · ";
+    }
+
+    /* Out of the flow, so the period takes no room until it shows. */
+    .lifeline-event .lifeline-date {
+      position: absolute;
+      top: 100%;
+      left: 0;
+    }
+
+    .lifeline-event[data-above] .lifeline-date {
+      top: auto;
+      bottom: 100%;
     }
 
     .lifeline-mark {
@@ -537,12 +567,12 @@
     /* Above the line: over the year labels, with a marker just long enough. */
     .lifeline-event[data-above] {
       top: auto;
-      bottom: calc(100% - var(--y) + 3.75rem);
+      bottom: calc(100% - var(--y) + 3.25rem);
     }
 
     .lifeline-mark[data-above] {
-      top: calc(var(--y) - 3.25rem);
-      height: 3.25rem;
+      top: calc(var(--y) - 2.75rem);
+      height: 2.75rem;
     }
   }
 
