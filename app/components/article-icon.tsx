@@ -31,6 +31,8 @@ const marks: Record<string, { name: string; play: number }> = {
   "whats-left-when-code-is-cheap": { name: "puzzle", play: 900 },
   "fooled-by-one-good-run": { name: "dice", play: 1200 },
   "the-lock-has-a-deadline": { name: "lock", play: 1000 },
+  // Shares the evals flask: it is the same subject, measured on my own package.
+  "measuring-my-agent-skills": { name: "flask", play: 1100 },
 };
 
 export function ArticleIcon({ slug }: { slug: string }) {
