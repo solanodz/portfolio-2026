@@ -23,18 +23,18 @@
   --text-muted: #5e626a;
   --text-faint: #6b6f76;
 
-  --selection: #e9ebfb;
+  --selection: #eceafd;
 
   /*
-    Indigo, Linear's accent, on Linear's cool neutrals. The site's one accent.
+    A violet indigo on Linear's cool neutrals. The site's one accent.
     `--indigo` draws lines, dots and shapes; `--indigo-ink` is the cut that is
     safe for small text; `--indigo-wash` is the palest, for selection and soft
     fills. Underlines never use it: they are all the same grey.
   */
-  --indigo: #5e6ad2;
-  --indigo-ink: #4c56bd;
-  --indigo-wash: #e9ebfb;
-  --indigo-photo: #9aa2e6;
+  --indigo: #6352e4;
+  --indigo-ink: #6352e4;
+  --indigo-wash: #eceafd;
+  --indigo-photo: #a79ef0;
 
   /*
     The only two hues on the site, and only for an outcome: a check that
@@ -96,12 +96,12 @@
   --text-muted: #8a8f98;
   --text-faint: #7a7f88;
 
-  --selection: #1b1d36;
+  --selection: #1f1b3a;
 
-  --indigo: #6f7be0;
-  --indigo-ink: #8fa6ff;
-  --indigo-wash: #1b1d36;
-  --indigo-photo: #5e6ad2;
+  --indigo: #7a6bf0;
+  --indigo-ink: #a79cff;
+  --indigo-wash: #1f1b3a;
+  --indigo-photo: #6352e4;
 
   --pass: #3cc163;
   --fail: #f26d6d;
@@ -122,12 +122,12 @@
     --text-muted: #8a8f98;
     --text-faint: #7a7f88;
 
-    --selection: #1b1d36;
+    --selection: #1f1b3a;
 
-    --indigo: #6f7be0;
-    --indigo-ink: #8fa6ff;
-    --indigo-wash: #1b1d36;
-    --indigo-photo: #5e6ad2;
+    --indigo: #7a6bf0;
+    --indigo-ink: #a79cff;
+    --indigo-wash: #1f1b3a;
+    --indigo-photo: #6352e4;
 
     --pass: #3cc163;
     --fail: #f26d6d;

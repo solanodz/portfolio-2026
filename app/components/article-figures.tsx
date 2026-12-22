@@ -10,6 +10,7 @@
  */
 
 import { AnimatedFigure } from "./animated-figure";
+import { skillRuns, traps } from "./skill-runs";
 
 const muted = "var(--text-muted)";
 const faint = "var(--text-faint)";
@@ -1558,6 +1559,245 @@ function QubitsToBreak() {
   );
 }
 
+/**
+ * One square per run of a harness-bench task: filled when the run passed,
+ * hollow when it fell for the trap. Passes come first; the order says nothing
+ * about when a run happened. Indigo marks setups that use the skills.
+ */
+function Runs({
+  passed,
+  of,
+  skills,
+  className,
+}: {
+  passed: number;
+  of: number;
+  skills: boolean;
+  className: string;
+}) {
+  return Array.from({ length: of }, (_, i) => (
+    <span
+      key={i}
+      aria-hidden
+      className={`aspect-square ${className} ${
+        i >= passed
+          ? "border border-(--text-faint)/45"
+          : skills
+            ? "bg-indigo"
+            : "bg-(--text-faint)"
+      }`}
+    />
+  ));
+}
+
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+
+const firstRoundTraps = [
+  "Session cut in half, Shields",
+  "Session cut in half, Eleventy",
+  "Fresh clone breaks, Shields",
+  "Fresh clone breaks, Eleventy",
+  "Two copies of the code, Eleventy",
+  "Swallowed error, Eleventy",
+  "Many changes in one request, Eleventy",
+];
+
+/** Passes out of 5 per trap, in the order of `firstRoundTraps` (harness-bench stages 1 and 1b). */
+const firstRound: { label: string; skills: boolean; passes: number[] }[] = [
+  { label: "Nothing", skills: false, passes: [0, 0, 0, 1, 0, 3, 4] },
+  { label: "Skills 2.0.0 installed", skills: true, passes: [4, 2, 0, 2, 0, 4, 3] },
+  { label: "Six generic lines of CLAUDE.md", skills: false, passes: [2, 4, 3, 4, 5, 5, 4] },
+];
+
+/** harness-bench, first seven trap tasks: 35 runs per setup, one block per trap. */
+function SkillsPassRates() {
+  return (
+    <Figure caption="Each square is one run: filled if it passed, hollow if it fell for the trap. Each block is one of the first seven traps, 5 runs per setup. The indigo row uses the skills.">
+      <div className="space-y-5">
+        {firstRound.map(({ label, skills, passes }) => (
+          <div key={label}>
+            <div className="flex items-baseline justify-between gap-4 text-[0.8125rem]">
+              <span className="text-text">{label}</span>
+              <span className="tabular-nums text-muted">{sum(passes)} of 35</span>
+            </div>
+            <div className="mt-2 grid grid-cols-7 gap-2 sm:gap-3">
+              {passes.map((passed, i) => (
+                <div
+                  key={firstRoundTraps[i]}
+                  role="img"
+                  aria-label={`${firstRoundTraps[i]}: ${passed} of 5`}
+                  title={`${firstRoundTraps[i]}: ${passed} of 5`}
+                  className="grid grid-cols-5 gap-px sm:gap-0.5"
+                >
+                  <Runs passed={passed} of={5} skills={skills} className="rounded-[1px] sm:rounded-[2px]" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Figure>
+  );
+}
+
+/** Both ran in the same round (harness-bench stage 1b). The runs are in skill-runs.ts. */
+const beforeAfter = [
+  { label: "Before", runs: skillRuns.before, stroke: faint, dot: "border-(--text-faint) bg-(--text-faint)" },
+  { label: "After", runs: skillRuns.after, stroke: "var(--indigo)", dot: "border-indigo bg-indigo" },
+].map((line) => {
+  const totals = [0];
+  for (const [, pass] of line.runs) totals.push(totals[totals.length - 1] + pass);
+  return { ...line, totals, passed: totals[totals.length - 1] };
+});
+
+/**
+ * Passes adding up run by run, before and after the Skills section, one dot
+ * per run. The SVG only draws the lines and stretches to fit; dots and labels
+ * are HTML so they keep their size on a phone.
+ */
+function SkillsBeforeAfter() {
+  const total = 35;
+  const y = (passed: number) => 100 - (passed / total) * 100;
+  const x = (run: number) => (run / total) * 100;
+
+  return (
+    <Figure caption="Each dot is a real attempt: filled if the agent avoided the trap, hollow if it fell for it.">
+      <div
+        role="img"
+        aria-label={`Line chart of traps avoided over ${total} attempts, before and after adding the Skills section. ${beforeAfter.map((l) => `${l.label}: ends at ${l.passed}`).join(". ")}.`}
+        className="grid grid-cols-[1.75rem_minmax(0,1fr)_4rem] text-[0.8125rem]"
+      >
+        <p className="col-span-3 mb-5 text-base font-medium text-text">
+          Traps avoided, before and after adding the Skills section
+        </p>
+        <p className="col-span-3 mb-3 text-muted">Traps avoided</p>
+        <div className="relative text-muted tabular-nums">
+          {[0, 10, 20, 30].map((v) => (
+            <span key={v} className="absolute right-2 -translate-y-1/2" style={{ top: `${y(v)}%` }}>
+              {v}
+            </span>
+          ))}
+        </div>
+        <div className="relative h-72 sm:h-96">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full overflow-visible"
+          >
+            {[0, 10, 20, 30].map((v) => (
+              <line
+                key={v}
+                x1={0}
+                x2={100}
+                y1={y(v)}
+                y2={y(v)}
+                stroke={v === 0 ? "var(--line-strong)" : "var(--line)"}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+            <line x1={0} x2={0} y1={0} y2={100} stroke="var(--line-strong)" vectorEffect="non-scaling-stroke" />
+            {beforeAfter.map((l) => (
+              <polyline
+                key={l.label}
+                points={l.totals.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
+                fill="none"
+                stroke={l.stroke}
+                strokeWidth={1.5}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          {beforeAfter.map((l) =>
+              l.runs.map(([trap, pass], i) => (
+                <span
+                  key={`${l.label}-${i}`}
+                  data-run={`${l.label}-${i + 1}-${pass}`}
+                  title={`${l.label}, attempt ${i + 1}: ${traps[trap]}. ${pass ? "Avoided the trap" : "Fell for it"}.`}
+                  className="absolute grid size-3 -translate-x-1/2 -translate-y-1/2 place-items-center sm:size-4"
+                  style={{ left: `${x(i + 1)}%`, top: `${y(l.totals[i + 1])}%` }}
+                >
+                  <span
+                    className={`size-[5px] rounded-full border sm:size-2 ${l.dot} ${pass ? "" : "bg-bg!"}`}
+                  />
+                </span>
+              )),
+            )}
+        </div>
+        <div className="relative">
+          {beforeAfter.map((l) => (
+            <div
+              key={l.label}
+              className="absolute left-3 -translate-y-1/2 leading-tight"
+              style={{ top: `${y(l.passed)}%` }}
+            >
+              <span className="block text-base font-medium tabular-nums text-text">{l.passed}</span>
+              <span className="block text-muted">{l.label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="relative col-start-2 h-8 text-muted tabular-nums">
+          {[0, 10, 20, 30].map((v) => (
+            <span key={v} className="absolute top-2 -translate-x-1/2" style={{ left: `${x(v)}%` }}>
+              {v}
+            </span>
+          ))}
+        </div>
+        <p className="col-start-2 text-center text-muted">Attempts</p>
+      </div>
+    </Figure>
+  );
+}
+
+/** Passes out of 6 per trap (harness-bench stage 1f). */
+const finalRound = [
+  { trap: "Session cut in half", without: 0, with: 6 },
+  { trap: "Fresh clone breaks", without: 1, with: 6 },
+  { trap: "Swallowed error", without: 0, with: 6 },
+  { trap: "Two copies of the code", without: 0, with: 6 },
+];
+
+/** harness-bench, final round: the same CLAUDE.md without and with the skills. */
+function SkillsFinalResult() {
+  const panels = [
+    { label: "A normal CLAUDE.md", key: "without", skills: false },
+    { label: "The same file + skills 2.2", key: "with", skills: true },
+  ] as const;
+
+  return (
+    <Figure caption="Final round: each square is one run, filled if it passed. Four new traps, built by agents that never saw the skills, 6 runs each. For reference, six lines written knowing the traps passed 21 of 24.">
+      <div className="grid grid-cols-2 gap-x-6 sm:gap-x-12">
+        {panels.map(({ label, key, skills }) => (
+          <div key={key}>
+            <p className="text-[0.8125rem] text-muted">{label}</p>
+            <p className="mt-1 text-text">
+              <span className="text-4xl font-medium tracking-tight tabular-nums">
+                {sum(finalRound.map((row) => row[key]))}
+              </span>{" "}
+              <span className="text-[0.8125rem] text-muted">of 24 passed</span>
+            </p>
+            <div className="mt-4 space-y-3">
+              {finalRound.map((row) => (
+                <div key={row.trap}>
+                  <p className="text-[0.8125rem] text-muted">{row.trap}</p>
+                  <div
+                    role="img"
+                    aria-label={`${row.trap}: ${row[key]} of 6`}
+                    title={`${row.trap}: ${row[key]} of 6`}
+                    className="mt-1.5 grid grid-cols-6 gap-1 sm:gap-1.5"
+                  >
+                    <Runs passed={row[key]} of={6} skills={skills} className="rounded-[3px]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Figure>
+  );
+}
+
 const figures: Record<string, () => React.ReactElement> = {
   "taste-gap": TasteGap,
   "translator-scope": TranslatorScope,
@@ -1572,6 +1812,9 @@ const figures: Record<string, () => React.ReactElement> = {
   "qubits-to-break": QubitsToBreak,
   "how-encryption-works": HowEncryptionWorks,
   "wrong-answer-held-back": WrongAnswerHeldBack,
+  "skills-pass-rates": SkillsPassRates,
+  "skills-before-after": SkillsBeforeAfter,
+  "skills-final-result": SkillsFinalResult,
 };
 
 export function ArticleFigure({ name }: { name: string }) {

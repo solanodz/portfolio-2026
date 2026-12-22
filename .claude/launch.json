@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "3001"],
       "port": 3001
+    },
+    {
+      "name": "antiwebslop-editor",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["ANTIWEBSLOP_TELEMETRY=0", "npx", "-y", "antiwebslop@0.3.3", "editor", "3001", "--no-mcp", "--no-open"],
+      "port": 4747
     }
   ]
 }
