@@ -603,12 +603,6 @@ export const projects: Project[] = [
     kind: "Open source · MCP server",
     description:
       "Motion graphics films made from a web page, through your agent. Give it a URL, pick the story and how it moves, and approve the final render.",
-    film: {
-      src: "/films/cutside.mp4",
-      poster: "/films/cutside.jpg",
-      title: "How it works",
-      seconds: 37,
-    },
   },
   {
     name: "Harness Engineering",
