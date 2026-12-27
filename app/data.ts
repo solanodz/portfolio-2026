@@ -579,7 +579,7 @@ export type NpmPackage = {
 };
 
 export type Project = {
-  /** Square logo in /public, shown beside the name. */
+  /** Square one-colour logo in /public, drawn beside the name in the text colour. */
   logo?: string;
   name: string;
   href: string;
@@ -602,7 +602,13 @@ export const projects: Project[] = [
     href: "https://github.com/solanodz/cutside",
     kind: "Open source · MCP server",
     description:
-      "Motion graphics films made from a web page, through your agent. Give it a URL, pick the story and how it moves, and approve the final render.",
+      "Edits your videos and makes motion graphics films from your page, footage or photos, through your agent. You pick how it moves and approve the final render.",
+    film: {
+      src: "/films/cutside.mp4",
+      poster: "/films/cutside.jpg",
+      title: "How it works",
+      seconds: 40,
+    },
   },
   {
     name: "Harness Engineering",
