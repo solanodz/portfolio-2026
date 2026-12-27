@@ -597,15 +597,15 @@ export type Project = {
 /** Public work anyone can open. Client work lives in `experience`. */
 export const projects: Project[] = [
   {
-    name: "mgv",
-    logo: "/mgv-logo.svg",
-    href: "https://github.com/solanodz/mgv",
+    name: "Cutside",
+    logo: "/cutside-logo.svg",
+    href: "https://github.com/solanodz/cutside",
     kind: "Open source · MCP server",
     description:
       "Motion graphics films made from a web page, through your agent. Give it a URL, pick the story and how it moves, and approve the final render.",
     film: {
-      src: "/films/mgv.mp4",
-      poster: "/films/mgv.jpg",
+      src: "/films/cutside.mp4",
+      poster: "/films/cutside.jpg",
       title: "How it works",
       seconds: 37,
     },
