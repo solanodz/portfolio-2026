@@ -599,7 +599,7 @@ export const projects: Project[] = [
   {
     name: "Cutside",
     logo: "/cutside-logo.svg",
-    href: "https://github.com/solanodz/mgv",
+    href: "https://github.com/solanodz/cutside",
     kind: "Open source · MCP server",
     description:
       "Motion graphics films made from a web page, through your agent. Give it a URL, pick the story and how it moves, and approve the final render.",
