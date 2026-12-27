@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ExperienceTimeline } from "./components/experience-timeline";
 import { ExperienceTotal } from "./components/experience-total";
 import { CommandLine } from "./components/command-line";
@@ -101,13 +100,12 @@ export default async function Home() {
                 <span className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <span className="flex min-w-0 items-baseline gap-2">
                     {project.logo ? (
-                      <Image
-                        src={project.logo}
-                        alt=""
-                        width={18}
-                        height={18}
-                        unoptimized
-                        className="shrink-0 self-center"
+                      <span
+                        aria-hidden
+                        className="size-[18px] shrink-0 self-center bg-text"
+                        style={{
+                          mask: `url(${project.logo}) center / contain no-repeat`,
+                        }}
                       />
                     ) : null}
                     <OutboundLink
