@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type SectionProps = {
   title: string;
-  /** Optional line under the title, in the accent colour and bold. */
+  /** Optional line under the title, marked over in the accent colour. */
   subtitle?: React.ReactNode;
   /** Optional quiet link on the heading's right edge. */
   action?: { href: string; label: string };
@@ -44,7 +44,7 @@ export function Section({
       <div className={rows ? "mb-4" : "mb-6"}>
         <div className="flex items-baseline justify-between gap-3">
           {/* Larger and heavier than body text, so each section clearly starts. */}
-          <Heading className="text-xl leading-tight font-[650] tracking-[-0.01em] text-text">
+          <Heading className="text-[1.375rem] leading-tight font-[650] tracking-[-0.022em] text-text">
             {title}
           </Heading>
           {action ? (
@@ -54,8 +54,8 @@ export function Section({
           ) : null}
         </div>
         {subtitle ? (
-          <p className="mt-1 font-normal tracking-[-0.02em] text-[var(--indigo-ink)]">
-            {subtitle}
+          <p className="mt-2">
+            <span className="highlight">{subtitle}</span>
           </p>
         ) : null}
       </div>

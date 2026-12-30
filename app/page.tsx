@@ -7,6 +7,7 @@ import { ProjectFilm } from "./components/project-film";
 import { Row, RowList } from "./components/row";
 import { Section } from "./components/section";
 import { profile, projects } from "./data";
+import { formatArticleDate } from "@/lib/article-format";
 import { getLatestPublishedArticles } from "@/lib/articles";
 import { ArticleIcon } from "./components/article-icon";
 import { jsonLd, pageMetadata, siteName, siteUrl } from "@/lib/site";
@@ -57,8 +58,12 @@ const personLd = {
 
 const sectionGap = "mt-16 sm:mt-20";
 
+/**
+ * The home page is an index: who, where, what, and the newest writing by title.
+ * Anything with its own page (the workflow, article summaries) stays there.
+ */
 export default async function Home() {
-  const articles = await getLatestPublishedArticles(5);
+  const articles = await getLatestPublishedArticles(3);
   // Runs on each (daily) regeneration of the home page.
   logInfo("home_page_rendered", { article_count: articles.length });
   after(flushLogs);
@@ -132,24 +137,11 @@ export default async function Home() {
         </Section>
       ) : null}
 
-      <Section
-        title="How I like to work with AI"
-        action={{ href: "/workflow", label: "View" }}
-        enterDelay={140}
-        className={sectionGap}
-      >
-        <p className="leading-[1.65] text-muted">
-          Agents do most of the typing; skills hold them to scope, tests, and
-          evidence. The loop every request goes through, and what I use for it,
-          has its own page.
-        </p>
-      </Section>
-
       {articles.length > 0 ? (
         <Section
           title="Writing"
           action={{ href: "/blog", label: "View all" }}
-          enterDelay={170}
+          enterDelay={140}
           rows
           className={sectionGap}
         >
@@ -159,8 +151,9 @@ export default async function Home() {
                 <Row
                   href={`/blog/${article.slug}`}
                   title={article.metadata.title}
-                  description={article.metadata.summary}
+                  meta={formatArticleDate(article.metadata.publishedAt)}
                   icon={<ArticleIcon slug={article.slug} />}
+                  className="row-compact"
                 />
               </li>
             ))}

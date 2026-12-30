@@ -10,6 +10,8 @@ export type AccentColor =
 
 export const profile = {
   name: "Solano de Zuasnabar",
+  /** The short name, for the navigation bar. */
+  handle: "solanodz",
   role: "AI Engineer",
   location: "Tucumán — Argentina",
   email: "solanodz.dev@gmail.com",
