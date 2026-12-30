@@ -1,5 +1,6 @@
 /**
- * A number that counts up from zero on every page load.
+ * A number that counts up from zero on every page load, in the colour of the
+ * text around it.
  *
  * The animation is pure CSS (see `.count` in globals.css): the visible digits
  * are printed by a counter, so the real value is repeated for assistive tech
@@ -7,7 +8,7 @@
  */
 export function CountUp({ to, prefix }: { to: number; prefix?: string }) {
   return (
-    <span className="text-text tabular-nums">
+    <span className="tabular-nums">
       {prefix}
       <span
         aria-hidden

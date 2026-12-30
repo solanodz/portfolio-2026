@@ -20,7 +20,7 @@ export default function WorkflowPage() {
       style={{ "--enter-y": "6px" } as React.CSSProperties}
     >
       <header>
-        <h1 className="font-semibold text-text">How I like to work with AI</h1>
+        <h1 className="mb-1.5 text-[1.375rem] leading-tight font-[650] tracking-[-0.022em] text-text">How I like to work with AI</h1>
         <p className="mt-1 leading-[1.65] text-muted">
           Every request goes through the same loop, scaled to its context.
           Agents do most of the typing; skills hold them to scope, tests, and

@@ -199,6 +199,8 @@
   html {
     color-scheme: light;
     scrollbar-gutter: stable;
+    /* Anchors and focus stop below the floating bar (see site-nav.tsx). */
+    scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -221,7 +223,7 @@
     font-weight: 400;
     font-size: 1rem;
     line-height: 1.5;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.018em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -307,6 +309,16 @@
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
     text-decoration-skip-ink: none;
+  }
+
+  /* A marker stroke over one key fact. It follows the text if it wraps. */
+  .highlight {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: var(--indigo-wash);
+    color: var(--indigo-ink);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   .link {
@@ -1479,6 +1491,60 @@
     }
   }
 
+  /* The floating bar's surface: it settles in once the page scrolls. */
+  .nav-plate {
+    opacity: 0;
+    transform: scale(0.985);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 8px 24px -8px rgb(0 0 0 / 0.1);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .nav-plate[data-scrolled] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-theme="dark"] .nav-plate {
+    border-color: var(--line-strong);
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  }
+
+  /*
+    Photo and name in the bar. Hidden they also leave the tab order; they come
+    in from just below, the way the intro's name left, and go a little faster.
+  */
+  .nav-name {
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 140ms var(--ease-out),
+      transform 140ms var(--ease-out),
+      visibility 0s 140ms;
+  }
+
+  .nav-name[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-name,
+    .nav-plate {
+      transform: none;
+    }
+  }
+
   .palette kbd {
     font-family: inherit;
     font-size: 0.75rem;
@@ -2458,7 +2524,7 @@
   }
 }
 
-/* The newest article under the home intro: one line, a smaller glyph. */
+/* An article on the home page: one line, a smaller glyph. */
 .row-compact {
   padding-block: 0.5rem;
 }

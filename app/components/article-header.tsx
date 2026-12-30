@@ -39,7 +39,7 @@ export function ArticleHeader({
       </Link>
       <h1
         id="article-title"
-        className="text-[2rem] leading-[1.12] font-semibold tracking-[-0.025em] text-balance text-text sm:text-[2.625rem]"
+        className="text-[2rem] leading-[1.12] font-semibold tracking-[-0.032em] text-balance text-text sm:text-[2.625rem]"
       >
         {title}
       </h1>
