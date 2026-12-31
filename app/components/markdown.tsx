@@ -66,7 +66,7 @@ function createComponents(): Components {
     h2: ({ children }) => (
       <h2
         id={nextHeadingId(children)}
-        className="mt-12 scroll-mt-8 font-semibold text-text"
+        className="mt-12 scroll-mt-8 font-heading font-semibold tracking-[-0.03em] text-text"
       >
         {children}
       </h2>
@@ -74,7 +74,7 @@ function createComponents(): Components {
     h3: ({ children }) => (
       <h3
         id={nextHeadingId(children)}
-        className="mt-8 scroll-mt-8 font-medium text-text"
+        className="mt-8 scroll-mt-8 font-heading font-medium tracking-[-0.03em] text-text"
       >
         {children}
       </h3>
