@@ -42,7 +42,7 @@ export function SiteHeader() {
       <div className="space-y-3 leading-[1.65] text-muted">
         <p
           id="intro-name"
-          className="mb-5 flex items-center gap-2.5 text-[1.375rem] leading-tight font-medium tracking-[-0.022em] text-text"
+          className="mb-5 flex items-center gap-2.5 font-heading text-[1.375rem] leading-tight font-semibold tracking-[-0.04em] text-text"
         >
           {profile.name}
           {/* A thin grey frame, slightly turned, so it reads as a photo

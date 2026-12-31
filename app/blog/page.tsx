@@ -35,7 +35,7 @@ export default async function BlogPage() {
       style={{ "--enter-y": "6px" } as React.CSSProperties}
     >
       <header>
-        <h1 className="text-[2rem] leading-[1.12] font-semibold tracking-[-0.032em] text-text sm:text-[2.625rem]">
+        <h1 className="font-heading text-[2rem] leading-[1.12] font-semibold tracking-[-0.055em] text-text sm:text-[2.625rem]">
           Writing
         </h1>
         <p className="mt-4 text-[1.0625rem] leading-[1.6] text-muted">

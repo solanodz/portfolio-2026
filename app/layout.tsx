@@ -12,14 +12,14 @@ import { getPublishedArticles } from "@/lib/articles";
 import { siteUrl, xHandle } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** Titles and text alike. */
+/** Text. */
 const sans = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-/** Code only. */
+/** Titles and code. */
 const mono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],

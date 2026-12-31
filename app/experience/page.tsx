@@ -39,7 +39,7 @@ export default function ExperiencePage() {
       style={{ "--enter-y": "6px" } as React.CSSProperties}
     >
       <header>
-        <h1 className="mb-1.5 text-[1.375rem] leading-tight font-[650] tracking-[-0.022em] text-text">Experience</h1>
+        <h1 className="mb-1.5 font-heading text-[1.375rem] leading-tight font-semibold tracking-[-0.04em] text-text">Experience</h1>
         <p className="mt-1 leading-[1.65] text-muted">
           A closer look at where I&apos;ve worked, the projects I&apos;ve
           shipped, and the stack behind each one.

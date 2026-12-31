@@ -44,7 +44,7 @@ export function Section({
       <div className={rows ? "mb-4" : "mb-6"}>
         <div className="flex items-baseline justify-between gap-3">
           {/* Larger and heavier than body text, so each section clearly starts. */}
-          <Heading className="text-[1.375rem] leading-tight font-[650] tracking-[-0.022em] text-text">
+          <Heading className="font-heading text-[1.375rem] leading-tight font-semibold tracking-[-0.04em] text-text">
             {title}
           </Heading>
           {action ? (
