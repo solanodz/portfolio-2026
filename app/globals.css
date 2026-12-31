@@ -1545,6 +1545,11 @@
     }
   }
 
+  /* While the page opens, the bar takes its state at once (see site-nav.tsx). */
+  .site-bar:not([data-settled]) :is(.nav-fade, .nav-plate, .nav-name) {
+    transition: none !important;
+  }
+
   .palette kbd {
     font-family: inherit;
     font-size: 0.75rem;

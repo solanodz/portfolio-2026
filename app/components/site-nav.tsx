@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { profile } from "../data";
 import { Portrait } from "./portrait";
@@ -45,9 +45,11 @@ export function SiteNav() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [introGone, setIntroGone] = useState(false);
+  const [settled, setSettled] = useState(false);
   const showName = !isHome || introGone;
 
-  useEffect(() => {
+  // Before paint, so a page reloaded halfway down opens with the bar as it was.
+  useLayoutEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 4);
       const name = document.getElementById("intro-name");
@@ -65,14 +67,35 @@ export function SiteNav() {
     };
   }, [pathname]);
 
+  // The bar only animates once the page has loaded and its scroll position is
+  // back. Until then its changes are the page opening, not the reader scrolling.
+  useEffect(() => {
+    let frame = 0;
+    const settle = () => {
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => setSettled(true));
+      });
+    };
+
+    if (document.readyState === "complete") settle();
+    else window.addEventListener("load", settle, { once: true });
+    return () => {
+      window.removeEventListener("load", settle);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     // The strip around the plate lets clicks through to the page.
-    <div className="pointer-events-none fixed inset-x-0 top-3 z-20">
+    <div
+      data-settled={settled || undefined}
+      className="site-bar pointer-events-none fixed inset-x-0 top-3 z-20"
+    >
       {/* The page fades out above the plate, so no cut line of text shows there. */}
       <div
         aria-hidden
         data-scrolled={scrolled || undefined}
-        className="absolute inset-x-0 -top-3 h-10 bg-linear-to-b from-bg from-30% to-transparent opacity-0 transition-opacity duration-200 ease-out data-scrolled:opacity-100"
+        className="nav-fade absolute inset-x-0 -top-3 h-10 bg-linear-to-b from-bg from-30% to-transparent opacity-0 transition-opacity duration-200 ease-out data-scrolled:opacity-100"
       />
       <div className="pointer-events-auto relative isolate mx-auto flex h-12 max-w-[46.5rem] items-center px-6 text-sm">
         <div
